@@ -9,7 +9,7 @@ import { copyText, toast } from '../utils/toast';
  * one at a time, or in bulk from a pasted guest list.
  */
 const inviteMessage = (name, link) =>
-  `Dearest ${name},\n\nWith joy in our hearts, we invite you to celebrate our Shubho Biye — ${WEDDING_DATA.couple.dateRange}, ${WEDDING_DATA.couple.city}.\n\nOpen your invitation: ${link}\n\n— ${WEDDING_DATA.couple.groom} & ${WEDDING_DATA.couple.bride}`;
+  `Dearest ${name},\n\nWith joy in our hearts, we invite you to celebrate our Shubho Biye — ${WEDDING_DATA.couple.dateRange}, ${WEDDING_DATA.couple.city}.\n\nOpen your invitation: ${link}\n\n— ${WEDDING_DATA.couple.bride} & ${WEDDING_DATA.couple.groom}`;
 
 export default function HostLinkMaker() {
   const uid = useId();
@@ -44,7 +44,7 @@ export default function HostLinkMaker() {
     <section id="host" className="scroll-mt-20 px-4 py-16" aria-labelledby={`${uid}-h`}>
       <div className="rajbari-frame mx-auto max-w-2xl bg-ivory p-6 sm:p-9">
         <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.26em] text-kansa-muted">
-          For Pratyush &amp; Sayanee only · hidden from guests
+          For Sayanee &amp; Pratyush only · hidden from guests
         </p>
         <h2 id={`${uid}-h`} className="mt-1 font-serif text-3xl font-semibold text-sindoor">
           Personal Invite Links
@@ -60,7 +60,7 @@ export default function HostLinkMaker() {
             value={name}
             maxLength={60}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Mehra Family"
+            placeholder="Chatterjee Family"
             className={input}
           />
         </div>
@@ -96,7 +96,7 @@ export default function HostLinkMaker() {
             rows={4}
             value={bulk}
             onChange={(e) => setBulk(e.target.value)}
-            placeholder={'Mehra Family\nAnanya & Rohit\nDadu'}
+            placeholder={'Chatterjee Family\nAnanya & Rohit\nDadu'}
             className={input}
           />
           {bulkLinks.length > 0 && (

@@ -49,7 +49,7 @@ export default function CoupleQuiz() {
   };
 
   return (
-    <section id="quiz" className="scroll-mt-20 px-4 py-16 sm:py-20">
+    <section id="quiz" className="scroll-mt-20 px-4 py-14 sm:py-20">
       <div className="mx-auto max-w-2xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -63,14 +63,14 @@ export default function CoupleQuiz() {
           </p>
           <h2 className="mt-2 font-serif text-4xl font-semibold text-sindoor sm:text-5xl">
             {lang === 'bn' ? (
-              <span lang="bn" className="font-bengali">প্রত্যূষ ও সায়নীকে কতটা চেনেন?</span>
+              <span lang="bn" className="font-bengali">সায়নী ও প্রত্যূষকে কতটা চেনেন?</span>
             ) : (
-              <>How Well Do You Know <span className="font-script font-normal">P &amp; S</span>?</>
+              <>How Well Do You Know <span className="font-script font-normal">S &amp; P</span>?</>
             )}
           </h2>
         </motion.div>
 
-        <div className="rajbari-frame relative mt-8 overflow-hidden bg-ivory p-6 sm:p-9">
+        <div className="rajbari-frame relative mt-8 overflow-hidden bg-ivory p-5 sm:p-9">
           {/* Progress pips */}
           <div className="flex items-center justify-center gap-2" aria-hidden="true">
             {QUIZ.map((_, i) => (
@@ -155,7 +155,7 @@ export default function CoupleQuiz() {
                   <p className="mt-2 font-sans text-[10px] font-semibold uppercase tracking-[0.24em] text-kansa-muted">
                     You scored {finalScore} / {QUIZ.length}
                   </p>
-                  <h3 className="mt-1 font-script text-5xl text-sindoor">{VERDICTS[finalScore].title}</h3>
+                  <h3 className="mt-1 font-script text-4xl text-sindoor sm:text-5xl">{VERDICTS[finalScore].title}</h3>
                   <p className="mx-auto mt-2 max-w-sm font-serif text-lg italic text-ink/80">{VERDICTS[finalScore].line}</p>
                   <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                     <a

@@ -6,16 +6,6 @@ import { WEDDING_DATA } from '../data/weddingData';
 
 const EASE = [0.22, 1, 0.36, 1];
 
-const VOWS = [
-  { name: 'Nourishment', note: 'Walking together in shared abundance and care.' },
-  { name: 'Strength', note: 'Standing beside each other in courage and health.' },
-  { name: 'Prosperity', note: 'Building a warm, welcoming home together.' },
-  { name: 'Joy & Family', note: 'Honouring both families with love and gratitude.' },
-  { name: 'Blessings', note: 'Cherishing every chapter yet to unfold.' },
-  { name: 'Harmony', note: 'Choosing patience, laughter, and kindness daily.' },
-  { name: 'Eternal Friendship', note: 'Seven steps, seven vows — friends for a lifetime.' },
-];
-
 /* 1. BORON · বরণ — Groom's Threshold Welcome with Kulo & Pradip */
 function BoronStage() {
   const [circles, setCircles] = useState(0);
@@ -45,7 +35,7 @@ function BoronStage() {
           }
         }}
         aria-label="Circle the Kulo for Boron blessing"
-        className="relative flex h-44 w-64 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-sm border border-kansa/35 bg-gradient-to-b from-ivory to-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-kansa"
+        className="relative flex h-44 w-full max-w-[256px] shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-sm border border-kansa/35 bg-gradient-to-b from-ivory to-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-kansa sm:w-64"
       >
         <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden="true">
           {/* Pratyush Caricature Silhouette at Threshold */}
@@ -122,7 +112,7 @@ function CoupleCaricatureStage() {
     if (next) {
       soundEngine.playShubhoDrishti();
       window.dispatchEvent(new CustomEvent('wedding-petal-burst'));
-      toast('শুভদৃষ্টি · Pratyush & Sayanee ✦');
+      toast('শুভদৃষ্টি · Sayanee & Pratyush ✦');
     } else {
       soundEngine.playSoftTick();
     }
@@ -141,7 +131,7 @@ function CoupleCaricatureStage() {
           }
         }}
         aria-label={revealed ? 'Hide bride betel leaves' : 'Reveal Shubho Drishti couple caricature'}
-        className="relative flex h-44 w-64 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-sm border border-kansa/35 bg-gradient-to-b from-ivory to-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-kansa"
+        className="relative flex h-44 w-full max-w-[256px] shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-sm border border-kansa/35 bg-gradient-to-b from-ivory to-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-kansa sm:w-64"
       >
         {revealed && (
           <>
@@ -225,12 +215,12 @@ function CoupleCaricatureStage() {
           Bor &amp; Kone · শুভদৃষ্টি
         </p>
         <h4 className="mt-1 font-serif text-2xl font-semibold text-sindoor">
-          {revealed ? `${WEDDING_DATA.couple.groom} & ${WEDDING_DATA.couple.bride}` : 'Shubho Drishti Moment'}
+          {revealed ? `${WEDDING_DATA.couple.bride} & ${WEDDING_DATA.couple.groom}` : 'Shubho Drishti Moment'}
         </h4>
         <p className="mt-1 font-serif text-base italic text-ink/80">
           {revealed
             ? 'The betel leaves lower, eyes meet, and both families burst into Uludhwani.'
-            : 'Tap to lower the Paan Pata leaves for Pratyush & Sayanee’s Shubho Drishti.'}
+            : 'Tap to lower the Paan Pata leaves for Sayanee & Pratyush’s Shubho Drishti.'}
         </p>
 
         <motion.button
@@ -247,125 +237,7 @@ function CoupleCaricatureStage() {
   );
 }
 
-/* 3. SAPTAPADI · সপ্তপদী — Orbiting Sacred Agni */
-function SaptapadiStage() {
-  const [step, setStep] = useState(0);
-
-  const walkStep = () => {
-    const next = step >= 7 ? 1 : step + 1;
-    soundEngine.playSaatPaakStep(next - 1);
-    setStep(next);
-    if (next === 7) {
-      soundEngine.playPradipLit();
-      window.dispatchEvent(new CustomEvent('wedding-petal-burst'));
-      toast('সপ্তপদী · Seven sacred vows complete ✦');
-    }
-  };
-
-  return (
-    <div className="flex flex-col items-center gap-6 py-2 sm:flex-row sm:justify-between">
-      <div className="relative flex h-44 w-44 shrink-0 items-center justify-center">
-        <svg viewBox="0 0 180 180" className="h-full w-full overflow-visible" aria-hidden="true">
-          <circle
-            cx="90"
-            cy="90"
-            r="68"
-            fill="none"
-            stroke="#C59B38"
-            strokeOpacity="0.4"
-            strokeWidth="1.2"
-            strokeDasharray="4 5"
-          />
-          <circle cx="90" cy="90" r="54" fill="none" stroke="#A61C24" strokeOpacity="0.18" strokeWidth="1" />
-
-          {VOWS.map((v, i) => {
-            const rad = ((i * 360) / 7 - 90) * (Math.PI / 180);
-            const px = 90 + Math.cos(rad) * 68;
-            const py = 90 + Math.sin(rad) * 68;
-            const lit = i < step;
-            return (
-              <g key={v.name} transform={`translate(${px}, ${py})`}>
-                <motion.circle
-                  r={lit ? 6 : 4.5}
-                  fill={lit ? '#A61C24' : '#FAF7F2'}
-                  stroke="#C59B38"
-                  strokeWidth="1.3"
-                  animate={lit ? { scale: [1, 1.3, 1] } : {}}
-                  transition={{ duration: 0.35 }}
-                />
-                {lit && <circle r="2" fill="#E6CA7E" />}
-              </g>
-            );
-          })}
-
-          <ellipse cx="90" cy="108" rx="20" ry="6" fill="#C85A32" opacity="0.85" />
-          <rect x="76" y="102" width="28" height="7" rx="2" fill="#781117" />
-          <motion.path
-            d="M 90 64 C 102 80, 104 96, 90 103 C 76 96, 78 80, 90 64 Z"
-            fill="#E8B923"
-            animate={{ scaleY: [1, 1.12, 0.94, 1], scaleX: [1, 0.96, 1.04, 1] }}
-            transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
-            style={{ transformOrigin: '90px 102px' }}
-          />
-          <motion.path
-            d="M 90 73 C 97 84, 98 96, 90 102 C 82 96, 83 84, 90 73 Z"
-            fill="#A61C24"
-            animate={{ scaleY: [1, 0.92, 1.1, 1] }}
-            transition={{ duration: 1.2, repeat: Infinity, ease: 'easeInOut' }}
-            style={{ transformOrigin: '90px 102px' }}
-          />
-          <circle cx="90" cy="94" r="4" fill="#FFF3C9" opacity="0.9" />
-        </svg>
-
-        <motion.div
-          aria-hidden="true"
-          animate={{ rotate: step * 360 }}
-          transition={{ duration: 1.05, ease: EASE }}
-          className="pointer-events-none absolute inset-0"
-        >
-          <span className="absolute left-1/2 top-[13px] h-3.5 w-3.5 -translate-x-1/2 rounded-full border border-ivory bg-sindoor shadow-[0_0_10px_rgba(166,28,36,0.7)]" />
-          <span className="absolute bottom-[13px] left-1/2 h-3 w-3 -translate-x-1/2 rounded-full border border-ivory bg-kansa shadow-[0_0_10px_rgba(197,155,56,0.8)]" />
-        </motion.div>
-      </div>
-
-      <div className="flex-1 text-center sm:text-left">
-        <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.22em] text-kansa-muted">
-          Saat Paak &amp; Saptapadi · {step} / 7 Steps
-        </p>
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={step}
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.25 }}
-          >
-            <h4 className="mt-1 font-serif text-2xl font-semibold text-sindoor">
-              {step === 0 ? 'Saptapadi Around the Agni' : `Step ${step}: ${VOWS[step - 1].name}`}
-            </h4>
-            <p className="mt-1 font-serif text-base italic text-ink/80">
-              {step === 0
-                ? 'Tap below to walk each of the seven auspicious steps of Saptapadi.'
-                : VOWS[step - 1].note}
-            </p>
-          </motion.div>
-        </AnimatePresence>
-
-        <motion.button
-          type="button"
-          whileHover={{ scale: 1.03 }}
-          whileTap={{ scale: 0.95 }}
-          onClick={walkStep}
-          className="mt-4 inline-flex min-h-[42px] items-center rounded-full bg-sindoor px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-ivory shadow-sm transition-colors hover:bg-sindoor-deep"
-        >
-          {step >= 7 ? 'Replay Saptapadi' : `Walk Step ${step + 1} / 7`}
-        </motion.button>
-      </div>
-    </div>
-  );
-}
-
-/* 4. KHOI DAAN · খই দান — Puffed-Rice Offerings Into the Sacred Agni */
+/* 3. KHOI DAAN · খই দান — Puffed-Rice Offerings Into the Sacred Agni */
 function KhoiDaanStage() {
   const [offerings, setOfferings] = useState(0);
 
@@ -396,7 +268,7 @@ function KhoiDaanStage() {
           }
         }}
         aria-label="Offer Khoi into the sacred fire"
-        className="relative flex h-44 w-64 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-sm border border-kansa/35 bg-gradient-to-b from-ivory to-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-kansa"
+        className="relative flex h-44 w-full max-w-[256px] shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-sm border border-kansa/35 bg-gradient-to-b from-ivory to-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-kansa sm:w-64"
       >
         <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden="true">
           {/* Cupped Hands at Top */}
@@ -466,7 +338,7 @@ function KhoiDaanStage() {
   );
 }
 
-/* 5. SINDOOR DAAN · সিঁদুরদান — Sacred Vermilion Blessing */
+/* 4. SINDOOR DAAN · সিঁদুরদান — Sacred Vermilion Blessing */
 function SindoorDaanStage() {
   const [applied, setApplied] = useState(false);
 
@@ -495,7 +367,7 @@ function SindoorDaanStage() {
           }
         }}
         aria-label={applied ? 'Reset Sindoor Daan' : 'Apply Sindoor blessing'}
-        className="relative flex h-44 w-64 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-sm border border-kansa/35 bg-gradient-to-b from-ivory to-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-kansa"
+        className="relative flex h-44 w-full max-w-[256px] shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-sm border border-kansa/35 bg-gradient-to-b from-ivory to-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-kansa sm:w-64"
       >
         {applied && (
           <motion.span
@@ -587,125 +459,11 @@ function SindoorDaanStage() {
   );
 }
 
-/* 6. KORI KHELA · কড়ি খেলা — Playful Post-Biye Cowrie Shell Game */
-const SHELL_LAYOUT = [
-  { cx: 88, cy: 64, rot: -22 },
-  { cx: 120, cy: 52, rot: 14 },
-  { cx: 152, cy: 68, rot: 38 },
-  { cx: 98, cy: 96, rot: 18 },
-  { cx: 138, cy: 100, rot: -34 },
-];
-
-function KoriKhelaStage() {
-  const [rollCount, setRollCount] = useState(0);
-  const [faceUp, setFaceUp] = useState([true, false, true, true, false]);
-
-  const tossShells = () => {
-    const nextRoll = rollCount + 1;
-    // Alternate lively outcomes so guests enjoy seeing both Pratyush & Sayanee win
-    const nextFaces = SHELL_LAYOUT.map((_, i) => ((nextRoll + i) * 7) % 3 !== 0);
-    setRollCount(nextRoll);
-    setFaceUp(nextFaces);
-    soundEngine.playKansaThali();
-  };
-
-  const count = faceUp.filter(Boolean).length;
-  const winnerLine =
-    rollCount === 0
-      ? 'Tap to toss five auspicious white cowrie shells onto the Alpona mat.'
-      : count >= 3
-        ? `${WEDDING_DATA.couple.bride} scooped ${count} of 5 shells — she holds the keys to the home!`
-        : `${WEDDING_DATA.couple.groom} won this round (${5 - count} shells) — a playful tie-breaker awaits!`;
-
-  return (
-    <div className="flex flex-col items-center gap-5 py-2 sm:flex-row sm:justify-between">
-      <div
-        onClick={tossShells}
-        role="button"
-        tabIndex={0}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            tossShells();
-          }
-        }}
-        aria-label="Toss cowrie shells for Kori Khela"
-        className="relative flex h-44 w-64 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-sm border border-kansa/35 bg-gradient-to-b from-ivory to-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-kansa"
-      >
-        <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden="true">
-          {/* Alpona Mat Ring */}
-          <circle cx="120" cy="80" r="56" fill="#A61C24" fillOpacity="0.06" stroke="#C59B38" strokeWidth="1.2" strokeDasharray="4 4" />
-          <circle cx="120" cy="80" r="40" fill="none" stroke="#A61C24" strokeOpacity="0.25" strokeWidth="1" />
-
-          {/* 5 Cowrie Shells (Kori) */}
-          {SHELL_LAYOUT.map((sh, i) => {
-            const up = faceUp[i];
-            return (
-              <motion.g
-                key={`${rollCount}-${i}`}
-                initial={{ y: -26, opacity: 0.4, rotate: sh.rot - 90 }}
-                animate={{ y: 0, opacity: 1, rotate: sh.rot + (rollCount % 2 === 0 ? 0 : 25) }}
-                transition={{ type: 'spring', stiffness: 220, damping: 14, delay: i * 0.04 }}
-                style={{ transformOrigin: `${sh.cx}px ${sh.cy}px` }}
-              >
-                <ellipse
-                  cx={sh.cx}
-                  cy={sh.cy}
-                  rx="11"
-                  ry="7.5"
-                  fill={up ? '#FFFFFF' : '#F3ECE1'}
-                  stroke={up ? '#C59B38' : '#8F6D22'}
-                  strokeWidth="1.3"
-                />
-                {up && (
-                  <line
-                    x1={sh.cx - 6}
-                    y1={sh.cy}
-                    x2={sh.cx + 6}
-                    y2={sh.cy}
-                    stroke="#A61C24"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                  />
-                )}
-              </motion.g>
-            );
-          })}
-        </svg>
-      </div>
-
-      <div className="flex-1 text-center sm:text-left">
-        <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.22em] text-kansa-muted">
-          Kori Khela · কড়ি খেলা {rollCount > 0 ? `· Round ${rollCount}` : ''}
-        </p>
-        <h4 className="mt-1 font-serif text-2xl font-semibold text-sindoor">
-          The Cowrie Shell Game
-        </h4>
-        <p className="mt-1 font-serif text-base italic text-ink/80">
-          {winnerLine}
-        </p>
-
-        <motion.button
-          type="button"
-          whileHover={{ scale: 1.03 }}
-          whileTap={{ scale: 0.95 }}
-          onClick={tossShells}
-          className="mt-4 inline-flex min-h-[42px] items-center rounded-full bg-sindoor px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-ivory shadow-sm transition-colors hover:bg-sindoor-deep"
-        >
-          {rollCount === 0 ? 'Toss Cowrie Shells' : 'Play Another Round'}
-        </motion.button>
-      </div>
-    </div>
-  );
-}
-
 const RITUAL_TABS = [
   { id: 'boron', label: 'Boron · বরণ' },
   { id: 'caricature', label: 'Shubho Drishti · শুভদৃষ্টি' },
-  { id: 'saptapadi', label: 'Saptapadi · সপ্তপদী' },
   { id: 'khoidaan', label: 'Khoi Daan · খই দান' },
   { id: 'sindoordaan', label: 'Sindoor Daan · সিঁদুরদান' },
-  { id: 'korikhela', label: 'Kori Khela · কড়ি খেলা' },
 ];
 
 export default function BiyeRitualsInteractive() {
@@ -718,7 +476,7 @@ export default function BiyeRitualsInteractive() {
           Interactive Ceremony Moments · Tap a Ritual
         </p>
 
-        <div role="tablist" aria-label="Interactive ceremony rituals" className="flex flex-wrap items-center gap-1.5">
+        <div role="tablist" aria-label="Interactive ceremony rituals" className="grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap sm:items-center">
           {RITUAL_TABS.map((item) => {
             const active = tab === item.id;
             return (
@@ -731,7 +489,7 @@ export default function BiyeRitualsInteractive() {
                   soundEngine.playSoftTick();
                   setTab(item.id);
                 }}
-                className={`relative min-h-[36px] rounded-full px-3 font-sans text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors ${
+                className={`relative min-h-[38px] rounded-full px-2.5 text-center font-sans text-[9.5px] font-semibold uppercase tracking-[0.09em] transition-colors sm:px-3 sm:text-[10px] sm:tracking-[0.12em] ${
                   active ? 'text-ivory' : 'text-sindoor hover:bg-ivory'
                 }`}
               >
@@ -759,15 +517,13 @@ export default function BiyeRitualsInteractive() {
         >
           {tab === 'boron' && <BoronStage />}
           {tab === 'caricature' && <CoupleCaricatureStage />}
-          {tab === 'saptapadi' && <SaptapadiStage />}
           {tab === 'khoidaan' && <KhoiDaanStage />}
           {tab === 'sindoordaan' && <SindoorDaanStage />}
-          {tab === 'korikhela' && <KoriKhelaStage />}
         </motion.div>
       </AnimatePresence>
 
       {/* Guided Chapter Progression */}
-      <div className="mt-4 flex items-center justify-between border-t border-kansa/20 pt-3">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-kansa/20 pt-3">
         <span className="font-sans text-[10px] font-medium uppercase tracking-[0.18em] text-ink/55">
           {RITUAL_TABS.findIndex((t) => t.id === tab) + 1} of {RITUAL_TABS.length} · Tap stage to interact
         </span>

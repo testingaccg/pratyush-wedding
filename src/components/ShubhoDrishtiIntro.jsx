@@ -273,7 +273,7 @@ export default function ShubhoDrishtiIntro({ onEnter }) {
         initial={{ opacity: 0, y: reduced ? 0 : 28, scale: reduced ? 1 : 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.9, ease: EASE }}
-        className="relative z-10 flex w-[min(90vw,27rem)] flex-col items-center rounded-[3px] bg-ivory px-6 pb-9 pt-10 text-center shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)] sm:px-10 sm:pb-10 sm:pt-11"
+        className="relative z-10 max-h-[92dvh] w-[min(90vw,27rem)] overflow-y-auto flex flex-col items-center rounded-[3px] bg-ivory px-5 pb-7 pt-7 text-center shadow-[0_30px_80px_-20px_rgba(0,0,0,0.6)] sm:px-10 sm:pb-10 sm:pt-11"
         style={{
           backgroundImage:
             'radial-gradient(circle at 20% 10%, rgba(197,155,56,0.08), transparent 50%), radial-gradient(circle at 80% 95%, rgba(166,28,36,0.05), transparent 50%)',
@@ -321,7 +321,7 @@ export default function ShubhoDrishtiIntro({ onEnter }) {
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerCancel}
           aria-label="Open the wedding invitation doors"
-          className="group select-none relative mt-5 mb-6 block aspect-[3/4] w-[min(70vw,17.5rem)] sm:aspect-[5/6] rounded-t-full p-[5px] focus:outline-none focus-visible:ring-2 focus-visible:ring-kansa focus-visible:ring-offset-4 focus-visible:ring-offset-ivory"
+          className="group select-none relative mt-4 mb-5 block aspect-[3/4] w-[min(64vw,15.5rem)] sm:mt-5 sm:mb-6 sm:w-[min(70vw,17.5rem)] sm:aspect-[5/6] rounded-t-full p-[5px] focus:outline-none focus-visible:ring-2 focus-visible:ring-kansa focus-visible:ring-offset-4 focus-visible:ring-offset-ivory"
           style={{
             background: 'linear-gradient(160deg, #E6CA7E 0%, #C59B38 35%, #8F6D22 65%, #E6CA7E 100%)',
             touchAction: 'none',
@@ -375,11 +375,11 @@ export default function ShubhoDrishtiIntro({ onEnter }) {
               className="absolute inset-0 flex flex-col items-center justify-center px-3"
             >
               <span className="px-2 font-script text-[2.3rem] leading-[1.2] text-sindoor">
-                {WEDDING_DATA.couple.groom}
+                {WEDDING_DATA.couple.bride}
               </span>
               <span className="font-serif text-lg italic text-kansa-muted">&amp;</span>
               <span className="px-2 font-script text-[2.3rem] leading-[1.2] text-sindoor">
-                {WEDDING_DATA.couple.bride}
+                {WEDDING_DATA.couple.groom}
               </span>
               <span className="mt-2 font-sans text-[10px] font-semibold uppercase tracking-[0.22em] text-sindoor-deep">
                 {WEDDING_DATA.couple.dateRange}

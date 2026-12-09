@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
-import { Calendar, MapPin } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 import { WEDDING_DATA } from '../data/weddingData';
-import RoyalArtwork from './RoyalArtwork';
-import { AlponaMandala, ToporMukutEmblem, ShankhaIcon } from './BengaliMotifs';
+import { AlponaMandala, ToporMukutEmblem, BengaliCoupleWatermark, ShankhaIcon } from './BengaliMotifs';
 import { soundEngine } from '../utils/soundEngine';
 import { GUEST } from '../utils/guest';
 import { getSchedule, now } from '../utils/schedule';
@@ -47,7 +46,7 @@ function LiveBanner({ event }) {
         Happening now · {event.title}
       </span>
       <a
-        href={event.mapsUrl}
+        href={event.directionsUrl || event.mapsUrl}
         target="_blank"
         rel="noreferrer"
         className="inline-flex min-h-[32px] items-center gap-1 font-serif text-sm italic text-kansa-light underline-offset-4 hover:underline"
@@ -71,11 +70,15 @@ export default function HeroSection() {
     offset: ['start start', 'end start'],
   });
   const archY = useTransform(scrollYProgress, [0, 1], [0, 42]);
-  const badgeY = useTransform(scrollYProgress, [0, 1], [0, -24]);
 
   return (
     <header ref={heroRef} className="relative overflow-hidden">
       {/* Rotating Bengali Alpona Mandalas in the background */}
+      <AlponaMandala
+        className="absolute -right-20 -top-14 h-48 w-48 sm:hidden"
+        opacity={0.12}
+        duration={90}
+      />
       <AlponaMandala
         className="absolute -left-24 -top-20 hidden h-72 w-72 lg:block"
         opacity={0.14}
@@ -87,7 +90,7 @@ export default function HeroSection() {
         duration={110}
       />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 py-7 sm:py-10 lg:grid-cols-12 lg:gap-10 lg:py-11">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-7 px-4 pb-8 pt-[max(1.5rem,env(safe-area-inset-top))] sm:gap-8 sm:py-10 lg:grid-cols-12 lg:gap-10 lg:py-11">
         {/* Left Editorial Column */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -98,9 +101,15 @@ export default function HeroSection() {
           {schedule.live && <LiveBanner event={schedule.live} />}
 
           <div className="mb-2 flex flex-col items-center gap-1 lg:items-start">
-            <span lang="bn" className="font-bengali text-sm font-semibold tracking-wider text-sindoor/85">
+            <span lang="bn" className="font-bengali text-sm font-semibold tracking-wider text-sindoor/90">
               ॥ শুভ বিবাহ ॥
             </span>
+            <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.22em] text-kansa-muted">
+              <span lang="bn" className="font-bengali text-xs normal-case tracking-normal text-sindoor/85">
+                {WEDDING_DATA.couple.omMantraBn}
+              </span>{' '}
+              · {WEDDING_DATA.couple.omMantraEn}
+            </p>
             <ToporMukutEmblem className="h-14 w-40" />
           </div>
 
@@ -134,10 +143,10 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 18, filter: 'blur(4px)' }}
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             transition={{ duration: 0.9, delay: 0.2, ease: LUXURY_EASE }}
-            className="mt-2.5 pb-2 font-script text-6xl leading-[1.18] text-sindoor sm:text-7xl xl:text-8xl"
+            className="mt-2.5 pb-2 font-script text-[clamp(2.85rem,12vw,4.5rem)] leading-[1.14] text-sindoor sm:text-7xl xl:text-8xl"
           >
             <span className="foil-text inline-block px-2 py-1">
-              {WEDDING_DATA.couple.groom} &amp; {WEDDING_DATA.couple.bride}
+              {WEDDING_DATA.couple.bride} &amp; {WEDDING_DATA.couple.groom}
             </span>
           </motion.h1>
 
@@ -153,15 +162,17 @@ export default function HeroSection() {
             </motion.p>
           )}
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.38, ease: LUXURY_EASE }}
-            className="mt-3.5 inline-flex items-center gap-2 rounded-full border border-kansa/45 bg-cream px-4 py-1.5 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-sindoor shadow-sm"
-          >
-            <Calendar aria-hidden="true" className="h-3.5 w-3.5 text-terracotta" />
-            {WEDDING_DATA.couple.dateRange} · {WEDDING_DATA.couple.city}
-          </motion.div>
+          {(WEDDING_DATA.couple.brideParents || WEDDING_DATA.couple.groomParents) && (
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.42, ease: LUXURY_EASE }}
+              className="mt-3 space-y-0.5 font-serif text-sm italic text-ink/75 sm:text-base"
+            >
+              {WEDDING_DATA.couple.brideParents && <p>{WEDDING_DATA.couple.brideParents}</p>}
+              {WEDDING_DATA.couple.groomParents && <p>{WEDDING_DATA.couple.groomParents}</p>}
+            </motion.div>
+          )}
 
           <motion.p
             initial={{ opacity: 0, filter: 'blur(5px)' }}
@@ -189,7 +200,7 @@ export default function HeroSection() {
           <p className="sr-only">
             {countdown.days} days and {countdown.hours} hours {schedule.targetLabel}.
           </p>
-          <div aria-hidden="true" className="mx-auto mt-6 grid max-w-md grid-cols-4 gap-2.5 lg:mx-0">
+          <div aria-hidden="true" className="mx-auto mt-6 grid max-w-md grid-cols-4 gap-2 sm:gap-2.5 lg:mx-0">
             {[
               { label: 'Days', value: countdown.days },
               { label: 'Hours', value: countdown.hours },
@@ -201,7 +212,7 @@ export default function HeroSection() {
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.5 + idx * 0.07, ease: LUXURY_EASE }}
-                className="alpona-frame overflow-hidden bg-ivory px-2 py-2.5 text-center transition-shadow hover:shadow-md"
+                className="alpona-frame overflow-hidden bg-ivory px-1.5 py-2 text-center transition-shadow hover:shadow-md sm:px-2 sm:py-2.5"
               >
                 <div className="relative h-8 overflow-hidden sm:h-9">
                   <AnimatePresence mode="popLayout" initial={false}>
@@ -271,7 +282,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.95, delay: 0.2, ease: LUXURY_EASE }}
-          className="relative mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-[375px]"
+          className="relative mx-auto w-full max-w-[290px] sm:max-w-sm lg:col-span-5 lg:max-w-[375px]"
         >
           {/* Delicate Orbiting Gold Sparkles */}
           <motion.span
@@ -291,39 +302,20 @@ export default function HeroSection() {
             ✦
           </motion.span>
 
-          <div className="rajbari-frame overflow-hidden bg-ivory p-3 shadow-2xl">
-            <div className="aspect-[4/5] overflow-hidden">
-              <RoyalArtwork variant="palace-courtyard" interactive />
+          <div className="rajbari-frame overflow-hidden bg-ivory p-2.5 shadow-2xl sm:p-3">
+            <div className="aspect-[4/4.6] overflow-hidden sm:aspect-[4/5]">
+              <BengaliCoupleWatermark />
             </div>
           </div>
-
-          <motion.div
-            style={{ y: badgeY }}
-            className="alpona-frame -mt-10 ml-auto mr-2 w-36 overflow-hidden bg-sindoor p-1.5 shadow-xl sm:mr-4 sm:w-40"
-          >
-            <div className="aspect-[4/3] overflow-hidden">
-              <RoyalArtwork variant="floral-kalash" />
-            </div>
-            <p className="py-1 text-center font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-ivory">
-              Shubho Biye
-            </p>
-          </motion.div>
         </motion.div>
       </div>
 
-      {/* Ornamental Divider Strip */}
+      {/* Ornamental Divider Strip — Hashtag Only */}
       <div className="w-full overflow-hidden border-y border-kansa/45 bg-sindoor py-2.5">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-4 px-4 text-ivory/90 sm:gap-6">
-          {[WEDDING_DATA.couple.hashtag, WEDDING_DATA.couple.weddingDateLabel, WEDDING_DATA.couple.city, 'Shubho Biye'].map(
-            (text, i) => (
-              <div key={text} className="flex items-center gap-4">
-                <span className="font-sans text-[11px] uppercase tracking-[0.24em]">
-                  {text}
-                </span>
-                {i < 3 && <span className="hidden text-kansa-light sm:inline">✦</span>}
-              </div>
-            )
-          )}
+        <div className="mx-auto flex max-w-6xl items-center justify-center px-4 text-ivory/95">
+          <span className="font-sans text-xs font-semibold uppercase tracking-[0.28em]">
+            {WEDDING_DATA.couple.hashtag}
+          </span>
         </div>
       </div>
     </header>

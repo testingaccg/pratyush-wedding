@@ -10,13 +10,13 @@ const LUXURY_EASE = [0.22, 1, 0.36, 1];
 
 const RITUAL_NOTES = {
   'Bor Jatri & Boron':
-    'The groom’s procession arrives to conch shells (Shankha) and Uludhwani; the bride’s mother welcomes him at the threshold with a woven Kulo and brass lamp.',
+    'The groom’s procession arrives at 5:30 PM to conch shells (Shankha) and Uludhwani; the bride’s mother welcomes him at the threshold with a woven Kulo and brass lamp.',
   'Shubho Drishti & Saat Paak':
-    'Seated on a wooden pidi, the bride is carried in seven circles around the groom before lowering two betel leaves (Paan Pata) for their auspicious first glance.',
+    'Around 6:30 – 6:45 PM, seated on a wooden pidi, the bride is carried in seven circles around the groom before lowering two betel leaves (Paan Pata) for their auspicious first glance.',
   'Mala Bodol & Sindoor Daan':
-    'The couple exchanges fragrant Rajanigandha garlands three times, walks the seven sacred steps (Saptapadi), and seals the vows with Sindoor.',
-  'Pritibhoj Feast':
-    'Guests gather for a warm multi-course celebratory dinner featuring classic Bengali sweets and pure-vegetarian delicacies.',
+    'Around 7:30 PM, the couple exchanges fragrant floral garlands and seals the sacred vows with Sindoor beneath the Lajja Bastra.',
+  Feast:
+    'Served from 7:00 PM onwards — traditional Bengali delicacies across veg and non-veg feasts, celebrating the essence of Bengal winter with Nolen Gur sweets.',
 };
 
 function EveningTimeline() {
@@ -65,11 +65,13 @@ function EveningTimeline() {
                   {step.time}
                 </p>
                 <h3 className="mt-1 font-serif text-xl font-semibold leading-tight text-sindoor">
-                  {step.title}
+                  {lang === 'bn' ? <span lang="bn" className="font-bengali">{step.bengali}</span> : step.title}
                 </h3>
-                <p lang="bn" className="mt-0.5 font-bengali text-xs text-kansa-muted">
-                  {step.bengali}
-                </p>
+                {step.title !== 'Feast' && (
+                  <p lang="bn" className="mt-0.5 font-bengali text-xs text-kansa-muted">
+                    {lang === 'bn' ? step.title : step.bengali}
+                  </p>
+                )}
                 <p className="mt-2 font-serif text-sm italic leading-relaxed text-ink/75">
                   {step.detail}
                 </p>
@@ -118,25 +120,22 @@ export default function GuestConcierge() {
   };
 
   return (
-    <section id="concierge" className="mx-auto max-w-5xl scroll-mt-20 px-4 py-20">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 'some' }}
-        transition={{ duration: 0.7, ease: LUXURY_EASE }}
-        className="text-center"
-      >
-        <p className={lang === 'bn' ? 'font-bengali text-sm font-semibold text-sindoor' : 'font-sans text-[11px] font-semibold uppercase tracking-[0.28em] text-kansa-muted'}>
-          {lang === 'bn' ? 'অতিথিদের জন্য জরুরি তথ্য' : 'Guest Concierge'}
-        </p>
-        <h2 className="mt-2 font-serif text-4xl font-semibold text-sindoor sm:text-5xl">
-          {lang === 'bn' ? <span lang="bn" className="font-bengali">অনুষ্ঠান ও আপ্যায়ন</span> : 'Things To Know'}
-        </h2>
-      </motion.div>
+    <section id="concierge" className="mx-auto max-w-5xl scroll-mt-20 px-4 py-14 sm:py-20">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.7, ease: LUXURY_EASE }}
+          className="text-center"
+        >
+          <h2 className="mt-2 font-serif text-4xl font-semibold text-sindoor sm:text-5xl">
+            {lang === 'bn' ? <span lang="bn" className="font-bengali">জেনে রাখার বিষয়</span> : 'Things To Know'}
+          </h2>
+        </motion.div>
 
       <EveningTimeline />
 
-      <div className="mt-12 border-y border-kansa/40 bg-ivory/70 px-6 py-8 sm:px-10">
+      <div className="mt-10 border-y border-kansa/40 bg-ivory/70 px-4 py-6 sm:mt-12 sm:px-10 sm:py-8">
         <div className="grid gap-x-10 gap-y-8 md:grid-cols-2">
           {WEDDING_DATA.concierge.map((item, idx) => {
             const isHashtag = item.value === WEDDING_DATA.couple.hashtag;

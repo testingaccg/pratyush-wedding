@@ -12,7 +12,7 @@ export default function MusicToggle({ isPlaying, onToggle }) {
   }, [isPlaying]);
 
   return (
-    <div className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 z-40 flex items-center gap-2.5">
+    <div className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-3.5 z-40 flex items-center gap-2.5 sm:bottom-[max(1.25rem,env(safe-area-inset-bottom))] sm:right-5">
       <AnimatePresence>
         {isPlaying && (
           <motion.div
@@ -49,7 +49,7 @@ export default function MusicToggle({ isPlaying, onToggle }) {
         onClick={onToggle}
         aria-label={isPlaying ? 'Mute music and sounds' : 'Play music and sounds'}
         aria-pressed={!!isPlaying}
-        className="group relative flex h-12 w-12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-kansa focus-visible:ring-offset-2 focus-visible:ring-offset-ivory items-center justify-center rounded-full border border-kansa/70 bg-sindoor text-kansa-light shadow-xl"
+        className="group relative flex h-11 w-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-kansa focus-visible:ring-offset-2 focus-visible:ring-offset-ivory items-center justify-center rounded-full border border-kansa/70 bg-sindoor text-kansa-light shadow-xl sm:h-12 sm:w-12"
       >
         {isPlaying ? (
           <Volume2 className="h-5 w-5" />

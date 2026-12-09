@@ -6,7 +6,6 @@ import Navbar from './components/Navbar';
 import MusicToggle from './components/MusicToggle';
 import HeroSection from './components/HeroSection';
 import SacredThreadEvents from './components/SacredThreadEvents';
-import AttirePalette from './components/AttirePalette';
 import FiligreeDivider from './components/FiligreeDivider';
 import StoryGallery from './components/StoryGallery';
 import CoupleQuiz from './components/CoupleQuiz';
@@ -73,7 +72,6 @@ export default function App() {
           <HeroSection />
           <SacredThreadEvents />
           <FiligreeDivider variant="lotus" />
-          <AttirePalette />
           <StoryGallery />
           <FiligreeDivider variant="lotus" />
           <CoupleQuiz />
@@ -109,7 +107,7 @@ export default function App() {
           </button>
 
           <p className="px-3 py-1 font-script text-4xl leading-[1.2] text-ivory sm:text-5xl">
-            {WEDDING_DATA.couple.groom} &amp; {WEDDING_DATA.couple.bride}
+            {WEDDING_DATA.couple.bride} &amp; {WEDDING_DATA.couple.groom}
           </p>
           {WEDDING_DATA.couple.bengaliNames && (
             <p lang="bn" className="mt-1 font-bengali text-lg text-kansa-light">

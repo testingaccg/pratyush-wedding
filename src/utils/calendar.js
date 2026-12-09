@@ -40,16 +40,17 @@ const fold = (line) => {
 const { groom, bride } = WEDDING_DATA.couple;
 
 export function eventSummary(ev) {
-  return `${ev.title} · ${groom} & ${bride}`;
+  return `${ev.title} · ${bride} & ${groom}`;
 }
 
 export function googleCalendarUrl(ev) {
+  const location = ev.address ? `${ev.venue}, ${ev.address}` : `${ev.venue}, ${ev.city}, West Bengal`;
   const params = new URLSearchParams({
     action: 'TEMPLATE',
     text: eventSummary(ev),
     dates: `${toUtcStamp(ev.startISO)}/${toUtcStamp(ev.endISO)}`,
-    details: `${ev.description}\n\nAttire: ${ev.dressCode}\n${WEDDING_DATA.couple.hashtag}`,
-    location: `${ev.venue}, ${ev.city}, West Bengal`,
+    details: `${ev.description}\n\n${WEDDING_DATA.couple.hashtag}`,
+    location,
   });
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
 }
@@ -59,22 +60,23 @@ export function buildWeddingIcs(events = WEDDING_DATA.events) {
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//PratyushWedsSayanee//Wedding Invitation//EN',
+    'PRODID:-//SayaneeWedsPratyush//Wedding Invitation//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
-    `X-WR-CALNAME:${escapeIcs(`${groom} & ${bride} · Shubho Biye`)}`,
+    `X-WR-CALNAME:${escapeIcs(`${bride} & ${groom} · Shubho Biye`)}`,
     'X-WR-TIMEZONE:Asia/Kolkata',
   ];
   events.forEach((ev) => {
+    const location = ev.address ? `${ev.venue}, ${ev.address}` : `${ev.venue}, ${ev.city}, West Bengal`;
     lines.push(
       'BEGIN:VEVENT',
-      `UID:${ev.id}-2027@pratyush-weds-sayanee`,
+      `UID:${ev.id}-2027@sayanee-weds-pratyush`,
       `DTSTAMP:${now}`,
       `DTSTART:${toUtcStamp(ev.startISO)}`,
       `DTEND:${toUtcStamp(ev.endISO)}`,
       `SUMMARY:${escapeIcs(eventSummary(ev))}`,
-      `DESCRIPTION:${escapeIcs(`${ev.description}\n\nAttire: ${ev.dressCode}\n${WEDDING_DATA.couple.hashtag}`)}`,
-      `LOCATION:${escapeIcs(`${ev.venue}, ${ev.city}, West Bengal`)}`,
+      `DESCRIPTION:${escapeIcs(`${ev.description}\n\n${WEDDING_DATA.couple.hashtag}`)}`,
+      `LOCATION:${escapeIcs(location)}`,
       `URL:${ev.mapsUrl}`,
       'BEGIN:VALARM',
       'TRIGGER:-PT3H',
@@ -93,7 +95,7 @@ export function downloadWeddingIcs() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'Pratyush-Sayanee-Shubho-Biye.ics';
+  a.download = 'Sayanee-Pratyush-Shubho-Biye.ics';
   document.body.appendChild(a);
   a.click();
   a.remove();

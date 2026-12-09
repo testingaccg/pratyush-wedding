@@ -57,7 +57,7 @@ export default function PetalButton() {
       initial={{ opacity: 0, y: reduced ? 0 : 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, delay: 0.6, ease: [0.23, 1, 0.32, 1] }}
-      className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-5 z-40 flex items-center gap-2.5"
+      className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-3.5 z-40 flex items-center gap-2.5 sm:bottom-[max(1.25rem,env(safe-area-inset-bottom))] sm:left-5"
     >
       <motion.button
         ref={btnRef}
@@ -66,7 +66,7 @@ export default function PetalButton() {
         whileTap={{ scale: 0.88 }}
         transition={{ type: 'spring', duration: 0.35, bounce: 0.3 }}
         aria-label={`Shower petals for the couple — ${blessings} blessings sent`}
-        className="relative flex h-12 w-12 items-center justify-center rounded-full border border-kansa/70 bg-ivory shadow-xl transition-colors hover:bg-cream"
+        className="relative flex h-11 w-11 items-center justify-center rounded-full border border-kansa/70 bg-ivory shadow-xl transition-colors hover:bg-cream sm:h-12 sm:w-12"
       >
         <PetalIcon />
         {/* Blessing counter — pops on each tap */}

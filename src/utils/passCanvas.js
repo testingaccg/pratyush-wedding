@@ -220,13 +220,13 @@ export async function renderPassBlob({ name = 'Our Honoured Guest' } = {}) {
   ctx.shadowColor = 'rgba(0,0,0,0.25)';
   ctx.shadowBlur = 12;
   ctx.font = `150px ${SCRIPT}`;
-  ctx.fillText(WEDDING_DATA.couple.groom, W / 2, 530);
+  ctx.fillText(WEDDING_DATA.couple.bride, W / 2, 530);
   ctx.font = `110px ${SCRIPT}`;
   ctx.fillStyle = C.goldLight;
   ctx.fillText('&', W / 2, 622);
   ctx.font = `150px ${SCRIPT}`;
   ctx.fillStyle = C.ivory;
-  ctx.fillText(WEDDING_DATA.couple.bride, W / 2, 745);
+  ctx.fillText(WEDDING_DATA.couple.groom, W / 2, 745);
   ctx.shadowBlur = 0;
 
   ctx.fillStyle = C.goldLight;
@@ -273,9 +273,11 @@ export async function renderPassBlob({ name = 'Our Honoured Guest' } = {}) {
   ctx.font = `600 30px ${SANS}`;
   spaced(ctx, `${ev.venue} · ${ev.city}`.toUpperCase(), W / 2, cy + 206, 4);
 
-  ctx.fillStyle = 'rgba(250,247,242,0.85)';
-  ctx.font = `italic 400 34px ${SERIF}`;
-  ctx.fillText(`Attire: ${ev.dressCode}`, W / 2, cy + 266);
+  if (ev.address) {
+    ctx.fillStyle = 'rgba(250,247,242,0.85)';
+    ctx.font = `italic 400 30px ${SERIF}`;
+    ctx.fillText(ev.address, W / 2, cy + 266);
+  }
 
   // Footer
   ctx.fillStyle = C.goldLight;

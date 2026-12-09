@@ -1,15 +1,14 @@
-import { useId, useRef, useState } from 'react';
+import { useId, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MapPin, CalendarPlus, CalendarHeart, Ticket, Download, Share2, Loader2, X } from 'lucide-react';
+import { MapPin, CalendarPlus, CalendarHeart, Ticket, Download, Share2, Loader2, X, QrCode } from 'lucide-react';
 import { WEDDING_DATA } from '../data/weddingData';
-import { ShankhaIcon } from './BengaliMotifs';
 import BiyeRitualsInteractive from './BiyeRitualsInteractive';
 import { soundEngine } from '../utils/soundEngine';
 import { googleCalendarUrl, downloadWeddingIcs } from '../utils/calendar';
 import { renderPassBlob, passFileName } from '../utils/passCanvas';
 import { useModal } from '../utils/useModal';
 import { GUEST } from '../utils/guest';
-import { toast, copyText } from '../utils/toast';
+import { toast } from '../utils/toast';
 import { useLang } from '../context/LangContext';
 
 const LUXURY_EASE = [0.22, 1, 0.36, 1];
@@ -29,19 +28,10 @@ export default function SacredThreadEvents() {
   const { lang } = useLang();
   const uid = useId();
   const ev = WEDDING_DATA.events[0];
-  const [pulsing, setPulsing] = useState(false);
   const [showPass, setShowPass] = useState(false);
   const [guestName, setGuestName] = useState(GUEST.name || '');
   const [busy, setBusy] = useState(null); // 'save' | 'share' | null
-  const pulseTimerRef = useRef(null);
   const passRef = useModal(showPass, () => setShowPass(false));
-
-  const playShankha = () => {
-    setPulsing(true);
-    if (pulseTimerRef.current) clearTimeout(pulseTimerRef.current);
-    pulseTimerRef.current = setTimeout(() => setPulsing(false), 1900);
-    soundEngine.playShankha();
-  };
 
   const savePass = async () => {
     setBusy('save');
@@ -67,7 +57,7 @@ export default function SacredThreadEvents() {
       if (navigator.canShare?.({ files: [file] })) {
         await navigator.share({
           files: [file],
-          title: `${WEDDING_DATA.couple.groom} & ${WEDDING_DATA.couple.bride}`,
+          title: `${WEDDING_DATA.couple.bride} & ${WEDDING_DATA.couple.groom}`,
           text: `Shubho Biye in ${WEDDING_DATA.couple.city} · ${WEDDING_DATA.couple.hashtag}`,
         });
       } else {
@@ -84,7 +74,7 @@ export default function SacredThreadEvents() {
   const canNativeShare = typeof navigator !== 'undefined' && !!navigator.share;
 
   return (
-    <section id="celebrations" className="relative mx-auto max-w-4xl scroll-mt-20 px-4 py-20 sm:py-24">
+    <section id="celebrations" className="relative mx-auto max-w-4xl scroll-mt-20 px-4 py-14 sm:py-20">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -92,17 +82,13 @@ export default function SacredThreadEvents() {
         transition={{ duration: 0.7, ease: LUXURY_EASE }}
         className="text-center"
       >
-        <p className={lang === 'bn' ? 'font-bengali text-sm font-semibold text-sindoor' : 'font-sans text-[11px] font-semibold uppercase tracking-[0.28em] text-kansa-muted'}>
-          {lang === 'bn' ? 'শুভ বিবাহের অনুষ্ঠান' : 'The Wedding Ceremony'}
-        </p>
-        <h2 className="mt-2 font-serif text-4xl font-semibold text-sindoor sm:text-5xl">
-          {lang === 'bn' ? <span lang="bn" className="font-bengali">শুভ বিবাহ · Shubho Biye</span> : 'Shubho Biye'}
+        <h2 className="mx-auto max-w-2xl font-serif text-2xl italic leading-snug text-sindoor sm:text-3xl">
+          {lang === 'bn'
+            ? <span lang="bn" className="font-bengali not-italic">কলকাতায় একটি পবিত্র সন্ধ্যা, মঙ্গল শপথ ও আনন্দঘন উদযাপন।</span>
+            : 'One sacred evening, seven vows, and joyful celebration in Kolkata.'}
         </h2>
-        <p className="mx-auto mt-3 max-w-xl font-serif text-lg italic text-ink/75">
-          One sacred evening of conch shells, seven vows, and joyful celebration in Kolkata.
-        </p>
 
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
           <motion.button
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.96 }}
@@ -111,7 +97,7 @@ export default function SacredThreadEvents() {
               downloadWeddingIcs();
               toast('Wedding added — open the file to save to your calendar');
             }}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-sindoor px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-ivory shadow-md transition-colors hover:bg-sindoor-deep"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-sindoor px-4 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-ivory shadow-md transition-colors hover:bg-sindoor-deep sm:px-5 sm:tracking-[0.2em]"
           >
             <CalendarHeart aria-hidden="true" className="h-4 w-4 text-kansa-light" />
             Save The Date (.ics)
@@ -124,36 +110,10 @@ export default function SacredThreadEvents() {
               soundEngine.playPradipLit();
               setShowPass(true);
             }}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-kansa bg-cream px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-sindoor transition-colors hover:bg-kansa/20"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-kansa bg-cream px-4 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-sindoor transition-colors hover:bg-kansa/20 sm:px-5 sm:tracking-[0.2em]"
           >
             <Ticket aria-hidden="true" className="h-4 w-4" />
             Keepsake Invite Pass
-          </motion.button>
-
-          <motion.button
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.96 }}
-            onClick={async () => {
-              soundEngine.playSoftTick();
-              const shareUrl = window.location.href;
-              if (navigator.share) {
-                try {
-                  await navigator.share({
-                    title: `${WEDDING_DATA.couple.groom} & ${WEDDING_DATA.couple.bride} — Shubho Biye`,
-                    text: `Join us in ${WEDDING_DATA.couple.city} on ${WEDDING_DATA.couple.dateRange}!`,
-                    url: shareUrl,
-                  });
-                  return;
-                } catch {
-                  /* fallback to copy */
-                }
-              }
-              if (await copyText(shareUrl)) toast('Invitation link copied to share ✦');
-            }}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-kansa/60 bg-ivory px-4 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-sindoor transition-colors hover:bg-cream"
-          >
-            <Share2 aria-hidden="true" className="h-3.5 w-3.5" />
-            Share
           </motion.button>
         </div>
       </motion.div>
@@ -164,94 +124,87 @@ export default function SacredThreadEvents() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 'some' }}
         transition={{ duration: 0.65, ease: LUXURY_EASE }}
-        className="rajbari-frame mt-12 bg-ivory p-6 shadow-md sm:p-10"
+        className="rajbari-frame mt-9 bg-ivory p-4 shadow-md sm:mt-10 sm:p-9"
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-kansa/25 pb-5">
-          <div>
-            <span lang="bn" className="font-sans text-[10px] font-semibold uppercase tracking-[0.26em] text-kansa-muted">
-              {ev.number} · {ev.eyebrow}
-            </span>
-            <h3 className="mt-1 font-serif text-3xl font-semibold text-sindoor sm:text-4xl">
-              {ev.title}
-            </h3>
-          </div>
-
-          <button
-            type="button"
-            onClick={playShankha}
-            aria-label="Sound the Shankha conch shell"
-            className="relative inline-flex min-h-[40px] items-center gap-2 rounded-full border border-kansa/55 bg-cream px-4 py-1.5 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-sindoor transition-colors hover:bg-kansa/20"
-          >
-            {pulsing && (
-              <>
-                <span aria-hidden="true" className="shankha-ring pointer-events-none absolute inset-0 rounded-full border border-kansa" />
-                <span
-                  aria-hidden="true"
-                  className="shankha-ring pointer-events-none absolute inset-0 rounded-full border border-sindoor/55"
-                  style={{ animationDelay: '0.35s' }}
-                />
-              </>
-            )}
-            <ShankhaIcon className="h-4 w-4 text-sindoor" />
-            Shankha Sound
-          </button>
+        {/* Red Save the Date Block */}
+        <div className="alpona-frame rounded-sm bg-sindoor px-4 py-4 text-center text-ivory shadow-sm sm:px-5">
+          <p className="font-serif text-lg font-semibold leading-snug tracking-wide text-ivory sm:text-2xl">
+            Save the Date: {ev.date}, {ev.time}
+          </p>
+          {ev.muhurat && (
+            <p className="mt-1 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-kansa-light sm:text-[11px] sm:tracking-[0.22em]">
+              {ev.muhurat}
+            </p>
+          )}
         </div>
 
-        <div className="grid gap-6 pt-6 sm:grid-cols-2">
-          <div>
-            <p className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-sindoor">
-              {ev.date}
+        {/* Venue Block with Get Directions, Calendar & QR Code */}
+        <div
+          id="venue"
+          className="mt-5 grid scroll-mt-24 items-center gap-5 rounded-sm border border-kansa/35 bg-cream/40 p-4 sm:mt-6 sm:grid-cols-[1fr_auto] sm:gap-6 sm:p-6"
+        >
+          <div className="text-center sm:text-left">
+            <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.26em] text-kansa-muted">
+              {lang === 'bn' ? <span lang="bn" className="font-bengali text-xs">বিবাহ বাসর · Venue</span> : 'Venue'}
             </p>
-            <p className="mt-1 font-sans text-sm text-ink/80">{ev.time}</p>
-            <p className="mt-3 font-serif text-xl font-semibold text-ink">
-              {ev.venue} · {ev.city}
+            <h3 className="mt-1 font-serif text-2xl font-semibold tracking-wide text-sindoor sm:text-4xl">
+              {ev.venue}
+            </h3>
+            <p className="mt-1 font-serif text-base text-ink/85 sm:text-lg">
+              {ev.address}
             </p>
-            <div className="mt-4 flex items-center gap-2">
-              <span
-                className="h-3.5 w-3.5 rounded-full border border-kansa/60"
-                style={{ backgroundColor: ev.dressColor }}
-              />
-              <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-kansa-muted">
-                Attire · {ev.dressCode}
-              </span>
+
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 sm:mt-5 sm:justify-start sm:gap-3">
+              <a
+                href={ev.directionsUrl || ev.mapsUrl}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => soundEngine.playSoftTick()}
+                aria-label={`Get directions to ${ev.venue}`}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-sindoor px-4 font-sans text-[10.5px] font-semibold uppercase tracking-[0.16em] text-ivory transition-[transform,background-color,box-shadow] active:scale-[0.97] hover:-translate-y-0.5 hover:bg-sindoor-deep sm:px-5 sm:text-[11px] sm:tracking-[0.18em]"
+              >
+                <MapPin aria-hidden="true" className="h-3.5 w-3.5 text-kansa-light" />
+                Get Directions
+              </a>
+
+              <a
+                href={googleCalendarUrl(ev)}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => soundEngine.playSoftTick()}
+                aria-label={`Add ${ev.title} to Google Calendar`}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-kansa bg-ivory px-4 font-sans text-[10.5px] font-semibold uppercase tracking-[0.16em] text-sindoor transition-[transform,background-color,box-shadow] active:scale-[0.97] hover:-translate-y-0.5 hover:bg-kansa/20 sm:px-5 sm:text-[11px] sm:tracking-[0.18em]"
+              >
+                <CalendarPlus aria-hidden="true" className="h-3.5 w-3.5" />
+                Add to Google Calendar
+              </a>
             </div>
           </div>
 
-          <div className="flex flex-col justify-between">
-            <p className="font-serif text-lg italic leading-relaxed text-ink/85">
-              {ev.description}
-            </p>
+          <div className="flex flex-col items-center border-t border-kansa/25 pt-5 sm:border-t-0 sm:pt-0">
+            <a
+              href={ev.mapsUrl}
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => soundEngine.playSoftTick()}
+              aria-label={`Open Google Maps for ${ev.venue}`}
+              className="alpona-frame flex flex-col items-center bg-ivory p-3 shadow-md transition-transform hover:scale-[1.03]"
+            >
+              <img
+                src={ev.qrUrl}
+                alt={`Scan QR code for ${ev.venue} location`}
+                className="h-32 w-32 object-contain sm:h-36 sm:w-36"
+              />
+              <span className="mt-2 inline-flex items-center gap-1.5 font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-sindoor">
+                <QrCode aria-hidden="true" className="h-3.5 w-3.5 text-kansa-muted" />
+                Scan for Location
+              </span>
+            </a>
           </div>
         </div>
 
-        {/* Interactive Saptapadi & Bor-Kone Caricature */}
+        {/* Interactive Ceremony Moments */}
         <BiyeRitualsInteractive />
-
-        <div className="mt-6 flex flex-wrap gap-3 border-t border-kansa/20 pt-5">
-          <a
-            href={ev.mapsUrl}
-            target="_blank"
-            rel="noreferrer"
-            onClick={() => soundEngine.playSoftTick()}
-            aria-label={`Get directions to ${ev.venue} for ${ev.title}`}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-sindoor px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-ivory transition-[transform,background-color,box-shadow] active:scale-[0.97] hover:-translate-y-0.5 hover:bg-sindoor-deep"
-          >
-            <MapPin aria-hidden="true" className="h-3.5 w-3.5 text-kansa-light" />
-            Get Directions
-          </a>
-
-          <a
-            href={googleCalendarUrl(ev)}
-            target="_blank"
-            rel="noreferrer"
-            onClick={() => soundEngine.playSoftTick()}
-            aria-label={`Add ${ev.title} to Google Calendar`}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-kansa bg-cream px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-sindoor transition-[transform,background-color,box-shadow] active:scale-[0.97] hover:-translate-y-0.5 hover:bg-kansa/20"
-          >
-            <CalendarPlus aria-hidden="true" className="h-3.5 w-3.5" />
-            Add to Google Calendar
-          </a>
-        </div>
       </motion.div>
 
       {/* Keepsake Invite Pass Modal */}
@@ -275,7 +228,7 @@ export default function SacredThreadEvents() {
               exit={{ scale: 0.9, y: 18, opacity: 0 }}
               transition={{ duration: 0.45, ease: LUXURY_EASE }}
               onClick={(e) => e.stopPropagation()}
-              className="alpona-frame relative my-auto w-full max-w-md overflow-hidden bg-sindoor p-7 text-center text-ivory shadow-2xl focus:outline-none sm:p-8"
+              className="alpona-frame relative my-auto max-h-[90dvh] w-full max-w-md overflow-y-auto overflow-x-hidden bg-sindoor p-5 text-center text-ivory shadow-2xl focus:outline-none sm:p-8"
             >
               <motion.span
                 aria-hidden="true"
@@ -297,8 +250,8 @@ export default function SacredThreadEvents() {
               <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.26em] text-kansa-light">
                 Royal Keepsake Pass · {WEDDING_DATA.couple.hashtag}
               </p>
-              <h3 id={`${uid}-pass-title`} className="mt-2 font-script text-5xl text-ivory">
-                {WEDDING_DATA.couple.groom} &amp; {WEDDING_DATA.couple.bride}
+              <h3 id={`${uid}-pass-title`} className="mt-2 font-script text-4xl text-ivory sm:text-5xl">
+                {WEDDING_DATA.couple.bride} &amp; {WEDDING_DATA.couple.groom}
               </h3>
               <p className="mt-1 font-sans text-[11px] uppercase tracking-[0.22em] text-kansa-light/90">
                 {WEDDING_DATA.couple.dateRange} · {WEDDING_DATA.couple.city}

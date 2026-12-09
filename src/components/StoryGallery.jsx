@@ -93,9 +93,6 @@ export default function StoryGallery() {
           transition={{ duration: 0.7, ease: LUXURY_EASE }}
           className="text-center"
         >
-          <p className={lang === 'bn' ? 'font-bengali text-sm font-semibold text-sindoor' : 'font-sans text-[11px] font-semibold uppercase tracking-[0.28em] text-kansa-muted'}>
-            {lang === 'bn' ? 'আমাদের পথচলা' : 'Our Journey'}
-          </p>
           <h2 className="mt-2 font-serif text-4xl font-semibold text-sindoor sm:text-5xl">
             {lang === 'bn' ? <span lang="bn" className="font-bengali">স্মৃতির অ্যালবাম</span> : 'Moments We Cherish'}
           </h2>
@@ -136,9 +133,6 @@ export default function StoryGallery() {
                       className="transition-transform duration-700 group-hover:scale-105"
                     />
                   )}
-                  <span className="absolute left-2.5 top-2.5 rounded-full bg-sindoor/90 px-2.5 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-ivory">
-                    {item.id} · {item.location}
-                  </span>
                 </div>
                 <div className="pt-3">
                   <h3 className="font-serif text-xl font-semibold text-sindoor">

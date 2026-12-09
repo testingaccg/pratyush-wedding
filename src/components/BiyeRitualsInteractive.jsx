@@ -521,24 +521,6 @@ export default function BiyeRitualsInteractive() {
           {tab === 'sindoordaan' && <SindoorDaanStage />}
         </motion.div>
       </AnimatePresence>
-
-      {/* Guided Chapter Progression */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-kansa/20 pt-3">
-        <span className="font-sans text-[10px] font-medium uppercase tracking-[0.18em] text-ink/55">
-          {RITUAL_TABS.findIndex((t) => t.id === tab) + 1} of {RITUAL_TABS.length} · Tap stage to interact
-        </span>
-        <button
-          type="button"
-          onClick={() => {
-            soundEngine.playSoftTick();
-            const idx = RITUAL_TABS.findIndex((t) => t.id === tab);
-            setTab(RITUAL_TABS[(idx + 1) % RITUAL_TABS.length].id);
-          }}
-          className="font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-sindoor underline-offset-4 hover:underline"
-        >
-          Next: {RITUAL_TABS[(RITUAL_TABS.findIndex((t) => t.id === tab) + 1) % RITUAL_TABS.length].label.split(' · ')[0]} →
-        </button>
-      </div>
     </div>
   );
 }

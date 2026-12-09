@@ -130,14 +130,9 @@ export const WEDDING_DATA = {
   ],
   concierge: [
     {
-      label: 'Wedding Hashtag',
-      value: '#SayaneeWedsPratyush',
-      detail: 'Share your favourite candid moments & memories with our wedding hashtag.',
-    },
-    {
-      label: 'Travel to Kolkata',
-      value: 'Air, Rail & Metro',
-      detail: 'Netaji Subhas Chandra Bose International Airport (CCU), Howrah / Sealdah stations & E.M. Bypass connect smoothly to Heera Garden.',
+      label: 'Culinary Note',
+      value: 'Veg & Non-Veg Bengali Feasts',
+      detail: 'Traditional Bengali delicacies across veg and non-veg spreads, celebrating the essence of Bengal winter with authentic Nolen Gur sweets.',
     },
     {
       label: 'February Weather',
@@ -145,9 +140,9 @@ export const WEDDING_DATA = {
       detail: 'Crisp Bengal winter evenings and pleasant weather—carry a light shawl.',
     },
     {
-      label: 'Culinary Note',
-      value: 'Veg & Non-Veg Bengali Feasts',
-      detail: 'Traditional Bengali delicacies across veg and non-veg spreads, celebrating the essence of Bengal winter with authentic Nolen Gur sweets.',
+      label: 'Travel to Kolkata',
+      value: 'Air, Rail & Metro',
+      detail: 'Netaji Subhas Chandra Bose International Airport (CCU), Howrah / Sealdah stations & E.M. Bypass connect smoothly to Heera Garden.',
     },
   ],
 };

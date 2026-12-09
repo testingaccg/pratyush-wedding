@@ -13,13 +13,10 @@ Use this file at the start of any future conversation to immediately see **what 
   - **If removing:** Delete the `<footer>...</footer>`, `tattwaKey` state, `launchTattwa`, and `<CoutureCrest />` import in `src/App.jsx` (and remove `.tattwa-glide` CSS if unused).
   - **If keeping/simplifying:** Leave as-is or trim height/Easter egg.
 
-### B. Floating `108` Petal Shower Button (`src/components/PetalButton.jsx`)
+### B. Floating Petal Shower Button (`src/components/PetalButton.jsx`)
 - **Context from meeting notes:** *"An unexplained counter (108, 109) increases on each click; it may be an outdated version, to be checked with the designer"* & *"Check with Akash about the 108/109 counter and the random icon"*.
-- **Clarification:** This is the floating bottom-left **Shiuli flower & rose petal** button (`PetalButton.jsx`). It initializes `blessings` to auspicious `108` and increments locally on click while triggering `wedding-petal-burst`.
-- **Options when confirmed:**
-  1. **Keep petal burst, hide the `108` badge:** Remove `<span ...>{blessings}</span>` inside `PetalButton.jsx` so guests just see the Shiuli icon + petal shower with no mysterious counter.
-  2. **Remove entirely:** Remove `<PetalButton />` from `src/App.jsx` (note `AmbientCanvas.jsx` ambient floating petals remain intact).
-  3. **Keep as-is:** No action needed.
+- **Current State:** The numeric `108` badge has been removed; the clean Shiuli flower floating button remains to trigger `wedding-petal-burst`.
+- **Remaining option:** Confirm whether to keep this clean floating petal-shower icon or remove `<PetalButton />` completely from `src/App.jsx` (ambient floating petals in `AmbientCanvas.jsx` stay either way).
 
 ### C. `"Confirm Your Arrival"` RSVP Feature (`src/components/SacredThreadEvents.jsx` / `src/components/HostLinkMaker.jsx`)
 - **Context from meeting notes:**

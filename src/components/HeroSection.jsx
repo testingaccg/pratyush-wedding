@@ -104,11 +104,8 @@ export default function HeroSection() {
             <span lang="bn" className="font-bengali text-sm font-semibold tracking-wider text-sindoor/90">
               ॥ শুভ বিবাহ ॥
             </span>
-            <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.22em] text-kansa-muted">
-              <span lang="bn" className="font-bengali text-xs normal-case tracking-normal text-sindoor/85">
-                {WEDDING_DATA.couple.omMantraBn}
-              </span>{' '}
-              · {WEDDING_DATA.couple.omMantraEn}
+            <p className={lang === 'bn' ? 'font-bengali text-xs font-semibold text-sindoor/85' : 'font-sans text-[10px] font-semibold uppercase tracking-[0.22em] text-kansa-muted'}>
+              {lang === 'bn' ? WEDDING_DATA.couple.omMantraBn : WEDDING_DATA.couple.omMantraEn}
             </p>
             <ToporMukutEmblem className="h-14 w-40" />
           </div>
@@ -126,24 +123,11 @@ export default function HeroSection() {
             </motion.p>
           )}
 
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1, ease: LUXURY_EASE }}
-            className={
-              lang === 'bn'
-                ? 'font-bengali text-sm font-semibold text-kansa-muted'
-                : 'font-sans text-[11px] font-semibold uppercase tracking-[0.28em] text-kansa-muted'
-            }
-          >
-            {lang === 'bn' ? 'সপরিবারে সাদর আমন্ত্রণ' : WEDDING_DATA.poem.eyebrow}
-          </motion.p>
-
           <motion.h1
             initial={{ opacity: 0, y: 18, filter: 'blur(4px)' }}
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             transition={{ duration: 0.9, delay: 0.2, ease: LUXURY_EASE }}
-            className="mt-2.5 pb-2 font-script text-[clamp(2.85rem,12vw,4.5rem)] leading-[1.14] text-sindoor sm:text-7xl xl:text-8xl"
+            className="mt-2 pb-2 font-script text-[clamp(2.85rem,12vw,4.5rem)] leading-[1.14] text-sindoor sm:text-7xl xl:text-8xl"
           >
             <span className="foil-text inline-block px-2 py-1">
               {WEDDING_DATA.couple.bride} &amp; {WEDDING_DATA.couple.groom}
@@ -160,18 +144,6 @@ export default function HeroSection() {
             >
               {WEDDING_DATA.couple.bengaliNames}
             </motion.p>
-          )}
-
-          {(WEDDING_DATA.couple.brideParents || WEDDING_DATA.couple.groomParents) && (
-            <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.42, ease: LUXURY_EASE }}
-              className="mt-3 space-y-0.5 font-serif text-sm italic text-ink/75 sm:text-base"
-            >
-              {WEDDING_DATA.couple.brideParents && <p>{WEDDING_DATA.couple.brideParents}</p>}
-              {WEDDING_DATA.couple.groomParents && <p>{WEDDING_DATA.couple.groomParents}</p>}
-            </motion.div>
           )}
 
           <motion.p
@@ -240,20 +212,13 @@ export default function HeroSection() {
           </>
           ) : null}
 
-          {/* Quick Action Links + Petal Shower Trigger */}
+          {/* Shankha Blessing Action */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.75, ease: LUXURY_EASE }}
             className="mt-7 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
           >
-            <a
-              href="#celebrations"
-              onClick={() => soundEngine.playSoftTick()}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-sindoor px-6 py-3 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-ivory shadow-md transition-[transform,background-color,box-shadow] active:scale-[0.97] hover:-translate-y-0.5 hover:bg-sindoor-deep hover:shadow-lg"
-            >
-              The Ceremony
-            </a>
             <motion.button
               type="button"
               whileHover={{ scale: 1.04 }}
@@ -268,7 +233,7 @@ export default function HeroSection() {
                 );
               }}
               aria-label="Sound the auspicious Shankha conch shell"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-kansa/70 bg-cream/85 px-4 py-3 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-sindoor shadow-sm transition-colors hover:bg-kansa/20"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-kansa/70 bg-cream/85 px-5 py-3 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-sindoor shadow-sm transition-colors hover:bg-kansa/20"
             >
               <ShankhaIcon className="h-4 w-4 text-sindoor" />
               <span>Shankha</span>

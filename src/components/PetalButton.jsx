@@ -25,7 +25,6 @@ function PetalIcon() {
  * few seconds, then it settles into a quiet icon with a blessing counter.
  */
 export default function PetalButton() {
-  const [blessings, setBlessings] = useState(108);
   const [showLabel, setShowLabel] = useState(true);
   const btnRef = useRef(null);
   const reduced = false;
@@ -36,7 +35,6 @@ export default function PetalButton() {
   }, []);
 
   const shower = () => {
-    setBlessings((b) => b + 1);
     setShowLabel(false);
     soundEngine.playHoludSplash();
     try {
@@ -65,25 +63,10 @@ export default function PetalButton() {
         onClick={shower}
         whileTap={{ scale: 0.88 }}
         transition={{ type: 'spring', duration: 0.35, bounce: 0.3 }}
-        aria-label={`Shower petals for the couple — ${blessings} blessings sent`}
+        aria-label="Shower Shiuli & rose petals for the couple"
         className="relative flex h-11 w-11 items-center justify-center rounded-full border border-kansa/70 bg-ivory shadow-xl transition-colors hover:bg-cream sm:h-12 sm:w-12"
       >
         <PetalIcon />
-        {/* Blessing counter — pops on each tap */}
-        <span className="absolute -right-1.5 -top-1.5 overflow-hidden rounded-full bg-sindoor px-1.5 py-0.5 font-sans text-[10px] font-semibold leading-none tabular-nums text-ivory shadow-md ring-2 ring-ivory">
-          <AnimatePresence mode="popLayout" initial={false}>
-            <motion.span
-              key={blessings}
-              initial={{ y: reduced ? 0 : -8, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: reduced ? 0 : 8, opacity: 0 }}
-              transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
-              className="block"
-            >
-              {blessings}
-            </motion.span>
-          </AnimatePresence>
-        </span>
       </motion.button>
 
       <AnimatePresence>

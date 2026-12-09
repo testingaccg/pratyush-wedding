@@ -80,7 +80,7 @@ export default function App() {
           {IS_HOST && <HostLinkMaker />}
         </motion.main>
 
-        <footer className="relative overflow-hidden border-t border-kansa/45 bg-sindoor pb-28 pt-12 text-center text-ivory sm:pb-20">
+        <footer className="relative overflow-hidden border-t border-kansa/45 bg-sindoor pb-24 pt-9 text-center text-ivory sm:pb-14 sm:pt-10">
           {tattwaKey > 0 && (
             <div key={tattwaKey} className="tattwa-glide pointer-events-none absolute bottom-6 left-0 z-10 w-36" aria-hidden="true">
               <svg viewBox="0 0 220 130" className="h-auto w-full drop-shadow-md">

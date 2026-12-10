@@ -20,7 +20,7 @@ export default function MusicToggle({ isPlaying, onToggle }) {
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: 18, scale: 0.94 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="hidden sm:flex items-center gap-2.5 rounded-full border border-kansa/55 bg-sindoor/95 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.18em] text-ivory shadow-xl backdrop-blur-md"
+            className="hidden sm:flex items-center gap-2.5 rounded-sm border border-kansa/55 bg-sindoor px-4 py-2 text-[11px] font-medium uppercase tracking-[0.16em] text-ivory shadow-md"
           >
             {/* Equalizer bars */}
             <span className="flex items-end gap-0.5 h-3">
@@ -49,7 +49,7 @@ export default function MusicToggle({ isPlaying, onToggle }) {
         onClick={onToggle}
         aria-label={isPlaying ? 'Mute music and sounds' : 'Play music and sounds'}
         aria-pressed={!!isPlaying}
-        className="group relative flex h-11 w-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-kansa focus-visible:ring-offset-2 focus-visible:ring-offset-ivory items-center justify-center rounded-full border border-kansa/70 bg-sindoor text-kansa-light shadow-xl sm:h-12 sm:w-12"
+        className="group relative flex h-11 w-11 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-kansa focus-visible:ring-offset-2 focus-visible:ring-offset-ivory items-center justify-center rounded-full border border-kansa/70 bg-sindoor text-kansa-light shadow-md sm:h-12 sm:w-12"
       >
         {isPlaying ? (
           <Volume2 className="h-5 w-5" />

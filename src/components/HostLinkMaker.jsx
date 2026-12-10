@@ -60,7 +60,7 @@ export default function HostLinkMaker() {
             value={name}
             maxLength={60}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Chatterjee Family"
+            placeholder="Guest or family name"
             className={input}
           />
         </div>
@@ -72,8 +72,8 @@ export default function HostLinkMaker() {
         <div className="mt-3 flex flex-wrap gap-2.5">
           <button
             type="button"
-            onClick={() => copy(link, 'Invite link copied ✦')}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-sindoor px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-ivory hover:bg-sindoor-deep"
+            onClick={() => copy(link, 'Invite link copied')}
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-sm bg-sindoor px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-ivory hover:bg-sindoor-deep"
           >
             <Copy aria-hidden="true" className="h-3.5 w-3.5" /> Copy Link
           </button>
@@ -81,7 +81,7 @@ export default function HostLinkMaker() {
             href={`https://wa.me/?text=${encodeURIComponent(inviteMessage(name.trim() || 'Friend', link))}`}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-kansa bg-cream px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-sindoor hover:bg-kansa/20"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-kansa bg-cream px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-sindoor hover:bg-kansa/20"
           >
             <Send aria-hidden="true" className="h-3.5 w-3.5" /> Send on WhatsApp
           </a>
@@ -96,7 +96,7 @@ export default function HostLinkMaker() {
             rows={4}
             value={bulk}
             onChange={(e) => setBulk(e.target.value)}
-            placeholder={'Chatterjee Family\nAnanya & Rohit\nDadu'}
+            placeholder="One guest or family name per line"
             className={input}
           />
           {bulkLinks.length > 0 && (

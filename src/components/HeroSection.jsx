@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import { MapPin } from 'lucide-react';
 import { WEDDING_DATA } from '../data/weddingData';
-import { AlponaMandala, ToporMukutEmblem, BengaliCoupleWatermark, ShankhaIcon } from './BengaliMotifs';
+import { AlponaMandala, AlponaCorner, ToporMukutEmblem, BengaliCoupleWatermark, ShankhaIcon } from './BengaliMotifs';
 import { soundEngine } from '../utils/soundEngine';
 import { GUEST } from '../utils/guest';
 import { getSchedule, now } from '../utils/schedule';
@@ -36,12 +36,9 @@ function LiveBanner({ event }) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       role="status"
-      className="mx-auto mb-4 inline-flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-full border border-sindoor/40 bg-sindoor px-4 py-2 text-ivory shadow-lg lg:mx-0"
+      className="mx-auto mb-4 inline-flex max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-sm border border-kansa/45 bg-sindoor px-4 py-2 text-ivory lg:mx-0"
     >
-      <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
-        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-kansa-light opacity-75" />
-        <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-kansa-light" />
-      </span>
+      <span className="h-2 w-2 rounded-full bg-kansa-light" aria-hidden="true" />
       <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em]">
         Happening now · {event.title}
       </span>
@@ -72,25 +69,38 @@ export default function HeroSection() {
   const archY = useTransform(scrollYProgress, [0, 1], [0, 42]);
 
   return (
-    <header ref={heroRef} className="relative overflow-hidden">
-      {/* Rotating Bengali Alpona Mandalas in the background */}
-      <AlponaMandala
-        className="absolute -right-20 -top-14 h-48 w-48 sm:hidden"
-        opacity={0.12}
-        duration={90}
-      />
-      <AlponaMandala
-        className="absolute -left-24 -top-20 hidden h-72 w-72 lg:block"
-        opacity={0.14}
-        duration={95}
-      />
-      <AlponaMandala
-        className="absolute -right-24 bottom-4 hidden h-64 w-64 sm:block sm:h-80 sm:w-80"
-        opacity={0.16}
-        duration={110}
-      />
+    <header ref={heroRef} className="relative overflow-hidden bg-gradient-to-b from-cream/35 via-ivory to-ivory">
+      <div className="relative">
+        {/* Embossed Biye Patro double Zari perimeter & Alpona corner engravings */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-2.5 inset-y-2.5 border border-kansa/35 sm:inset-x-5 sm:inset-y-4"
+        >
+          <div className="absolute inset-1.5 border border-sindoor/15" />
+          <AlponaCorner className="absolute left-0.5 top-0.5 h-10 w-10 opacity-45 sm:left-1 sm:top-1 sm:h-14 sm:w-14" />
+          <AlponaCorner className="absolute right-0.5 top-0.5 h-10 w-10 rotate-90 opacity-45 sm:right-1 sm:top-1 sm:h-14 sm:w-14" />
+          <AlponaCorner className="absolute bottom-0.5 left-0.5 h-10 w-10 -rotate-90 opacity-45 sm:bottom-1 sm:left-1 sm:h-14 sm:w-14" />
+          <AlponaCorner className="absolute bottom-0.5 right-0.5 h-10 w-10 rotate-180 opacity-45 sm:bottom-1 sm:right-1 sm:h-14 sm:w-14" />
+        </div>
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-7 px-4 pb-8 pt-[max(1.5rem,env(safe-area-inset-top))] sm:gap-8 sm:py-10 lg:grid-cols-12 lg:gap-10 lg:py-11">
+        {/* Rotating Bengali Alpona Mandalas in the background */}
+        <AlponaMandala
+          className="absolute -right-20 -top-14 h-48 w-48 sm:hidden"
+          opacity={0.14}
+          duration={90}
+        />
+        <AlponaMandala
+          className="absolute -left-24 -top-20 hidden h-72 w-72 lg:block"
+          opacity={0.15}
+          duration={95}
+        />
+        <AlponaMandala
+          className="absolute -right-24 bottom-4 hidden h-64 w-64 sm:block sm:h-80 sm:w-80"
+          opacity={0.16}
+          duration={110}
+        />
+
+        <div className="relative mx-auto grid max-w-6xl items-center gap-7 px-6 pb-9 pt-[max(2.25rem,env(safe-area-inset-top))] sm:gap-8 sm:px-10 sm:py-12 lg:grid-cols-12 lg:gap-10">
         {/* Left Editorial Column */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -233,7 +243,7 @@ export default function HeroSection() {
                 );
               }}
               aria-label="Sound the auspicious Shankha conch shell"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-kansa/70 bg-cream/85 px-5 py-3 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-sindoor shadow-sm transition-colors hover:bg-kansa/20"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-kansa/75 bg-cream/90 px-5 py-3 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-sindoor transition-colors hover:bg-kansa/20"
             >
               <ShankhaIcon className="h-4 w-4 text-sindoor" />
               <span>Shankha</span>
@@ -241,7 +251,7 @@ export default function HeroSection() {
           </motion.div>
         </motion.div>
 
-        {/* Right Heritage Arch Showcase with Scroll Parallax & Floating Sparkles */}
+        {/* Right Heritage Arch Showcase with Scroll Parallax */}
         <motion.div
           style={{ y: archY }}
           initial={{ opacity: 0, scale: 0.94 }}
@@ -249,30 +259,13 @@ export default function HeroSection() {
           transition={{ duration: 0.95, delay: 0.2, ease: LUXURY_EASE }}
           className="relative mx-auto w-full max-w-[290px] sm:max-w-sm lg:col-span-5 lg:max-w-[375px]"
         >
-          {/* Delicate Orbiting Gold Sparkles */}
-          <motion.span
-            animate={{ y: [-4, 4, -4], opacity: [0.4, 1, 0.4] }}
-            transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
-            aria-hidden="true"
-            className="pointer-events-none absolute -left-3 top-10 z-10 text-sm text-kansa"
-          >
-            ✦
-          </motion.span>
-          <motion.span
-            animate={{ y: [4, -4, 4], opacity: [0.4, 1, 0.4] }}
-            transition={{ duration: 4.1, delay: 0.8, repeat: Infinity, ease: 'easeInOut' }}
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-2 top-24 z-10 text-xs text-sindoor"
-          >
-            ✦
-          </motion.span>
-
-          <div className="rajbari-frame overflow-hidden bg-ivory p-2.5 shadow-2xl sm:p-3">
+          <div className="rajbari-frame overflow-hidden bg-cream/80 p-2.5 sm:p-3">
             <div className="aspect-[4/4.6] overflow-hidden sm:aspect-[4/5]">
               <BengaliCoupleWatermark />
             </div>
           </div>
         </motion.div>
+        </div>
       </div>
 
       {/* Ornamental Divider Strip — Hashtag Only */}

@@ -9,21 +9,21 @@ export default {
   theme: {
     extend: {
       colors: {
-        ivory: '#FAF7F2',
-        cream: '#F3ECE1',
+        ivory: '#FBF6EE',
+        cream: '#F2E7D8',
         sindoor: {
-          DEFAULT: '#A61C24',
-          deep: '#781117',
-          bright: '#C92A2A',
+          DEFAULT: '#8E141C',
+          deep: '#5E0B10',
+          bright: '#A81C24',
         },
-        terracotta: '#C85A32',
+        terracotta: '#B54E2A',
         kansa: {
-          DEFAULT: '#C59B38',
-          light: '#E6CA7E',
-          muted: '#7D5E1B', // AA: 5.6:1 on ivory, 5.1:1 on cream
+          DEFAULT: '#B88A2E',
+          light: '#E4C77B',
+          muted: '#735316', // AA: 6.1:1 on ivory, 5.4:1 on cream
         },
-        indigoNight: '#1B263B',
-        ink: '#24191A',
+        indigoNight: '#240B0E',
+        ink: '#261718',
       },
       transitionTimingFunction: {
         DEFAULT: 'cubic-bezier(0.23, 1, 0.32, 1)', // strong ease-out

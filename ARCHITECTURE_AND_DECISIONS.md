@@ -8,7 +8,7 @@ This document records **what was built, what was removed, why each decision was 
 
 - **Occasion:** Single-ceremony Bengali wedding (**Shubho Biye · শুভ বিবাহ**) for **Sayanee & Pratyush** (`S · P`, `#SayaneeWedsPratyush`, bride-first naming everywhere).
 - **Invocation & Parents:** Top of hero displays `॥ শুভ বিবাহ ॥` alongside `ওঁ প্রজাপতয়ে নমঃ · Om Prajapataye Namah`; parents recorded in `WEDDING_DATA.couple` (`Mr. Subal Chandra Das & Mrs. Keya Das` and `Mr. Pinaki Bhowmik & Mrs. Nibedita Bhowmik`).
-- **Date & Location:** `Tuesday, 16 February 2027`, `7:00 PM onwards` (`Shubh Muhurat: 5:30 – 5:45 PM`), **Heera Garden**, `827, Tagore Park, E.M. Bypass, Kolkata – 700039` (`https://maps.app.goo.gl/zk1GRk73omtgCBjx8`).
+- **Date & Location:** `Tuesday, 16 February 2027`, `5:30 PM onwards` (`Shubh Muhurat: 5:30 PM onwards`), **Heera Garden**, `827, Tagore Park, E.M. Bypass, Kolkata – 700039` (`https://maps.app.goo.gl/zk1GRk73omtgCBjx8`).
 - **Editorial Direction:** Handcrafted cotton-paper wedding editorial (*Biye Patro* aesthetic) pairing authentic Bengali motifs (*BengaliCoupleWatermark* *Bor–Kone*, *Alpona*, *Topor & Mukut*, *Shankha*, *Kulo & Pradip*, *Paan Pata*, *Sindoor*, *Tattwa Ilish*) with quiet luxury typography, tactile soundscapes, scannable venue QR, and zero backend dependencies.
 - **Deployment Target:** Static bundle hosted on GitHub Pages under a subpath (`https://testingaccg.github.io/pratyush-wedding/`) via `.github/workflows/deploy.yml` on pushes to `main`.
 
@@ -19,13 +19,13 @@ This document records **what was built, what was removed, why each decision was 
 ### Color Palette (`tailwind.config.js`)
 | Token | Hex | Purpose |
 | :--- | :--- | :--- |
-| `ivory` | `#FAF7F2` | Primary warm handmade cotton paper canvas |
-| `cream` | `#F3ECE1` | Soft secondary cards and inset stages |
-| `sindoor.DEFAULT` / `deep` / `bright` | `#A61C24` / `#781117` / `#C92A2A` | Primary ceremonial crimson accent, CTAs, seal & header accents |
-| `terracotta` | `#C85A32` | Clay pradip / agni warm accent |
-| `kansa.DEFAULT` / `light` / `muted` | `#C59B38` / `#E6CA7E` / `#7D5E1B` | Heirloom brass & antique gold (`kansa.muted` ensures WCAG AA `>= 5.1:1` contrast on ivory/cream) |
-| `indigoNight` | `#1B263B` | Evening / contrast accent |
-| `ink` | `#24191A` | Deep warm charcoal body text |
+| `ivory` | `#FBF6EE` | Warm raw Tussar silk & handmade cotton paper canvas |
+| `cream` | `#F2E7D8` | Warm sandalwood secondary cards and inset stages |
+| `sindoor.DEFAULT` / `deep` / `bright` | `#8E141C` / `#5E0B10` / `#A81C24` | Royal Banarasi Altaa & Velvet Maroon ceremonial accent |
+| `terracotta` | `#B54E2A` | Clay pradip / agni warm accent |
+| `kansa.DEFAULT` / `light` / `muted` | `#B88A2E` / `#E4C77B` / `#735316` | Burnished Zari gold (`kansa.muted` ensures WCAG AA `>= 6.1:1` on ivory) |
+| `indigoNight` | `#240B0E` | Velvet mahogany backdrop for modals and carousel |
+| `ink` | `#261718` | Deep warm espresso charcoal body & card heading ink |
 
 ### Typography (`index.html` + `tailwind.config.js`)
 - `font-script`: `'Great Vibes'` — Display couple names & personalised guest salutation.
@@ -47,7 +47,7 @@ This document records **what was built, what was removed, why each decision was 
 - **What & Why:** Focused strictly on **one ceremony (`Shubho Biye`) in Kolkata**, putting **Sayanee's name first** everywhere (`Sayanee & Pratyush`, `S · P`, favicon `SP`). Replaced the previous palace-courtyard/candle illustration with a culturally authentic **Bengali Bor–Kone watermark** (`BengaliCoupleWatermark` in `src/components/BengaliMotifs.jsx`), removed the overlapping `floral-kalash` corner badge, and simplified the hero ribbon strip to display only `#SayaneeWedsPratyush`.
 - **Ceremony Header & Venue Block (`src/components/SacredThreadEvents.jsx`):**
   - Displays the larger editorial tagline (`"One sacred evening, seven vows, and joyful celebration in Kolkata."`), `Save The Date (.ics)`, and `Keepsake Invite Pass` buttons (removed `Share` button, duplicate `Shankha Sound` button, `Attire` indicator, and ceremony prose list).
-  - Features the red Save the Date banner (`"Save the Date: Tuesday, 16 February 2027, 7:00 PM onwards"`, `Shubh Muhurat: 5:30 – 5:45 PM`), followed by the `#venue` block for **Heera Garden** with **Get Directions**, **Add to Google Calendar**, and scannable `public/venue-qr.svg`.
+  - Features the red Date & Time banner (`"Tuesday, 16 February 2027 · 5:30 PM onwards"`, `Shubh Muhurat: 5:30 PM onwards`), followed by the `#venue` block for **Heera Garden** with **Get Directions**, **Add to Google Calendar**, and scannable `public/venue-qr.svg`.
 - **Navigation (`src/components/Navbar.jsx`):** Keeps `Ceremony`, `Story`, `Venue` (with `MapPin` icon linking to `#venue`), and `EN / বাংলা` toggle; removed `Attire` and `Guide`.
 - **Story & Quiz (`src/components/StoryGallery.jsx`, `src/components/CoupleQuiz.jsx`):**
   - 3 story chapters (`Where It Started` in Pondicherry, `The Proposal`, `A Story to Tell, A Moment to Cherish`) showing 1 thumbnail card each, opening an **images-only lightbox carousel** (`photos` arrays ready for real images).
@@ -60,8 +60,8 @@ This document records **what was built, what was removed, why each decision was 
 ### C. Things To Know, Timings & Food (`src/components/GuestConcierge.jsx`)
 - Removed `"Guest Concierge"` eyebrow label; kept **"Things To Know"** (`জেনে রাখার বিষয়`).
 - **Revised Evening Flow:**
-  1. `5:30 PM` — **Bor Jatri & Boron** (`বরযাত্রী ও বরণ`), noting Shubh Muhurat `5:30 – 5:45 PM`
-  2. `6:30 – 6:45 PM` — **Shubho Drishti & Saat Paak** (`শুভদৃষ্টি ও সাতপাক`)
+  1. `5:30 PM` — **Bor Jatri & Boron** (`বরযাত্রী ও বরণ`), noting Shubh Muhurat `5:30 PM onwards`
+  2. `6:30 PM onwards` — **Shubho Drishti & Saat Paak** (`শুভদৃষ্টি ও সাতপাক`)
   3. `7:30 PM` — **Mala Bodol & Sindoor Daan** (`মালাবদল ও সিঁদুরদান`)
   4. `7:00 PM onwards` — **Feast** (English) / **প্রীতিভোজ** (Bengali)
 - **Culinary Note:** Highlights **Veg & Non-Veg Bengali Feasts**, traditional Bengali delicacies, and the essence of Bengal winter with authentic **Nolen Gur** sweets.

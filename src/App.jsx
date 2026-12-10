@@ -36,7 +36,7 @@ export default function App() {
     setTattwaKey((k) => k + 1);
     soundEngine.playHoludSplash();
     window.dispatchEvent(new CustomEvent('wedding-petal-burst'));
-    toast('শুভ তত্ত্ব · Tattwa Ilish brings sweet blessings ✦');
+    toast('শুভ তত্ত্ব · Tattwa Ilish brings sweet blessings');
   };
 
   return (

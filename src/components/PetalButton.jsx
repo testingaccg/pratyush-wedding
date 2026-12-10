@@ -64,7 +64,7 @@ export default function PetalButton() {
         whileTap={{ scale: 0.88 }}
         transition={{ type: 'spring', duration: 0.35, bounce: 0.3 }}
         aria-label="Shower Shiuli & rose petals for the couple"
-        className="relative flex h-11 w-11 items-center justify-center rounded-full border border-kansa/70 bg-ivory shadow-xl transition-colors hover:bg-cream sm:h-12 sm:w-12"
+        className="relative flex h-11 w-11 items-center justify-center rounded-full border border-kansa/70 bg-ivory shadow-md transition-colors hover:bg-cream sm:h-12 sm:w-12"
       >
         <PetalIcon />
       </motion.button>
@@ -77,7 +77,7 @@ export default function PetalButton() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: reduced ? 0 : -6 }}
             transition={{ duration: 0.25, ease: [0.23, 1, 0.32, 1] }}
-            className="pointer-events-none max-w-[calc(100vw-7.5rem)] truncate rounded-full border border-kansa/55 bg-ivory/95 px-3.5 py-2 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-sindoor shadow-lg backdrop-blur-md"
+            className="pointer-events-none max-w-[calc(100vw-7.5rem)] truncate rounded-sm border border-kansa/55 bg-ivory px-3.5 py-2 font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-sindoor shadow-md"
           >
             শুভ আশীর্বাদ · Shower Shiuli &amp; Petals
           </motion.span>

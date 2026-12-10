@@ -1,10 +1,10 @@
 import { useId, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MapPin, CalendarPlus, CalendarHeart, Ticket, Download, Share2, Loader2, X, QrCode } from 'lucide-react';
+import { MapPin, CalendarPlus, Ticket, Download, Share2, Loader2, X, QrCode } from 'lucide-react';
 import { WEDDING_DATA } from '../data/weddingData';
 import BiyeRitualsInteractive from './BiyeRitualsInteractive';
 import { soundEngine } from '../utils/soundEngine';
-import { googleCalendarUrl, downloadWeddingIcs } from '../utils/calendar';
+import { googleCalendarUrl } from '../utils/calendar';
 import { renderPassBlob, passFileName } from '../utils/passCanvas';
 import { useModal } from '../utils/useModal';
 import { GUEST } from '../utils/guest';
@@ -40,7 +40,7 @@ export default function SacredThreadEvents() {
       const blob = await renderPassBlob({ name: displayName });
       downloadBlob(blob, passFileName(displayName));
       soundEngine.playHoludSplash();
-      toast('Your Keepsake Invite Pass is saved ✦');
+      toast('Your Nimantran Patra is saved');
     } catch {
       toast('Could not create the image — please try again');
     } finally {
@@ -62,7 +62,7 @@ export default function SacredThreadEvents() {
         });
       } else {
         downloadBlob(blob, passFileName(displayName));
-        toast('Saved! Share it from your photos ✦');
+        toast('Saved! Share it from your photos');
       }
     } catch (err) {
       if (err?.name !== 'AbortError') toast('Sharing unavailable — try “Save PNG”');
@@ -94,26 +94,16 @@ export default function SacredThreadEvents() {
             whileTap={{ scale: 0.96 }}
             onClick={() => {
               soundEngine.playPradipLit();
-              downloadWeddingIcs();
-              toast('Wedding added — open the file to save to your calendar');
-            }}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-sindoor px-4 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-ivory shadow-md transition-colors hover:bg-sindoor-deep sm:px-5 sm:tracking-[0.2em]"
-          >
-            <CalendarHeart aria-hidden="true" className="h-4 w-4 text-kansa-light" />
-            Save The Date (.ics)
-          </motion.button>
-
-          <motion.button
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.96 }}
-            onClick={() => {
-              soundEngine.playPradipLit();
               setShowPass(true);
             }}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-kansa bg-cream px-4 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-sindoor transition-colors hover:bg-kansa/20 sm:px-5 sm:tracking-[0.2em]"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-kansa bg-cream px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-sindoor transition-colors hover:bg-kansa/20"
           >
             <Ticket aria-hidden="true" className="h-4 w-4" />
-            Keepsake Invite Pass
+            {lang === 'bn' ? (
+              <span lang="bn" className="font-bengali text-xs normal-case tracking-normal">আপনার নিমন্ত্রণ পত্র</span>
+            ) : (
+              'Your Nimantran Patra'
+            )}
           </motion.button>
         </div>
       </motion.div>
@@ -124,12 +114,12 @@ export default function SacredThreadEvents() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 'some' }}
         transition={{ duration: 0.65, ease: LUXURY_EASE }}
-        className="rajbari-frame mt-9 bg-ivory p-4 shadow-md sm:mt-10 sm:p-9"
+        className="rajbari-frame mt-9 bg-ivory p-4 sm:mt-10 sm:p-9"
       >
-        {/* Red Save the Date Block */}
-        <div className="alpona-frame rounded-sm bg-sindoor px-4 py-4 text-center text-ivory shadow-sm sm:px-5">
+        {/* Red Date & Time Block */}
+        <div className="alpona-frame rounded-sm bg-sindoor px-4 py-4 text-center text-ivory sm:px-5">
           <p className="font-serif text-lg font-semibold leading-snug tracking-wide text-ivory sm:text-2xl">
-            Save the Date: {ev.date}, {ev.time}
+            {ev.date} · {ev.time}
           </p>
           {ev.muhurat && (
             <p className="mt-1 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-kansa-light sm:text-[11px] sm:tracking-[0.22em]">
@@ -161,7 +151,7 @@ export default function SacredThreadEvents() {
                 rel="noreferrer"
                 onClick={() => soundEngine.playSoftTick()}
                 aria-label={`Get directions to ${ev.venue}`}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-sindoor px-4 font-sans text-[10.5px] font-semibold uppercase tracking-[0.16em] text-ivory transition-[transform,background-color,box-shadow] active:scale-[0.97] hover:-translate-y-0.5 hover:bg-sindoor-deep sm:px-5 sm:text-[11px] sm:tracking-[0.18em]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-sm bg-sindoor px-4 font-sans text-[10.5px] font-semibold uppercase tracking-[0.14em] text-ivory transition-[transform,background-color] active:scale-[0.97] hover:-translate-y-0.5 hover:bg-sindoor-deep sm:px-5 sm:text-[11px] sm:tracking-[0.16em]"
               >
                 <MapPin aria-hidden="true" className="h-3.5 w-3.5 text-kansa-light" />
                 Get Directions
@@ -173,7 +163,7 @@ export default function SacredThreadEvents() {
                 rel="noreferrer"
                 onClick={() => soundEngine.playSoftTick()}
                 aria-label={`Add ${ev.title} to Google Calendar`}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-kansa bg-ivory px-4 font-sans text-[10.5px] font-semibold uppercase tracking-[0.16em] text-sindoor transition-[transform,background-color,box-shadow] active:scale-[0.97] hover:-translate-y-0.5 hover:bg-kansa/20 sm:px-5 sm:text-[11px] sm:tracking-[0.18em]"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-kansa bg-ivory px-4 font-sans text-[10.5px] font-semibold uppercase tracking-[0.14em] text-sindoor transition-[transform,background-color] active:scale-[0.97] hover:-translate-y-0.5 hover:bg-kansa/20 sm:px-5 sm:text-[11px] sm:tracking-[0.16em]"
               >
                 <CalendarPlus aria-hidden="true" className="h-3.5 w-3.5" />
                 Add to Google Calendar
@@ -188,10 +178,12 @@ export default function SacredThreadEvents() {
               rel="noreferrer"
               onClick={() => soundEngine.playSoftTick()}
               aria-label={`Open Google Maps for ${ev.venue}`}
-              className="alpona-frame flex flex-col items-center bg-ivory p-3 shadow-md transition-transform hover:scale-[1.03]"
+              className="alpona-frame flex flex-col items-center bg-ivory p-3 transition-transform hover:scale-[1.03]"
             >
               <img
                 src={ev.qrUrl}
+                width="144"
+                height="144"
                 alt={`Scan QR code for ${ev.venue} location`}
                 className="h-32 w-32 object-contain sm:h-36 sm:w-36"
               />
@@ -241,14 +233,14 @@ export default function SacredThreadEvents() {
               <button
                 type="button"
                 onClick={() => setShowPass(false)}
-                aria-label="Close pass"
+                aria-label="Close Nimantran Patra"
                 className="absolute right-2 top-2 flex h-11 w-11 items-center justify-center rounded-full text-kansa-light hover:bg-sindoor-deep"
               >
                 <X className="h-4 w-4" />
               </button>
 
-              <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.26em] text-kansa-light">
-                Royal Keepsake Pass · {WEDDING_DATA.couple.hashtag}
+              <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.22em] text-kansa-light">
+                Nimantran Patra · {WEDDING_DATA.couple.hashtag}
               </p>
               <h3 id={`${uid}-pass-title`} className="mt-2 font-script text-4xl text-ivory sm:text-5xl">
                 {WEDDING_DATA.couple.bride} &amp; {WEDDING_DATA.couple.groom}
@@ -280,7 +272,7 @@ export default function SacredThreadEvents() {
                   type="button"
                   disabled={busy !== null}
                   onClick={savePass}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-ivory px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-sindoor shadow-md transition-colors hover:bg-cream disabled:opacity-60"
+                  className="inline-flex min-h-[44px] items-center gap-2 rounded-sm bg-ivory px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-sindoor shadow-md transition-colors hover:bg-cream disabled:opacity-60"
                 >
                   {busy === 'save' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
                   Save PNG (Story)
@@ -291,7 +283,7 @@ export default function SacredThreadEvents() {
                     type="button"
                     disabled={busy !== null}
                     onClick={sharePass}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-kansa-light/70 bg-sindoor-deep px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-ivory transition-colors hover:bg-sindoor disabled:opacity-60"
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-kansa-light/70 bg-sindoor-deep px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-ivory transition-colors hover:bg-sindoor disabled:opacity-60"
                   >
                     {busy === 'share' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Share2 className="h-4 w-4" />}
                     Share

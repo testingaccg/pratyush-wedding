@@ -46,22 +46,8 @@ export default function CoutureCrest({ className = 'h-20 w-44', light = false })
       ))}
       <ellipse cx="110" cy="45" rx="28" ry="32" stroke={stroke} strokeWidth="1.2" />
       <ellipse cx="110" cy="45" rx="23" ry="27" stroke={accent} strokeWidth="0.7" strokeDasharray="2 2" />
-      <motion.circle
-        cx="110"
-        cy="11"
-        r="2.3"
-        fill={stroke}
-        animate={{ scale: [1, 1.35, 1], opacity: [0.75, 1, 0.75] }}
-        transition={{ duration: 3, repeat: Infinity }}
-      />
-      <motion.circle
-        cx="110"
-        cy="79"
-        r="2.3"
-        fill={stroke}
-        animate={{ scale: [1, 1.35, 1], opacity: [0.75, 1, 0.75] }}
-        transition={{ duration: 3, delay: 1.5, repeat: Infinity }}
-      />
+      <circle cx="110" cy="11" r="2.3" fill={stroke} />
+      <circle cx="110" cy="79" r="2.3" fill={stroke} />
       <text
         x="110"
         y="50"

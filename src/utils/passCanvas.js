@@ -7,11 +7,11 @@ import { WEDDING_DATA } from '../data/weddingData';
 const W = 1080;
 const H = 1920;
 const C = {
-  sindoor: '#A61C24',
-  deep: '#781117',
-  ivory: '#FAF7F2',
-  gold: '#C59B38',
-  goldLight: '#E6CA7E',
+  sindoor: '#8E141C',
+  deep: '#5E0B10',
+  ivory: '#FBF6EE',
+  gold: '#B88A2E',
+  goldLight: '#E4C77B',
 };
 
 const SCRIPT = '"Great Vibes", cursive';
@@ -214,7 +214,7 @@ export async function renderPassBlob({ name = 'Our Honoured Guest' } = {}) {
 
   ctx.fillStyle = C.goldLight;
   ctx.font = `600 28px ${SANS}`;
-  spaced(ctx, 'ROYAL GUEST PASS', W / 2, 372, 9);
+  spaced(ctx, 'NIMANTRAN PATRA', W / 2, 372, 9);
 
   ctx.fillStyle = C.ivory;
   ctx.shadowColor = 'rgba(0,0,0,0.25)';
@@ -292,5 +292,5 @@ export async function renderPassBlob({ name = 'Our Honoured Guest' } = {}) {
 
 export function passFileName(name) {
   const slug = name.trim().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').slice(0, 40) || 'Guest';
-  return `Royal-Guest-Pass-${slug}.png`;
+  return `Nimantran-Patra-${slug}.png`;
 }

@@ -16,7 +16,7 @@ function BoronStage() {
     if (next === 3) {
       soundEngine.playShankha();
       window.dispatchEvent(new CustomEvent('wedding-petal-burst'));
-      toast('বরণ · Boron blessings complete ✦');
+      toast('বরণ · Boron blessings complete');
     } else {
       soundEngine.playKansaThali();
     }
@@ -39,8 +39,9 @@ function BoronStage() {
       >
         <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden="true">
           {/* Pratyush Caricature Silhouette at Threshold */}
-          <path d="M 90 156 C 90 116, 150 116, 150 156 Z" fill="#FAF7F2" stroke="#C59B38" strokeWidth="1.5" />
-          <path d="M 102 124 L 138 156" stroke="#A61C24" strokeWidth="6.5" strokeLinecap="round" opacity="0.9" />
+          <path d="M 88 156 C 88 122, 102 113, 120 113 C 138 113, 152 122, 152 156 Z" fill="#FAF7F2" stroke="#C59B38" strokeWidth="1.5" />
+          <rect x="113" y="103" width="14" height="16" rx="5" fill="#F2C8A4" stroke="#2A2320" strokeWidth="1" />
+          <path d="M 103 118 L 136 155" stroke="#A61C24" strokeWidth="6.5" strokeLinecap="round" opacity="0.9" />
           <circle cx="120" cy="88" r="20" fill="#F2C8A4" stroke="#2A2320" strokeWidth="1.2" />
           <path d="M 100 84 C 100 66, 140 66, 140 84 C 132 75, 108 75, 100 84 Z" fill="#2A2320" />
           <path d="M 102 70 L 120 30 L 138 70 Z" fill="#FFFFFF" stroke="#C59B38" strokeWidth="1.5" />
@@ -93,7 +94,7 @@ function BoronStage() {
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.95 }}
           onClick={bless}
-          className="mt-4 inline-flex min-h-[42px] items-center rounded-full bg-sindoor px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-ivory shadow-sm transition-colors hover:bg-sindoor-deep"
+          className="mt-4 inline-flex min-h-[42px] items-center rounded-sm bg-sindoor px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-ivory transition-colors hover:bg-sindoor-deep"
         >
           {circles >= 3 ? 'Replay Boron' : `Circle Kulo (${circles + 1} / 3)`}
         </motion.button>
@@ -112,7 +113,7 @@ function CoupleCaricatureStage() {
     if (next) {
       soundEngine.playShubhoDrishti();
       window.dispatchEvent(new CustomEvent('wedding-petal-burst'));
-      toast('শুভদৃষ্টি · Sayanee & Pratyush ✦');
+      toast('শুভদৃষ্টি · Sayanee & Pratyush');
     } else {
       soundEngine.playSoftTick();
     }
@@ -134,22 +135,12 @@ function CoupleCaricatureStage() {
         className="relative flex h-44 w-full max-w-[256px] shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-sm border border-kansa/35 bg-gradient-to-b from-ivory to-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-kansa sm:w-64"
       >
         {revealed && (
-          <>
-            <motion.span
-              initial={{ scale: 0.4, opacity: 0.9 }}
-              animate={{ scale: 2.2, opacity: 0 }}
-              transition={{ duration: 0.9, ease: EASE }}
-              className="pointer-events-none absolute h-20 w-20 rounded-full border-2 border-kansa bg-kansa/15"
-            />
-            <motion.span
-              initial={{ y: 8, opacity: 0 }}
-              animate={{ y: -46, opacity: [0, 1, 0] }}
-              transition={{ duration: 1.6, repeat: Infinity }}
-              className="pointer-events-none absolute top-14 text-sm text-sindoor"
-            >
-              ♥
-            </motion.span>
-          </>
+          <motion.span
+            initial={{ scale: 0.4, opacity: 0.9 }}
+            animate={{ scale: 2.2, opacity: 0 }}
+            transition={{ duration: 0.9, ease: EASE }}
+            className="pointer-events-none absolute h-20 w-20 rounded-full border-2 border-kansa bg-kansa/15"
+          />
         )}
 
         <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden="true">
@@ -158,8 +149,9 @@ function CoupleCaricatureStage() {
             transition={{ type: 'spring', stiffness: 160, damping: 16 }}
             style={{ transformOrigin: '78px 140px' }}
           >
-            <path d="M 48 156 C 48 118, 108 118, 108 156 Z" fill="#FAF7F2" stroke="#C59B38" strokeWidth="1.5" />
-            <path d="M 60 124 L 96 156" stroke="#A61C24" strokeWidth="7" strokeLinecap="round" opacity="0.9" />
+            <path d="M 48 156 C 48 122, 60 113, 78 113 C 96 113, 108 122, 108 156 Z" fill="#FAF7F2" stroke="#C59B38" strokeWidth="1.5" />
+            <rect x="71" y="103" width="14" height="16" rx="5" fill="#F2C8A4" stroke="#2A2320" strokeWidth="1" />
+            <path d="M 62 118 L 94 155" stroke="#A61C24" strokeWidth="7" strokeLinecap="round" opacity="0.9" />
             <circle cx="78" cy="86" r="22" fill="#F2C8A4" stroke="#2A2320" strokeWidth="1.2" />
             <path d="M 56 82 C 56 64, 100 64, 100 82 C 92 72, 64 72, 56 82 Z" fill="#2A2320" />
             <path d="M 58 68 L 78 24 L 98 68 Z" fill="#FFFFFF" stroke="#C59B38" strokeWidth="1.6" />
@@ -177,8 +169,9 @@ function CoupleCaricatureStage() {
             transition={{ type: 'spring', stiffness: 160, damping: 16 }}
             style={{ transformOrigin: '162px 140px' }}
           >
-            <path d="M 132 156 C 132 114, 192 114, 192 156 Z" fill="#A61C24" stroke="#E6CA7E" strokeWidth="1.5" />
-            <path d="M 140 124 Q 162 142 184 124" fill="none" stroke="#E6CA7E" strokeWidth="2.2" />
+            <path d="M 132 156 C 132 122, 144 113, 162 113 C 180 113, 192 122, 192 156 Z" fill="#A61C24" stroke="#E6CA7E" strokeWidth="1.5" />
+            <rect x="155" y="104" width="14" height="15" rx="5" fill="#F4CEAE" stroke="#2A2320" strokeWidth="1" />
+            <path d="M 142 120 Q 162 138 182 120" fill="none" stroke="#E6CA7E" strokeWidth="2.2" />
             <circle cx="162" cy="84" r="25" fill="#2A2320" />
             <circle cx="162" cy="88" r="21" fill="#F4CEAE" stroke="#2A2320" strokeWidth="1.2" />
             <path d="M 142 68 Q 162 42 182 68 Z" fill="#FFFFFF" stroke="#C59B38" strokeWidth="1.6" />
@@ -196,15 +189,23 @@ function CoupleCaricatureStage() {
 
             <motion.g
               animate={{
-                y: revealed ? 34 : 0,
-                opacity: revealed ? 0.25 : 1,
-                scale: revealed ? 0.85 : 1,
+                y: revealed ? 30 : 0,
+                opacity: revealed ? 0.72 : 1,
+                scale: revealed ? 0.88 : 1,
               }}
               transition={{ duration: 0.75, ease: EASE }}
               style={{ transformOrigin: '162px 104px' }}
             >
-              <path d="M 150 72 C 160 80, 162 98, 150 105 C 138 98, 140 80, 150 72 Z" fill="#1E5631" stroke="#E6CA7E" strokeWidth="1.2" />
-              <path d="M 174 72 C 184 80, 186 98, 174 105 C 162 98, 164 80, 174 72 Z" fill="#246A3B" stroke="#E6CA7E" strokeWidth="1.2" />
+              <g transform="translate(149, 89) rotate(-10)">
+                <path d="M 0 -19 C 7 -11, 14 -3, 13 6 C 12 13, 5 14, 0 9 C -5 14, -12 13, -13 6 C -14 -3, -7 -11, 0 -19 Z" fill="#1E5631" stroke="#E6CA7E" strokeWidth="1.2" strokeLinejoin="round" />
+                <path d="M 0 -16 L 0 19" stroke="#E6CA7E" strokeWidth="0.95" strokeLinecap="round" />
+                <path d="M 0 8 C 6 5, 7 -4, 1 -13 M 0 8 C -6 5, -7 -4, -1 -13 M 0 8 C 10 9, 11 0, 4 -9 M 0 8 C -10 9, -11 0, -4 -9" fill="none" stroke="#E6CA7E" strokeWidth="0.65" opacity="0.82" strokeLinecap="round" />
+              </g>
+              <g transform="translate(175, 89) rotate(10)">
+                <path d="M 0 -19 C 7 -11, 14 -3, 13 6 C 12 13, 5 14, 0 9 C -5 14, -12 13, -13 6 C -14 -3, -7 -11, 0 -19 Z" fill="#246A3B" stroke="#E6CA7E" strokeWidth="1.2" strokeLinejoin="round" />
+                <path d="M 0 -16 L 0 19" stroke="#E6CA7E" strokeWidth="0.95" strokeLinecap="round" />
+                <path d="M 0 8 C 6 5, 7 -4, 1 -13 M 0 8 C -6 5, -7 -4, -1 -13 M 0 8 C 10 9, 11 0, 4 -9 M 0 8 C -10 9, -11 0, -4 -9" fill="none" stroke="#E6CA7E" strokeWidth="0.65" opacity="0.82" strokeLinecap="round" />
+              </g>
             </motion.g>
           </motion.g>
         </svg>
@@ -228,7 +229,7 @@ function CoupleCaricatureStage() {
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.95 }}
           onClick={toggle}
-          className="mt-4 inline-flex min-h-[42px] items-center rounded-full bg-sindoor px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-ivory shadow-sm transition-colors hover:bg-sindoor-deep"
+          className="mt-4 inline-flex min-h-[42px] items-center rounded-sm bg-sindoor px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-ivory transition-colors hover:bg-sindoor-deep"
         >
           {revealed ? 'Reset Betel Leaves' : 'Reveal Shubho Drishti'}
         </motion.button>
@@ -245,7 +246,7 @@ function KhoiDaanStage() {
     setOfferings((c) => c + 1);
     soundEngine.playHoludSplash();
     if ((offerings + 1) % 3 === 0) {
-      toast('খই দান · Offerings accepted by the sacred fire ✦');
+      toast('খই দান · Offerings accepted by the sacred fire');
     }
   };
 
@@ -329,7 +330,7 @@ function KhoiDaanStage() {
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.95 }}
           onClick={tossKhoi}
-          className="mt-4 inline-flex min-h-[42px] items-center rounded-full bg-sindoor px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-ivory shadow-sm transition-colors hover:bg-sindoor-deep"
+          className="mt-4 inline-flex min-h-[42px] items-center rounded-sm bg-sindoor px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-ivory transition-colors hover:bg-sindoor-deep"
         >
           Offer Khoi to Agni
         </motion.button>
@@ -348,7 +349,7 @@ function SindoorDaanStage() {
     if (next) {
       soundEngine.playPradipLit();
       window.dispatchEvent(new CustomEvent('wedding-petal-burst'));
-      toast('সিঁদুরদান · Blessed in eternal vermilion ✦');
+      toast('সিঁদুরদান · Blessed in eternal vermilion');
     } else {
       soundEngine.playSoftTick();
     }
@@ -450,7 +451,7 @@ function SindoorDaanStage() {
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.95 }}
           onClick={applySindoor}
-          className="mt-4 inline-flex min-h-[42px] items-center rounded-full bg-sindoor px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-ivory shadow-sm transition-colors hover:bg-sindoor-deep"
+          className="mt-4 inline-flex min-h-[42px] items-center rounded-sm bg-sindoor px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-ivory transition-colors hover:bg-sindoor-deep"
         >
           {applied ? 'Replay Sindoor Daan' : 'Apply Sindoor'}
         </motion.button>
@@ -489,7 +490,7 @@ export default function BiyeRitualsInteractive() {
                   soundEngine.playSoftTick();
                   setTab(item.id);
                 }}
-                className={`relative min-h-[38px] rounded-full px-2.5 text-center font-sans text-[9.5px] font-semibold uppercase tracking-[0.09em] transition-colors sm:px-3 sm:text-[10px] sm:tracking-[0.12em] ${
+                className={`relative min-h-[38px] rounded-sm px-2.5 text-center font-sans text-[9.5px] font-semibold uppercase tracking-[0.09em] transition-colors sm:px-3 sm:text-[10px] sm:tracking-[0.12em] ${
                   active ? 'text-ivory' : 'text-sindoor hover:bg-ivory'
                 }`}
               >
@@ -497,7 +498,7 @@ export default function BiyeRitualsInteractive() {
                   <motion.span
                     layoutId="biyeRitualPill"
                     transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-                    className="absolute inset-0 rounded-full bg-sindoor shadow-sm"
+                    className="absolute inset-0 rounded-sm bg-sindoor"
                   />
                 )}
                 <span className="relative z-10">{item.label}</span>

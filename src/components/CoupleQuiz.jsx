@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { RotateCcw, Sparkles } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 import { WEDDING_DATA } from '../data/weddingData';
 import { soundEngine } from '../utils/soundEngine';
 import { useLang } from '../context/LangContext';
@@ -151,8 +151,8 @@ export default function CoupleQuiz() {
                   transition={{ duration: 0.5, ease: LUXURY_EASE }}
                   className="pt-6 text-center"
                 >
-                  <Sparkles aria-hidden="true" className="mx-auto h-6 w-6 text-kansa" />
-                  <p className="mt-2 font-sans text-[10px] font-semibold uppercase tracking-[0.24em] text-kansa-muted">
+                  <span aria-hidden="true" className="mx-auto block h-px w-12 bg-kansa" />
+                  <p className="mt-3 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-kansa-muted">
                     You scored {finalScore} / {QUIZ.length}
                   </p>
                   <h3 className="mt-1 font-script text-4xl text-sindoor sm:text-5xl">{VERDICTS[finalScore].title}</h3>
@@ -161,14 +161,14 @@ export default function CoupleQuiz() {
                     <a
                       href="#celebrations"
                       onClick={() => soundEngine.playSoftTick()}
-                      className="inline-flex min-h-[44px] items-center rounded-full bg-sindoor px-6 font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-ivory shadow-md transition-colors hover:bg-sindoor-deep"
+                      className="inline-flex min-h-[44px] items-center rounded-sm bg-sindoor px-6 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-ivory transition-colors hover:bg-sindoor-deep"
                     >
                       View Ceremony
                     </a>
                     <button
                       type="button"
                       onClick={restart}
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-kansa bg-cream px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-sindoor transition-colors hover:bg-kansa/20"
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-kansa bg-cream px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-sindoor transition-colors hover:bg-kansa/20"
                     >
                       <RotateCcw aria-hidden="true" className="h-3.5 w-3.5" />
                       Play Again

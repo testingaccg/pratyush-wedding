@@ -136,112 +136,134 @@ export function ToporMukutEmblem({ className = 'h-16 w-44' }) {
 }
 
 /**
+ * Fine-art Kolkata Alpona / Kolka corner engraving for Biye Patro framing.
+ */
+export function AlponaCorner({ className = 'h-12 w-12' }) {
+  return (
+    <svg viewBox="0 0 64 64" className={`pointer-events-none select-none ${className}`} fill="none" aria-hidden="true">
+      <path d="M 4 56 V 12 Q 4 4 12 4 H 56" stroke="#B88A2E" strokeWidth="1.2" />
+      <path d="M 10 46 V 14 Q 10 10 14 10 H 46" stroke="#8E141C" strokeOpacity="0.45" strokeWidth="0.9" strokeDasharray="2 2.5" />
+      {/* Stylized Kolkata Kolka & lotus petal curve */}
+      <path d="M 14 14 C 24 14, 30 18, 32 25 C 23 26, 16 22, 14 14 Z" fill="#E4C77B" fillOpacity="0.32" stroke="#B88A2E" strokeWidth="0.95" />
+      <path d="M 14 14 C 14 24, 18 30, 25 32 C 26 23, 22 16, 14 14 Z" fill="#8E141C" fillOpacity="0.14" stroke="#8E141C" strokeOpacity="0.55" strokeWidth="0.95" />
+      <circle cx="13" cy="13" r="2.2" fill="#8E141C" fillOpacity="0.75" />
+      <circle cx="38" cy="10" r="1.4" fill="#B88A2E" />
+      <circle cx="10" cy="38" r="1.4" fill="#B88A2E" />
+    </svg>
+  );
+}
+
+/**
  * Editorial Bengali Bor & Kone (Sayanee & Pratyush) watermark artwork
  * framed by an Alpona lotus halo & Paan Pata motifs (zero candles/architecture).
  */
 export function BengaliCoupleWatermark({ className = 'h-full w-full' }) {
   return (
-    <div className={`relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-b from-ivory via-cream/70 to-ivory ${className}`}>
+    <div className={`relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-b from-[#F4E8D8] via-[#EEDEC8] to-[#F4E8D8] ${className}`}>
       {/* Soft rotating Alpona halo behind the couple */}
       <AlponaMandala
         className="absolute h-[112%] w-[112%]"
-        opacity={0.18}
+        opacity={0.2}
         duration={90}
       />
 
       <svg viewBox="0 0 320 400" className="relative z-10 h-full w-full" aria-hidden="true">
         <defs>
           <radialGradient id="coupleHaloGlow" cx="50%" cy="48%" r="46%">
-            <stop offset="0%" stopColor="#E6CA7E" stopOpacity="0.28" />
-            <stop offset="65%" stopColor="#FAF7F2" stopOpacity="0.06" />
-            <stop offset="100%" stopColor="#FAF7F2" stopOpacity="0" />
+            <stop offset="0%" stopColor="#E4C77B" stopOpacity="0.34" />
+            <stop offset="65%" stopColor="#FBF6EE" stopOpacity="0.12" />
+            <stop offset="100%" stopColor="#F4E8D8" stopOpacity="0" />
           </radialGradient>
         </defs>
 
         {/* Fine-art double hairline frame */}
-        <rect x="14" y="14" width="292" height="372" rx="146" fill="url(#coupleHaloGlow)" stroke="#C59B38" strokeOpacity="0.45" strokeWidth="1" />
-        <rect x="22" y="22" width="276" height="356" rx="138" fill="none" stroke="#A61C24" strokeOpacity="0.22" strokeWidth="0.9" strokeDasharray="3 4" />
+        <rect x="14" y="14" width="292" height="372" rx="146" fill="url(#coupleHaloGlow)" stroke="#B88A2E" strokeOpacity="0.55" strokeWidth="1" />
+        <rect x="22" y="22" width="276" height="356" rx="138" fill="none" stroke="#8E141C" strokeOpacity="0.26" strokeWidth="0.9" strokeDasharray="3 4" />
 
         {/* Top Shubho Swastika / Lotus flourish */}
         <g transform="translate(160, 48)">
-          <path d="M 0 -14 C 6 -6, 6 4, 0 10 C -6 4, -6 -6, 0 -14 Z" fill="#A61C24" fillOpacity="0.16" stroke="#C59B38" strokeWidth="1" />
-          <path d="M -12 -3 C -6 -2, -2 2, 0 8 C -6 8, -11 4, -12 -3 Z" fill="#E6CA7E" fillOpacity="0.25" stroke="#C59B38" strokeWidth="0.9" />
-          <path d="M 12 -3 C 6 -2, 2 2, 0 8 C 6 8, 11 4, 12 -3 Z" fill="#E6CA7E" fillOpacity="0.25" stroke="#C59B38" strokeWidth="0.9" />
-          <circle cx="0" cy="-16" r="2.2" fill="#A61C24" fillOpacity="0.65" />
+          <path d="M 0 -14 C 6 -6, 6 4, 0 10 C -6 4, -6 -6, 0 -14 Z" fill="#8E141C" fillOpacity="0.18" stroke="#B88A2E" strokeWidth="1" />
+          <path d="M -12 -3 C -6 -2, -2 2, 0 8 C -6 8, -11 4, -12 -3 Z" fill="#E4C77B" fillOpacity="0.28" stroke="#B88A2E" strokeWidth="0.9" />
+          <path d="M 12 -3 C 6 -2, 2 2, 0 8 C 6 8, 11 4, 12 -3 Z" fill="#E4C77B" fillOpacity="0.28" stroke="#B88A2E" strokeWidth="0.9" />
+          <circle cx="0" cy="-16" r="2.2" fill="#8E141C" fillOpacity="0.7" />
         </g>
 
         {/* Left: Bengali Bride (Kone — Mukut, Chandan, Banarasi Drape & Veil) */}
-        <g transform="translate(18, 28)" opacity="0.88">
+        <g transform="translate(18, 28)" opacity="0.92">
           {/* Crimson silk veil / Lajja Bastra */}
-          <path d="M 52 285 C 50 185, 76 112, 108 104 C 138 112, 160 185, 162 285 Z" fill="#A61C24" fillOpacity="0.14" stroke="#A61C24" strokeOpacity="0.55" strokeWidth="1.3" />
-          <path d="M 58 282 C 62 190, 82 122, 108 114 C 132 122, 152 190, 154 282" fill="none" stroke="#C59B38" strokeWidth="1.4" strokeDasharray="2.5 2.5" />
+          <path d="M 50 288 C 48 185, 76 112, 108 104 C 138 112, 164 185, 166 288 Z" fill="#8E141C" fillOpacity="0.16" stroke="#8E141C" strokeOpacity="0.6" strokeWidth="1.3" />
+          <path d="M 56 285 C 60 190, 82 122, 108 114 C 132 122, 154 190, 158 285" fill="none" stroke="#B88A2E" strokeWidth="1.4" strokeDasharray="2.5 2.5" />
 
-          {/* Bridal Banarasi Silhouette & Gold Garland */}
-          <path d="M 60 288 C 62 225, 154 225, 156 288 Z" fill="#A61C24" fillOpacity="0.24" stroke="#A61C24" strokeOpacity="0.7" strokeWidth="1.3" />
-          <path d="M 78 236 Q 108 264 138 236" fill="none" stroke="#C59B38" strokeWidth="2.4" />
-          <path d="M 84 242 Q 108 268 132 242" fill="none" stroke="#FAF7F2" strokeWidth="1.1" strokeDasharray="2 3" />
+          {/* Bridal Banarasi Shoulders & Draped Garlands */}
+          <path d="M 58 288 C 58 232, 78 214, 108 214 C 138 214, 158 232, 158 288 Z" fill="#8E141C" fillOpacity="0.26" stroke="#8E141C" strokeOpacity="0.75" strokeWidth="1.3" />
+          <rect x="99" y="201" width="18" height="22" rx="7" fill="#F6D8BE" stroke="#B88A2E" strokeWidth="1" />
+          <path d="M 94 215 Q 108 224 122 215" fill="none" stroke="#B88A2E" strokeWidth="1.6" />
+          <path d="M 78 224 Q 108 256 138 224" fill="none" stroke="#B88A2E" strokeWidth="2.4" />
+          <path d="M 85 230 Q 108 260 131 230" fill="none" stroke="#FBF6EE" strokeWidth="1.1" strokeDasharray="2 3" />
 
           {/* Hair bun & Head */}
-          <circle cx="108" cy="176" r="30" fill="#2A2320" fillOpacity="0.85" />
-          <circle cx="108" cy="182" r="25" fill="#F6D8BE" stroke="#C59B38" strokeWidth="1.2" />
+          <circle cx="108" cy="176" r="30" fill="#2A2320" fillOpacity="0.88" />
+          <circle cx="108" cy="182" r="25" fill="#F6D8BE" stroke="#B88A2E" strokeWidth="1.2" />
 
           {/* Traditional White Shola Mukut */}
-          <path d="M 82 162 C 84 140, 94 126, 108 122 C 122 126, 132 140, 134 162 Z" fill="#FAF7F2" stroke="#C59B38" strokeWidth="1.4" />
-          <path d="M 80 162 Q 108 168 136 162" stroke="#A61C24" strokeWidth="1.8" />
-          <circle cx="108" cy="118" r="2.8" fill="#A61C24" />
-          <path d="M 90 152 Q 108 136 126 152" fill="none" stroke="#C59B38" strokeWidth="0.9" />
+          <path d="M 82 162 C 84 140, 94 126, 108 122 C 122 126, 132 140, 134 162 Z" fill="#FBF6EE" stroke="#B88A2E" strokeWidth="1.4" />
+          <path d="M 80 162 Q 108 168 136 162" stroke="#8E141C" strokeWidth="1.8" />
+          <circle cx="108" cy="118" r="2.8" fill="#8E141C" />
+          <path d="M 90 152 Q 108 136 126 152" fill="none" stroke="#B88A2E" strokeWidth="0.9" />
 
           {/* Chandan dots, Sindoor bindi, Eyes & Nath */}
-          <circle cx="108" cy="170" r="3" fill="#A61C24" />
+          <circle cx="108" cy="170" r="3" fill="#8E141C" />
           {[-11, -6, 6, 11].map((dx) => (
-            <circle key={dx} cx={108 + dx} cy={167 + Math.abs(dx) * 0.22} r="1.2" fill="#FAF7F2" />
+            <circle key={dx} cx={108 + dx} cy={167 + Math.abs(dx) * 0.22} r="1.2" fill="#FBF6EE" />
           ))}
           <path d="M 93 182 Q 98 185 103 182 M 113 182 Q 118 185 123 182" fill="none" stroke="#2A2320" strokeWidth="1.3" strokeLinecap="round" />
-          <circle cx="116" cy="190" r="3.4" fill="none" stroke="#C59B38" strokeWidth="1.1" />
-          <path d="M 101 196 Q 108 201 115 196" fill="none" stroke="#A61C24" strokeWidth="1.3" strokeLinecap="round" />
+          <circle cx="116" cy="190" r="3.4" fill="none" stroke="#B88A2E" strokeWidth="1.1" />
+          <path d="M 101 196 Q 108 201 115 196" fill="none" stroke="#8E141C" strokeWidth="1.3" strokeLinecap="round" />
         </g>
 
         {/* Right: Bengali Groom (Bor — Topor, Jor & Panjabi) */}
-        <g transform="translate(88, 22)" opacity="0.88">
-          {/* Ivory Panjabi & Crimson-Gold Jor Stole */}
-          <path d="M 88 294 C 90 226, 182 226, 184 294 Z" fill="#FAF7F2" stroke="#C59B38" strokeWidth="1.4" />
-          <path d="M 106 238 L 166 294" stroke="#A61C24" strokeOpacity="0.65" strokeWidth="8" strokeLinecap="round" />
-          <path d="M 110 242 Q 136 266 162 242" fill="none" stroke="#C59B38" strokeWidth="2.2" />
+        <g transform="translate(88, 22)" opacity="0.92">
+          {/* Ivory Panjabi Shoulders, Neck & Crimson-Gold Jor Stole */}
+          <path d="M 86 294 C 86 234, 106 216, 136 216 C 166 216, 186 234, 186 294 Z" fill="#FBF6EE" stroke="#B88A2E" strokeWidth="1.4" />
+          <rect x="127" y="199" width="18" height="24" rx="7" fill="#F2CEB0" stroke="#B88A2E" strokeWidth="1" />
+          <path d="M 122 216 Q 136 224 150 216" fill="none" stroke="#B88A2E" strokeWidth="1.5" />
+          <path d="M 111 223 L 165 292" stroke="#8E141C" strokeOpacity="0.68" strokeWidth="8" strokeLinecap="round" />
+          <path d="M 112 224 Q 136 254 160 224" fill="none" stroke="#B88A2E" strokeWidth="2.2" />
 
           {/* Head & Hair */}
-          <circle cx="136" cy="180" r="25" fill="#F2CEB0" stroke="#C59B38" strokeWidth="1.2" />
-          <path d="M 111 174 C 111 154, 161 154, 161 174 C 151 163, 121 163, 111 174 Z" fill="#2A2320" fillOpacity="0.85" />
+          <circle cx="136" cy="180" r="25" fill="#F2CEB0" stroke="#B88A2E" strokeWidth="1.2" />
+          <path d="M 111 174 C 111 154, 161 154, 161 174 C 151 163, 121 163, 111 174 Z" fill="#2A2320" fillOpacity="0.88" />
 
           {/* Conical Bengali Topor */}
-          <path d="M 112 158 L 136 102 L 160 158 Z" fill="#FAF7F2" stroke="#C59B38" strokeWidth="1.5" />
-          <ellipse cx="136" cy="158" rx="26" ry="5" fill="#FAF7F2" stroke="#C59B38" strokeWidth="1.4" />
-          <path d="M 118 144 H 154 M 124 130 H 148" stroke="#C59B38" strokeWidth="0.9" strokeDasharray="2 2" />
-          <circle cx="136" cy="99" r="3" fill="#A61C24" />
-          <circle cx="110" cy="158" r="2.2" fill="#E6CA7E" stroke="#C59B38" strokeWidth="0.7" />
-          <circle cx="162" cy="158" r="2.2" fill="#E6CA7E" stroke="#C59B38" strokeWidth="0.7" />
+          <path d="M 112 158 L 136 102 L 160 158 Z" fill="#FBF6EE" stroke="#B88A2E" strokeWidth="1.5" />
+          <ellipse cx="136" cy="158" rx="26" ry="5" fill="#FBF6EE" stroke="#B88A2E" strokeWidth="1.4" />
+          <path d="M 118 144 H 154 M 124 130 H 148" stroke="#B88A2E" strokeWidth="0.9" strokeDasharray="2 2" />
+          <circle cx="136" cy="99" r="3" fill="#8E141C" />
+          <circle cx="110" cy="158" r="2.2" fill="#E4C77B" stroke="#B88A2E" strokeWidth="0.7" />
+          <circle cx="162" cy="158" r="2.2" fill="#E4C77B" stroke="#B88A2E" strokeWidth="0.7" />
 
           {/* Eyes & Gentle Smile */}
           <circle cx="127" cy="182" r="2" fill="#2A2320" />
           <circle cx="145" cy="182" r="2" fill="#2A2320" />
-          <path d="M 129 193 Q 136 198 143 193" fill="none" stroke="#781117" strokeWidth="1.3" strokeLinecap="round" />
+          <path d="M 129 193 Q 136 198 143 193" fill="none" stroke="#5E0B10" strokeWidth="1.3" strokeLinecap="round" />
         </g>
 
         {/* Twin Paan Pata & Sacred Sindoor Dots Below */}
         <g transform="translate(160, 336)">
-          <path d="M -24 -6 C -16 -18, -2 -18, 0 -4 C -6 6, -18 4, -24 -6 Z" fill="#2D6A4F" fillOpacity="0.16" stroke="#2D6A4F" strokeOpacity="0.55" strokeWidth="1" />
-          <path d="M 24 -6 C 16 -18, 2 -18, 0 -4 C 6 6, 18 4, 24 -6 Z" fill="#2D6A4F" fillOpacity="0.16" stroke="#2D6A4F" strokeOpacity="0.55" strokeWidth="1" />
-          <circle cx="0" cy="-4" r="3.2" fill="#A61C24" fillOpacity="0.7" />
+          <path d="M -24 -6 C -16 -18, -2 -18, 0 -4 C -6 6, -18 4, -24 -6 Z" fill="#2D6A4F" fillOpacity="0.18" stroke="#2D6A4F" strokeOpacity="0.58" strokeWidth="1" />
+          <path d="M 24 -6 C 16 -18, 2 -18, 0 -4 C 6 6, 18 4, 24 -6 Z" fill="#2D6A4F" fillOpacity="0.18" stroke="#2D6A4F" strokeOpacity="0.58" strokeWidth="1" />
+          <circle cx="0" cy="-4" r="3.2" fill="#8E141C" fillOpacity="0.75" />
         </g>
 
         <text
           x="160"
           y="366"
           textAnchor="middle"
-          fill="#7D5E1B"
+          fill="#735316"
           fontFamily="Noto Serif Bengali, serif"
           fontSize="13"
           letterSpacing="1.2"
-          opacity="0.85"
+          opacity="0.9"
         >
           শুভদৃষ্টি · সায়নী ও প্রত্যূষ
         </text>

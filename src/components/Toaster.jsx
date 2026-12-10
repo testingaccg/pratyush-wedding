@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles } from 'lucide-react';
 
 /** Listens for `wedding-toast` events (see utils/toast.js) and shows one at a time. */
 export default function Toaster() {
@@ -34,9 +33,9 @@ export default function Toaster() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.98 }}
             transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-            className="flex max-w-sm items-center gap-2.5 rounded-full border border-kansa/60 bg-sindoor px-5 py-3 font-sans text-xs font-semibold tracking-wide text-ivory shadow-2xl"
+            className="flex max-w-sm items-center gap-2.5 rounded-sm border border-kansa/60 bg-sindoor px-5 py-3 font-sans text-xs font-semibold tracking-wide text-ivory shadow-lg"
           >
-            <Sparkles aria-hidden="true" className="h-4 w-4 shrink-0 text-kansa-light" />
+            <span aria-hidden="true" className="h-2 w-2 shrink-0 rotate-45 bg-kansa-light" />
             {msg.text}
           </motion.div>
         )}

@@ -91,14 +91,25 @@ export default function StoryGallery() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.7, ease: LUXURY_EASE }}
-          className="text-center"
+          className="flex flex-col items-center gap-4 text-center sm:flex-row sm:items-end sm:justify-between sm:text-left"
         >
-          <h2 className="mt-2 font-serif text-4xl font-semibold text-sindoor sm:text-5xl">
-            {lang === 'bn' ? <span lang="bn" className="font-bengali">স্মৃতির অ্যালবাম</span> : 'Moments We Cherish'}
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl font-serif text-lg italic text-ink/75">
-            Glimpses into our story—from college days in Pondicherry to forever together.
-          </p>
+          <div>
+            <h2 className="font-serif text-4xl font-semibold text-sindoor sm:text-5xl">
+              {lang === 'bn' ? <span lang="bn" className="font-bengali">স্মৃতির অ্যালবাম</span> : 'Moments We Cherish'}
+            </h2>
+            <p className="mt-2 max-w-xl font-serif text-lg italic text-ink/75">
+              Glimpses into our story—from college days in Pondicherry to forever together.
+            </p>
+          </div>
+          <motion.button
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            onClick={() => openSlide(0)}
+            className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-sm bg-sindoor px-5 py-2.5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-ivory transition-colors hover:bg-sindoor-deep"
+          >
+            <Images className="h-4 w-4 text-kansa-light" />
+            Open Full Story Carousel
+          </motion.button>
         </motion.div>
 
         <div className="mt-10 grid gap-5 sm:mt-12 sm:grid-cols-3 sm:gap-6">
@@ -113,8 +124,8 @@ export default function StoryGallery() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 'some' }}
                 transition={{ duration: 0.6, delay: idx * 0.06, ease: LUXURY_EASE }}
-                whileHover={{ y: -5 }}
-                className="group relative flex h-full flex-col overflow-hidden rounded-sm border border-kansa/45 bg-ivory p-3 text-left shadow-sm transition-shadow hover:shadow-xl"
+                whileHover={{ y: -4 }}
+                className="group relative flex h-full flex-col overflow-hidden rounded-sm border border-kansa/45 bg-ivory p-3 text-left transition-colors hover:border-sindoor/55"
               >
                 <span
                   aria-hidden="true"
@@ -124,6 +135,9 @@ export default function StoryGallery() {
                   {thumb ? (
                     <img
                       src={thumb}
+                      width="640"
+                      height="480"
+                      loading="lazy"
                       alt={item.title}
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
@@ -135,7 +149,7 @@ export default function StoryGallery() {
                   )}
                 </div>
                 <div className="pt-3">
-                  <h3 className="font-serif text-xl font-semibold text-sindoor">
+                  <h3 className="font-serif text-xl font-semibold text-ink">
                     {item.title}
                   </h3>
                   <p className="mt-0.5 font-serif text-sm italic text-ink/75">
@@ -145,18 +159,6 @@ export default function StoryGallery() {
               </motion.button>
             );
           })}
-        </div>
-
-        <div className="mt-10 text-center">
-          <motion.button
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.96 }}
-            onClick={() => openSlide(0)}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-sindoor px-6 py-3 font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-ivory shadow-md transition-colors hover:bg-sindoor-deep"
-          >
-            <Images className="h-4 w-4 text-kansa-light" />
-            Open Full Story Carousel
-          </motion.button>
         </div>
       </div>
 
@@ -224,7 +226,7 @@ export default function StoryGallery() {
                     type="button"
                     onClick={prev}
                     aria-label="Previous photo"
-                    className="absolute left-2 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-ivory/85 text-sindoor shadow-md backdrop-blur-sm transition-transform hover:scale-105 sm:left-3 sm:h-11 sm:w-11"
+                    className="absolute left-2 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-ivory/95 text-sindoor shadow-md transition-transform hover:scale-105 sm:left-3 sm:h-11 sm:w-11"
                   >
                     <ChevronLeft className="h-5 w-5" />
                   </button>
@@ -233,12 +235,12 @@ export default function StoryGallery() {
                     type="button"
                     onClick={next}
                     aria-label="Next photo"
-                    className="absolute right-2 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-ivory/85 text-sindoor shadow-md backdrop-blur-sm transition-transform hover:scale-105 sm:right-3 sm:h-11 sm:w-11"
+                    className="absolute right-2 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-ivory/95 text-sindoor shadow-md transition-transform hover:scale-105 sm:right-3 sm:h-11 sm:w-11"
                   >
                     <ChevronRight className="h-5 w-5" />
                   </button>
 
-                  <span className="absolute bottom-3 left-3 rounded-full bg-sindoor/90 px-3 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-ivory">
+                  <span className="absolute bottom-3 left-3 rounded-sm bg-sindoor/90 px-3 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-ivory">
                     {activeIdx + 1} / {slides.length}
                   </span>
                 </div>

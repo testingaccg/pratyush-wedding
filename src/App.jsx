@@ -14,7 +14,7 @@ import CoutureCrest from './components/CoutureCrest';
 import Toaster from './components/Toaster';
 import PetalButton from './components/PetalButton';
 import HostLinkMaker from './components/HostLinkMaker';
-import { IS_HOST } from './utils/guest';
+import { IS_HOST, GUEST } from './utils/guest';
 import { soundEngine } from './utils/soundEngine';
 import { toast } from './utils/toast';
 import { WEDDING_DATA } from './data/weddingData';
@@ -33,10 +33,20 @@ export default function App() {
   };
 
   const launchTattwa = () => {
-    setTattwaKey((k) => k + 1);
+    const next = tattwaKey + 1;
+    setTattwaKey(next);
     soundEngine.playHoludSplash();
     window.dispatchEvent(new CustomEvent('wedding-petal-burst'));
-    toast('শুভ তত্ত্ব · Tattwa Ilish brings sweet blessings');
+    const guestQuip = GUEST.name
+      ? `${GUEST.name}, the Tattwa Ilish insists you save room for Macher Paturi & Nolen Gur!`
+      : 'Two Tattwa Ilish in Topor & Mukut just did a victory shimmy for Sayanee & Pratyush!';
+    const quips = [
+      guestQuip,
+      'শুভ তত্ত্ব · Tattwa Ilish brings sweet blessings & zero wedding-diet rules!',
+      'Pondicherry-to-Kolkata vibe check: 10/10 Ilish energy.',
+      'শুভ বিবাহ · Dancing Ilish confirms Feast begins 7:00 PM onwards!',
+    ];
+    toast(quips[(next - 1) % quips.length]);
   };
 
   return (
@@ -82,17 +92,30 @@ export default function App() {
 
         <footer className="relative overflow-hidden border-t border-kansa/45 bg-sindoor pb-24 pt-9 text-center text-ivory sm:pb-14 sm:pt-10">
           {tattwaKey > 0 && (
-            <div key={tattwaKey} className="tattwa-glide pointer-events-none absolute bottom-6 left-0 z-10 w-36" aria-hidden="true">
-              <svg viewBox="0 0 220 130" className="h-auto w-full drop-shadow-md">
-                <g transform="translate(128, 8) rotate(12)">
-                  <path d="M 14 34 L 22 4 L 30 34 Z" fill="#FFFFFF" stroke="#E6CA7E" strokeWidth="1.6" />
-                  <ellipse cx="22" cy="34" rx="13" ry="4" fill="#FAF7F2" stroke="#E6CA7E" strokeWidth="1.4" />
-                  <circle cx="22" cy="4" r="2.5" fill="#A61C24" />
+            <div key={tattwaKey} className="tattwa-glide pointer-events-none absolute bottom-6 left-0 z-10 flex w-60 items-end gap-1" aria-hidden="true">
+              {/* Bride Ilish (Sayanee) wearing Shola Mukut & Sindoor Bindi */}
+              <svg viewBox="0 0 220 130" className="h-auto w-28 drop-shadow-md">
+                <g transform="translate(132, 10) rotate(8)">
+                  <path d="M 8 34 C 10 18, 16 8, 24 6 C 32 8, 38 18, 40 34 Z" fill="#FBF6EE" stroke="#E4C77B" strokeWidth="1.5" />
+                  <circle cx="24" cy="4" r="2.6" fill="#8E141C" />
                 </g>
-                <path d="M 48 76 C 78 40, 148 38, 192 74 C 148 110, 78 108, 48 76 Z" fill="#FAF7F2" stroke="#E6CA7E" strokeWidth="2.2" />
-                <path d="M 48 76 L 16 54 Q 28 76 16 98 Z" fill="#E6CA7E" stroke="#FAF7F2" strokeWidth="1.6" />
-                <circle cx="164" cy="68" r="3.6" fill="#2A2320" />
-                <path d="M 176 80 Q 182 84 187 79" fill="none" stroke="#A61C24" strokeWidth="1.6" strokeLinecap="round" />
+                <path d="M 48 76 C 78 40, 148 38, 192 74 C 148 110, 78 108, 48 76 Z" fill="#FBF6EE" stroke="#E4C77B" strokeWidth="2.2" />
+                <path d="M 48 76 L 16 54 Q 28 76 16 98 Z" fill="#E4C77B" stroke="#FBF6EE" strokeWidth="1.6" />
+                <circle cx="154" cy="58" r="2.8" fill="#8E141C" />
+                <circle cx="164" cy="68" r="3.6" fill="#261718" />
+                <path d="M 176 80 Q 182 84 187 79" fill="none" stroke="#8E141C" strokeWidth="1.6" strokeLinecap="round" />
+              </svg>
+              {/* Groom Ilish (Pratyush) wearing Conical Topor */}
+              <svg viewBox="0 0 220 130" className="h-auto w-28 drop-shadow-md">
+                <g transform="translate(128, 6) rotate(12)">
+                  <path d="M 14 34 L 22 4 L 30 34 Z" fill="#FBF6EE" stroke="#E4C77B" strokeWidth="1.6" />
+                  <ellipse cx="22" cy="34" rx="13" ry="4" fill="#FBF6EE" stroke="#E4C77B" strokeWidth="1.4" />
+                  <circle cx="22" cy="4" r="2.5" fill="#8E141C" />
+                </g>
+                <path d="M 48 76 C 78 40, 148 38, 192 74 C 148 110, 78 108, 48 76 Z" fill="#FBF6EE" stroke="#E4C77B" strokeWidth="2.2" />
+                <path d="M 48 76 L 16 54 Q 28 76 16 98 Z" fill="#E4C77B" stroke="#FBF6EE" strokeWidth="1.6" />
+                <circle cx="164" cy="68" r="3.6" fill="#261718" />
+                <path d="M 176 80 Q 182 84 187 79" fill="none" stroke="#8E141C" strokeWidth="1.6" strokeLinecap="round" />
               </svg>
             </div>
           )}
@@ -100,10 +123,14 @@ export default function App() {
           <button
             type="button"
             onClick={launchTattwa}
-            aria-label="Celebrate with Tattwa blessings"
-            className="mx-auto inline-block rounded-full p-1 transition-transform hover:scale-105 active:scale-95"
+            aria-label="Make the Tattwa Ilish fish dance"
+            className="mx-auto inline-flex flex-col items-center rounded-sm p-1 transition-transform hover:scale-105 active:scale-95"
           >
             <CoutureCrest light className="h-14 w-36" />
+            <span className="mt-1 inline-flex items-center gap-1.5 rounded-sm border border-kansa-light/40 bg-sindoor-deep/70 px-3 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-kansa-light">
+              <span lang="bn" className="font-bengali text-xs normal-case tracking-normal">মাছের নাচ</span>
+              · Tap for Tattwa Ilish Dance
+            </span>
           </button>
 
           <p className="px-3 py-1 font-script text-4xl leading-[1.2] text-ivory sm:text-5xl">

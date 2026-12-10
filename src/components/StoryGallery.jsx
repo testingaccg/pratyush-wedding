@@ -131,22 +131,30 @@ export default function StoryGallery() {
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-kansa-light/25 to-transparent transition-transform duration-1000 group-hover:translate-x-full"
                 />
-                <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-indigoNight">
-                  {thumb ? (
-                    <img
-                      src={thumb}
-                      width="640"
-                      height="480"
-                      loading="lazy"
-                      alt={item.title}
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                  ) : (
-                    <RoyalArtwork
-                      variant={item.variant}
-                      className="transition-transform duration-700 group-hover:scale-105"
-                    />
-                  )}
+                <div className="w-full shrink-0 border border-kansa/30 bg-cream/90 p-2">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden border border-kansa/45 bg-indigoNight">
+                    {thumb ? (
+                      <>
+                        <img
+                          src={thumb}
+                          width="640"
+                          height="480"
+                          loading="lazy"
+                          alt={item.title}
+                          className="h-full w-full object-cover sepia-[0.14] contrast-[1.03] saturate-[0.94] brightness-[0.99] transition-all duration-700 group-hover:scale-105 group-hover:sepia-[0.04] group-hover:saturate-100"
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#5E0B10]/10 via-transparent to-[#E4C77B]/12 mix-blend-multiply"
+                        />
+                      </>
+                    ) : (
+                      <RoyalArtwork
+                        variant={item.variant}
+                        className="transition-transform duration-700 group-hover:scale-105"
+                      />
+                    )}
+                  </div>
                 </div>
                 <div className="pt-3">
                   <h3 className="font-serif text-xl font-semibold text-ink">
@@ -214,7 +222,7 @@ export default function StoryGallery() {
                         <img
                           src={activeSlide.src}
                           alt={activeSlide.alt}
-                          className="h-full w-full object-contain bg-indigoNight"
+                          className="h-full w-full bg-indigoNight object-contain sepia-[0.06] contrast-[1.02]"
                         />
                       ) : (
                         <RoyalArtwork variant={activeSlide.variant} />

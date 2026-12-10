@@ -134,7 +134,7 @@ export default function ShubhoDrishtiIntro({ onEnter }) {
       animate(angle, OPEN_DEG, { type: 'spring', stiffness: 90, damping: 17, mass: 1 });
     }
     // Safety net in case the fade's completion callback never fires
-    setTimeout(finish, reduced ? 500 : 1600);
+    setTimeout(finish, reduced ? 500 : 2400);
   };
 
   /* ---- Swipe-to-part gesture ---- */
@@ -221,8 +221,8 @@ export default function ShubhoDrishtiIntro({ onEnter }) {
       initial={{ opacity: 1 }}
       animate={{ opacity: opening ? 0 : 1, scale: opening && !reduced ? 1.035 : 1 }}
       transition={{
-        duration: reduced ? 0.35 : 0.7,
-        delay: opening ? (reduced ? 0 : 0.7) : 0,
+        duration: reduced ? 0.35 : 0.75,
+        delay: opening ? (reduced ? 0 : 1.45) : 0,
         ease: EASE,
       }}
       onAnimationComplete={() => {
@@ -231,7 +231,7 @@ export default function ShubhoDrishtiIntro({ onEnter }) {
       className="fixed inset-0 z-50 flex items-center justify-center overflow-hidden bg-sindoor-deep"
       style={{
         backgroundImage:
-          'radial-gradient(ellipse at 50% 45%, #9A1A22 0%, #781117 45%, #4A0A0E 100%)',
+          'radial-gradient(ellipse at 50% 45%, #8E141C 0%, #5E0B10 48%, #2E0407 100%)',
       }}
     >
       {/* Rotating antique-gold Bengali alpona mandala */}
@@ -347,48 +347,63 @@ export default function ShubhoDrishtiIntro({ onEnter }) {
             className="relative h-full w-full overflow-hidden rounded-t-full bg-cream"
             style={{ perspective: '900px' }}
           >
-            {/* Revealed courtyard behind the doors */}
+            {/* Revealed warm Tussar glow & Sayanee-Pratyush Namaskar behind the doors */}
             <div
               aria-hidden="true"
               className="absolute inset-0"
               style={{
                 background:
-                  'radial-gradient(circle at 50% 55%, #FFF6DA 0%, #F6E3B4 35%, #E6CA7E 70%, #C59B38 100%)',
+                  'radial-gradient(circle at 50% 46%, #FBF6EE 0%, #F4E4C4 42%, #DFBE74 78%, #B88A2E 100%)',
               }}
             />
             <motion.div
               aria-hidden="true"
               initial={false}
-              animate={{ opacity: opening ? 1 : 0, scale: opening ? 1.4 : 0.6 }}
+              animate={{ opacity: opening ? 1 : 0, scale: opening ? 1.35 : 0.65 }}
               transition={{ duration: 0.9, ease: EASE }}
               className="absolute inset-0 rounded-full"
-              style={{ background: 'radial-gradient(circle, rgba(255,250,230,0.95) 0%, rgba(255,236,170,0.4) 40%, transparent 70%)' }}
+              style={{ background: 'radial-gradient(circle, rgba(251,246,238,0.95) 0%, rgba(228,199,123,0.42) 45%, transparent 72%)' }}
             />
             <motion.div
               initial={false}
               animate={{
-                scale: opening ? 1.04 : 0.92,
-                ...(opening || reduced ? { opacity: opening ? 1 : 0.4 } : {}),
+                y: opening ? 0 : 12,
+                scale: opening ? 1.03 : 0.92,
+                ...(opening || reduced ? { opacity: opening ? 1 : 0.35 } : {}),
               }}
               style={opening || reduced ? undefined : { opacity: namesOpacity }}
-              transition={{ duration: 0.8, delay: opening ? 0.15 : 0, ease: EASE }}
-              className="absolute inset-0 flex flex-col items-center justify-center px-3"
+              transition={{ duration: 0.95, delay: opening ? 0.12 : 0, ease: EASE }}
+              className="absolute inset-0 flex flex-col items-center justify-end overflow-hidden"
             >
-              <span className="px-2 font-script text-[2.3rem] leading-[1.2] text-sindoor">
-                {WEDDING_DATA.couple.bride}
-              </span>
-              <span className="font-serif text-lg italic text-kansa-muted">&amp;</span>
-              <span className="px-2 font-script text-[2.3rem] leading-[1.2] text-sindoor">
-                {WEDDING_DATA.couple.groom}
-              </span>
-              <span className="mt-2 font-sans text-[10px] font-semibold uppercase tracking-[0.22em] text-sindoor-deep">
-                {WEDDING_DATA.couple.dateRange}
-              </span>
-              {hasGuest && (
-                <span className="mt-1.5 block max-w-full truncate px-4 font-serif text-sm italic text-sindoor-deep">
-                  Welcome, {GUEST.name}
+              <img
+                src="./couple-namaskar.png"
+                width="256"
+                height="256"
+                fetchPriority="high"
+                alt={`${WEDDING_DATA.couple.bride} & ${WEDDING_DATA.couple.groom} welcoming guests with Namaskar`}
+                className="pointer-events-none relative z-[1] mt-3 h-[68%] w-auto max-w-[94%] object-contain object-bottom drop-shadow-[0_6px_14px_rgba(94,11,16,0.18)]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-[44%]"
+                style={{
+                  background:
+                    'linear-gradient(to top, #FBF6EE 36%, rgba(251,246,238,0.92) 66%, transparent 100%)',
+                }}
+              />
+              <div className="relative z-[3] flex w-full flex-col items-center px-3 pb-3.5 text-center sm:pb-4">
+                <span className="font-script text-[1.95rem] leading-[1.08] text-sindoor sm:text-[2.15rem]">
+                  {WEDDING_DATA.couple.bride} &amp; {WEDDING_DATA.couple.groom}
                 </span>
-              )}
+                <span className="mt-0.5 font-sans text-[9.5px] font-semibold uppercase tracking-[0.2em] text-sindoor-deep">
+                  {WEDDING_DATA.couple.dateRange}
+                </span>
+                {hasGuest && (
+                  <span className="mt-0.5 block max-w-full truncate px-3 font-serif text-xs italic text-sindoor-deep">
+                    Welcome, {GUEST.name}
+                  </span>
+                )}
+              </div>
             </motion.div>
 
             {/* Warm light leaking through the seam */}
@@ -426,7 +441,7 @@ export default function ShubhoDrishtiIntro({ onEnter }) {
               transition={{ duration: 0.35, ease: EASE }}
               className="relative flex h-[4.5rem] w-[4.5rem] items-center justify-center rounded-full shadow-[0_6px_16px_rgba(40,5,8,0.55)] transition-transform duration-300 group-hover:scale-105"
               style={{
-                background: 'radial-gradient(circle at 35% 30%, #C92A2A 0%, #A61C24 45%, #6A0E13 100%)',
+                background: 'radial-gradient(circle at 35% 30%, #A81C24 0%, #8E141C 48%, #5E0B10 100%)',
               }}
             >
               <span className="absolute inset-1 rounded-full border border-kansa-light/80" />

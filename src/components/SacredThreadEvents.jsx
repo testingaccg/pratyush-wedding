@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { MapPin, CalendarPlus, Ticket, Download, Share2, Loader2, X, QrCode } from 'lucide-react';
 import { WEDDING_DATA } from '../data/weddingData';
 import BiyeRitualsInteractive from './BiyeRitualsInteractive';
+import { AlponaMandala, AlponaCorner } from './BengaliMotifs';
 import { soundEngine } from '../utils/soundEngine';
 import { googleCalendarUrl } from '../utils/calendar';
 import { renderPassBlob, passFileName } from '../utils/passCanvas';
@@ -31,7 +32,17 @@ export default function SacredThreadEvents() {
   const [showPass, setShowPass] = useState(false);
   const [guestName, setGuestName] = useState(GUEST.name || '');
   const [busy, setBusy] = useState(null); // 'save' | 'share' | null
+  const [foilPos, setFoilPos] = useState({ x: 50, y: 28 });
   const passRef = useModal(showPass, () => setShowPass(false));
+
+  const onFoilMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    setFoilPos({
+      x: Math.round(((e.clientX - rect.left) / rect.width) * 100),
+      y: Math.round(((e.clientY - rect.top) / rect.height) * 100),
+    });
+  };
 
   const savePass = async () => {
     setBusy('save');
@@ -199,7 +210,7 @@ export default function SacredThreadEvents() {
         <BiyeRitualsInteractive />
       </motion.div>
 
-      {/* Keepsake Invite Pass Modal */}
+      {/* Your Nimantran Patra Modal */}
       <AnimatePresence>
         {showPass && (
           <motion.div
@@ -207,7 +218,7 @@ export default function SacredThreadEvents() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setShowPass(false)}
-            className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-indigoNight/85 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-indigoNight/88 p-3 backdrop-blur-md sm:p-4"
           >
             <motion.div
               ref={passRef}
@@ -215,80 +226,140 @@ export default function SacredThreadEvents() {
               aria-modal="true"
               aria-labelledby={`${uid}-pass-title`}
               tabIndex={-1}
-              initial={{ scale: 0.9, y: 18, rotateX: 8 }}
+              initial={{ scale: 0.92, y: 18, rotateX: 6 }}
               animate={{ scale: 1, y: 0, rotateX: 0 }}
-              exit={{ scale: 0.9, y: 18, opacity: 0 }}
+              exit={{ scale: 0.92, y: 18, opacity: 0 }}
               transition={{ duration: 0.45, ease: LUXURY_EASE }}
               onClick={(e) => e.stopPropagation()}
-              className="alpona-frame relative my-auto max-h-[90dvh] w-full max-w-md overflow-y-auto overflow-x-hidden bg-sindoor p-5 text-center text-ivory shadow-2xl focus:outline-none sm:p-8"
+              onPointerMove={onFoilMove}
+              onPointerLeave={() => setFoilPos({ x: 50, y: 28 })}
+              style={{
+                background: 'linear-gradient(160deg, #8E141C 0%, #6D0E14 55%, #4A070B 100%)',
+              }}
+              className="relative my-auto max-h-[92dvh] w-full max-w-md overflow-y-auto overflow-x-hidden rounded-sm border border-kansa-light/65 p-6 text-center text-ivory shadow-2xl focus:outline-none sm:p-8"
             >
-              <motion.span
+              {/* Subtle rotating Alpona watermark & Zari inner double hairline */}
+              <AlponaMandala
+                className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 text-kansa-light"
+                opacity={0.1}
+                duration={100}
+              />
+              <div aria-hidden="true" className="pointer-events-none absolute inset-2.5 border border-kansa-light/30">
+                <AlponaCorner className="absolute left-0 top-0 h-8 w-8 opacity-45" />
+                <AlponaCorner className="absolute right-0 top-0 h-8 w-8 rotate-90 opacity-45" />
+                <AlponaCorner className="absolute bottom-0 left-0 h-8 w-8 -rotate-90 opacity-45" />
+                <AlponaCorner className="absolute bottom-0 right-0 h-8 w-8 rotate-180 opacity-45" />
+              </div>
+
+              {/* Pointer-reactive gold foil light glint */}
+              <div
                 aria-hidden="true"
-                initial={{ x: '-120%' }}
-                animate={{ x: '220%' }}
-                transition={{ duration: 2.2, delay: 0.25, ease: 'easeInOut' }}
-                className="pointer-events-none absolute inset-y-0 left-0 w-1/2 skew-x-[-20deg] bg-gradient-to-r from-transparent via-kansa-light/20 to-transparent"
+                className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+                style={{
+                  background: `radial-gradient(circle at ${foilPos.x}% ${foilPos.y}%, rgba(228,199,123,0.18) 0%, transparent 58%)`,
+                }}
               />
 
               <button
                 type="button"
                 onClick={() => setShowPass(false)}
                 aria-label="Close Nimantran Patra"
-                className="absolute right-2 top-2 flex h-11 w-11 items-center justify-center rounded-full text-kansa-light hover:bg-sindoor-deep"
+                className="relative z-20 ml-auto -mr-2 -mt-2 flex h-10 w-10 items-center justify-center rounded-full text-kansa-light hover:bg-sindoor-deep/80"
               >
                 <X className="h-4 w-4" />
               </button>
 
-              <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.22em] text-kansa-light">
-                Nimantran Patra · {WEDDING_DATA.couple.hashtag}
-              </p>
-              <h3 id={`${uid}-pass-title`} className="mt-2 font-script text-4xl text-ivory sm:text-5xl">
-                {WEDDING_DATA.couple.bride} &amp; {WEDDING_DATA.couple.groom}
-              </h3>
-              <p className="mt-1 font-sans text-[11px] uppercase tracking-[0.22em] text-kansa-light/90">
-                {WEDDING_DATA.couple.dateRange} · {WEDDING_DATA.couple.city}
-              </p>
-
-              <div className="my-5 border-y border-dashed border-kansa-light/50 py-4">
-                <label htmlFor={`${uid}-gname`} className="block font-sans text-[10px] uppercase tracking-[0.22em] text-kansa-light">
-                  Personalise Card Name
-                </label>
-                <input
-                  id={`${uid}-gname`}
-                  type="text"
-                  maxLength={60}
-                  value={guestName}
-                  onChange={(e) => setGuestName(e.target.value)}
-                  placeholder="Our Honoured Guest"
-                  className="mt-2 w-full rounded-sm border border-kansa-light/40 bg-sindoor-deep/70 px-3 py-2 text-center font-serif text-xl font-semibold text-ivory placeholder:text-ivory/45 focus:border-kansa-light focus:outline-none"
-                />
-                <p className="mt-2 font-serif text-sm italic text-ivory/85">
-                  {ev.title} · {ev.date} · {ev.venue}
+              {/* Embossed Sayanee & Pratyush Namaskar cameo seal */}
+              <div className="relative z-10 -mt-5 flex flex-col items-center">
+                <div className="h-16 w-16 overflow-hidden rounded-full border-2 border-kansa-light/85 bg-ivory ring-1 ring-kansa-light/35 ring-offset-2 ring-offset-[#6D0E14]">
+                  <img
+                    src="./couple-namaskar.png"
+                    width="64"
+                    height="64"
+                    alt={`${WEDDING_DATA.couple.bride} & ${WEDDING_DATA.couple.groom}`}
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+                <span lang="bn" className="mt-3 font-bengali text-xs tracking-wider text-kansa-light/95">
+                  ॥ শুভ বিবাহ ॥
+                </span>
+                <p className="mt-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.22em] text-kansa-light/90">
+                  Nimantran Patra · {WEDDING_DATA.couple.hashtag}
                 </p>
-              </div>
 
-              <div className="flex flex-wrap items-center justify-center gap-2.5">
-                <button
-                  type="button"
-                  disabled={busy !== null}
-                  onClick={savePass}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-sm bg-ivory px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-sindoor shadow-md transition-colors hover:bg-cream disabled:opacity-60"
-                >
-                  {busy === 'save' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
-                  Save PNG (Story)
-                </button>
+                <h3 id={`${uid}-pass-title`} className="mt-2 font-script text-4xl leading-tight text-ivory sm:text-5xl">
+                  {WEDDING_DATA.couple.bride} &amp; {WEDDING_DATA.couple.groom}
+                </h3>
+                <p className="mt-0.5 font-sans text-[10px] uppercase tracking-[0.2em] text-kansa-light/85">
+                  {WEDDING_DATA.couple.bengaliNames}
+                </p>
 
-                {canNativeShare && (
+                {/* Recessed Zari Guest Plaque */}
+                <div className="my-5 w-full rounded-sm border border-kansa-light/45 bg-sindoor-deep/45 px-4 py-4">
+                  <label htmlFor={`${uid}-gname`} className="block font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-kansa-light/90">
+                    With Warmest Invitation To
+                  </label>
+                  <input
+                    id={`${uid}-gname`}
+                    type="text"
+                    maxLength={60}
+                    value={guestName}
+                    onChange={(e) => setGuestName(e.target.value)}
+                    placeholder="Our Honoured Guest"
+                    className="mt-2 w-full rounded-sm border border-kansa-light/35 bg-[#4A070B]/70 px-3 py-2 text-center font-serif text-xl font-semibold text-ivory placeholder:text-ivory/45 focus:border-kansa-light focus:outline-none"
+                  />
+                </div>
+
+                {/* Structured Ceremony Summary + Live QR Seal */}
+                <div className="mb-5 flex w-full items-center justify-between gap-3 rounded-sm border border-kansa-light/30 bg-[#4A070B]/45 px-3.5 py-3 text-left">
+                  <div className="min-w-0 flex-1">
+                    <p className="font-serif text-base font-semibold leading-snug text-ivory">
+                      {ev.date}
+                    </p>
+                    <p className="font-sans text-[11px] font-medium text-kansa-light">
+                      {ev.time}
+                    </p>
+                    <p className="mt-1 font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-ivory/85">
+                      {ev.venue} · {ev.city}
+                    </p>
+                    <p className="truncate font-serif text-xs italic text-ivory/75">
+                      {ev.address}
+                    </p>
+                  </div>
+                  <div className="shrink-0 rounded-sm border border-kansa-light/55 bg-ivory p-1">
+                    <img
+                      src={ev.qrUrl}
+                      width="48"
+                      height="48"
+                      alt="Venue QR seal"
+                      className="h-12 w-12 object-contain"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-center gap-2.5">
                   <button
                     type="button"
                     disabled={busy !== null}
-                    onClick={sharePass}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-kansa-light/70 bg-sindoor-deep px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-ivory transition-colors hover:bg-sindoor disabled:opacity-60"
+                    onClick={savePass}
+                    className="inline-flex min-h-[44px] items-center gap-2 rounded-sm bg-ivory px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-sindoor transition-colors hover:bg-cream disabled:opacity-60"
                   >
-                    {busy === 'share' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Share2 className="h-4 w-4" />}
-                    Share
+                    {busy === 'save' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
+                    Save PNG (Story)
                   </button>
-                )}
+
+                  {canNativeShare && (
+                    <button
+                      type="button"
+                      disabled={busy !== null}
+                      onClick={sharePass}
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-kansa-light/70 bg-sindoor-deep px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-ivory transition-colors hover:bg-sindoor disabled:opacity-60"
+                    >
+                      {busy === 'share' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Share2 className="h-4 w-4" />}
+                      Share
+                    </button>
+                  )}
+                </div>
               </div>
             </motion.div>
           </motion.div>

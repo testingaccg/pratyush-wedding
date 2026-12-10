@@ -123,30 +123,43 @@
   animation: shankha-ring-expand 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Tattwa Easter egg glide across footer */
+/* Dancing Tattwa Ilish glide across footer */
 @keyframes tattwa-glide {
   0% {
-    transform: translateX(-140px) translateY(6px) rotate(-3deg);
+    transform: translateX(-180px) translateY(8px) rotate(-6deg) scaleY(1);
     opacity: 0;
   }
-  12% {
+  10% {
     opacity: 1;
   }
-  40% {
-    transform: translateX(35vw) translateY(-10px) rotate(3deg);
+  25% {
+    transform: translateX(18vw) translateY(-14px) rotate(8deg) scaleY(0.95);
   }
-  70% {
-    transform: translateX(68vw) translateY(6px) rotate(-2deg);
+  42% {
+    transform: translateX(38vw) translateY(6px) rotate(-9deg) scaleY(1.04);
   }
-  90% {
+  60% {
+    transform: translateX(58vw) translateY(-16px) rotate(9deg) scaleY(0.95);
+  }
+  78% {
+    transform: translateX(78vw) translateY(6px) rotate(-7deg) scaleY(1.04);
     opacity: 1;
   }
   100% {
-    transform: translateX(calc(100vw + 140px)) translateY(-4px) rotate(2deg);
+    transform: translateX(calc(100vw + 180px)) translateY(-8px) rotate(5deg) scaleY(1);
     opacity: 0;
   }
 }
 
 .tattwa-glide {
-  animation: tattwa-glide 3.4s cubic-bezier(0.37, 0, 0.63, 1) forwards;
+  animation: tattwa-dance 0.65s ease-in-out infinite alternate, tattwa-glide 4.2s cubic-bezier(0.37, 0, 0.63, 1) forwards;
+}
+
+@keyframes tattwa-dance {
+  0% {
+    margin-top: 0px;
+  }
+  100% {
+    margin-top: -10px;
+  }
 }

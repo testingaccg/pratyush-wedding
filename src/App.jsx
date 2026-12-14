@@ -27,6 +27,11 @@ export default function App() {
   const [musicPlaying, setMusicPlaying] = useState(null);
 
   useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+
     soundEngine.onPlaybackChange = (playing) => setMusicPlaying(playing);
     soundEngine.startMusic();
 
@@ -47,6 +52,7 @@ export default function App() {
   }, []);
 
   const handleEnter = () => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     setEntered(true);
     setMusicPlaying(true);
   };

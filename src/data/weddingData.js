@@ -122,7 +122,7 @@ export const WEDDING_DATA = {
     },
     {
       q: 'Where did Sayanee & Pratyush first meet?',
-      options: ['Kolkata', 'Pondicherry', 'Darjeeling'],
+      options: ['Kolkata', 'Pondicherry', 'Asansol'],
       answer: 1,
       yes: 'Pondicherry! Where it all started back in college.',
       no: 'It all began in Pondicherry during college!',

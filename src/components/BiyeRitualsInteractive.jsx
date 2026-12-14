@@ -6,22 +6,32 @@ import { WEDDING_DATA } from '../data/weddingData';
 
 const EASE = [0.22, 1, 0.36, 1];
 
-/* 1. BORON · বরণ — Groom's Threshold Welcome with Kulo, Pradip, Dhan-Durba & Tilak */
+/* 1. BORON · বরণ — Welcoming the Groom with the Ceremonial Boron Thali, Pradip & Tilak */
 function BoronStage() {
   const [circles, setCircles] = useState(0);
+  const [sweeping, setSweeping] = useState(false);
+  const timerRef = useRef(null);
+
+  useEffect(() => () => clearTimeout(timerRef.current), []);
 
   const bless = () => {
-    const next = circles >= 3 ? 0 : circles + 1;
+    if (sweeping) return;
+    if (circles >= 3) {
+      setCircles(0);
+      soundEngine.playSoftTick();
+      return;
+    }
+    const next = circles + 1;
+    setSweeping(true);
     setCircles(next);
     if (next === 3) {
       soundEngine.playShankha();
       window.dispatchEvent(new CustomEvent('wedding-petal-burst'));
       toast('বরণ · Boron blessings complete');
-    } else if (next > 0) {
-      soundEngine.playKansaThali();
     } else {
-      soundEngine.playSoftTick();
+      soundEngine.playKansaThali();
     }
+    timerRef.current = setTimeout(() => setSweeping(false), 900);
   };
 
   const completed = circles === 3;
@@ -38,103 +48,131 @@ function BoronStage() {
             bless();
           }
         }}
-        aria-label={completed ? 'Replay Boron blessing' : 'Circle the Kulo for Boron blessing'}
+        aria-label={completed ? 'Replay Boron Thali welcome' : 'Welcome groom with Boron Thali'}
         className="relative flex h-44 w-full max-w-[256px] shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-sm border border-kansa/35 bg-gradient-to-b from-ivory to-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-kansa sm:w-64"
       >
         <span className="pointer-events-none absolute left-2 top-2 z-10 rounded-sm border border-kansa/30 bg-ivory/85 px-2 py-0.5 font-sans text-[8.5px] font-semibold uppercase tracking-[0.16em] text-kansa-muted">
-          {circles === 0 ? 'Threshold · বরণ' : completed ? '3 / 3 · Welcomed' : `Circle ${circles} / 3`}
+          {circles === 0 ? 'Threshold · বরণ' : completed ? '3 / 3 · Welcomed' : `Aarti ${circles} / 3`}
         </span>
 
         <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden="true">
-          {/* Sacred Pirhi & Golden Orbit Halo */}
-          <ellipse cx="120" cy="153" rx="46" ry="5" fill="#C59B38" fillOpacity="0.22" stroke="#C59B38" strokeWidth="0.9" />
+          {/* Sacred Pirhi threshold mat & Mangal Ghat (auspicious pot with mango leaves) on far left */}
+          <ellipse cx="86" cy="153" rx="44" ry="5" fill="#C59B38" fillOpacity="0.24" stroke="#C59B38" strokeWidth="0.9" />
+          <g transform="translate(26, 122)">
+            <ellipse cx="10" cy="24" rx="9" ry="7" fill="#C85A32" stroke="#8F6D22" strokeWidth="1" />
+            <ellipse cx="10" cy="17" rx="5.5" ry="2.2" fill="#E6CA7E" stroke="#8F6D22" strokeWidth="0.8" />
+            <path d="M 5 16 Q 2 9 7 11 M 15 16 Q 18 9 13 11 M 10 15 V 8" stroke="#2D6A4F" strokeWidth="1.3" strokeLinecap="round" />
+            <circle cx="10" cy="14" r="3.2" fill="#8F6D22" />
+          </g>
+
+          {/* Golden Aarti blessing arc in front of Pratyush */}
           <motion.circle
-            cx="120"
+            cx="106"
             cy="88"
-            r="56"
+            r="34"
             fill="none"
             stroke="#E6CA7E"
             strokeWidth="1.2"
-            strokeDasharray="4 4"
-            animate={{ opacity: circles > 0 ? 0.65 : 0.18, scale: completed ? 1.04 : 1 }}
-            transition={{ duration: 0.6, ease: EASE }}
-            style={{ transformOrigin: '120px 88px' }}
-          />
-
-          {/* Pratyush Caricature Silhouette at Threshold */}
-          <path d="M 88 154 C 88 122, 102 113, 120 113 C 138 113, 152 122, 152 154 Z" fill="#FAF7F2" stroke="#C59B38" strokeWidth="1.5" />
-          <rect x="113" y="103" width="14" height="16" rx="5" fill="#F2C8A4" stroke="#2A2320" strokeWidth="1" />
-          <path d="M 103 118 L 136 153" stroke="#A61C24" strokeWidth="6.5" strokeLinecap="round" opacity="0.9" />
-          <circle cx="120" cy="88" r="20" fill="#F2C8A4" stroke="#2A2320" strokeWidth="1.2" />
-          <path d="M 100 84 C 100 66, 140 66, 140 84 C 132 75, 108 75, 100 84 Z" fill="#2A2320" />
-          <path d="M 102 70 L 120 30 L 138 70 Z" fill="#FFFFFF" stroke="#C59B38" strokeWidth="1.5" />
-          <ellipse cx="120" cy="70" rx="20" ry="4" fill="#FAF7F2" stroke="#C59B38" strokeWidth="1.3" />
-          <circle cx="120" cy="29" r="2.4" fill="#A61C24" />
-
-          {/* Tilak blooms on forehead on 3rd blessing */}
-          <motion.path
-            d="M 120 77 L 120 82"
-            stroke="#A61C24"
-            strokeWidth="2.4"
-            strokeLinecap="round"
-            initial={false}
-            animate={{ opacity: completed ? 1 : 0, scaleY: completed ? 1 : 0.2 }}
+            strokeDasharray="3 4"
+            animate={{ opacity: sweeping ? 0.85 : circles > 0 ? 0.4 : 0.14, scale: sweeping ? 1.06 : 1 }}
             transition={{ duration: 0.45, ease: EASE }}
-            style={{ transformOrigin: '120px 82px' }}
+            style={{ transformOrigin: '106px 88px' }}
           />
 
-          <circle cx="113" cy="88" r="2" fill="#2A2320" />
-          <circle cx="127" cy="88" r="2" fill="#2A2320" />
-          <motion.ellipse cx="108" cy="93" rx="3" ry="1.8" fill="#E88B8E" animate={{ opacity: completed ? 0.8 : 0.25 }} />
-          <motion.ellipse cx="132" cy="93" rx="3" ry="1.8" fill="#E88B8E" animate={{ opacity: completed ? 0.8 : 0.25 }} />
-          <path d={completed ? 'M 114 95 Q 120 101 126 95' : 'M 115 96 Q 120 100 125 96'} fill="none" stroke="#781117" strokeWidth="1.5" strokeLinecap="round" />
+          {/* Pratyush standing at the threshold */}
+          <g transform="translate(-34, 0)">
+            <path d="M 88 154 C 88 122, 102 113, 120 113 C 138 113, 152 122, 152 154 Z" fill="#FAF7F2" stroke="#C59B38" strokeWidth="1.5" />
+            <rect x="113" y="103" width="14" height="16" rx="5" fill="#F2C8A4" stroke="#2A2320" strokeWidth="1" />
+            <path d="M 103 118 L 136 153" stroke="#A61C24" strokeWidth="6.5" strokeLinecap="round" opacity="0.9" />
+            <circle cx="120" cy="88" r="20" fill="#F2C8A4" stroke="#2A2320" strokeWidth="1.2" />
+            <path d="M 100 84 C 100 66, 140 66, 140 84 C 132 75, 108 75, 100 84 Z" fill="#2A2320" />
+            <path d="M 102 70 L 120 30 L 138 70 Z" fill="#FFFFFF" stroke="#C59B38" strokeWidth="1.5" />
+            <ellipse cx="120" cy="70" rx="20" ry="4" fill="#FAF7F2" stroke="#C59B38" strokeWidth="1.3" />
+            <circle cx="120" cy="29" r="2.4" fill="#A61C24" />
 
-          {/* Dhan-Durba (golden paddy & grass) shower on completion */}
-          {completed && (
-            <g>
-              {[-18, -8, 6, 16].map((dx, idx) => (
-                <motion.g
-                  key={dx}
-                  initial={{ y: -14, opacity: 0 }}
-                  animate={{ y: 12, opacity: [0, 1, 0] }}
-                  transition={{ duration: 1.1, delay: idx * 0.1 }}
-                >
-                  <ellipse cx={120 + dx} cy={46 + (idx % 2) * 8} rx="2.4" ry="1.2" fill="#E6CA7E" stroke="#8F6D22" strokeWidth="0.4" />
-                  <path d={`M ${120 + dx + 3} ${44 + (idx % 2) * 6} L ${120 + dx + 6} ${39 + (idx % 2) * 6}`} stroke="#2D6A4F" strokeWidth="1" strokeLinecap="round" />
-                </motion.g>
-              ))}
-            </g>
-          )}
+            {/* Tilak blooms on forehead on 3rd blessing */}
+            <motion.path
+              d="M 120 77 L 120 82"
+              stroke="#A61C24"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              initial={false}
+              animate={{ opacity: completed ? 1 : 0, scaleY: completed ? 1 : 0.2 }}
+              transition={{ duration: 0.45, ease: EASE }}
+              style={{ transformOrigin: '120px 82px' }}
+            />
 
-          {/* Orbiting Woven Bamboo Kulo — counter-rotated so Kulo & Pradip flame always stay upright! */}
+            <circle cx="113" cy="88" r="2" fill="#2A2320" />
+            <circle cx="127" cy="88" r="2" fill="#2A2320" />
+            <motion.ellipse cx="108" cy="93" rx="3" ry="1.8" fill="#E88B8E" animate={{ opacity: completed ? 0.8 : 0.25 }} />
+            <motion.ellipse cx="132" cy="93" rx="3" ry="1.8" fill="#E88B8E" animate={{ opacity: completed ? 0.8 : 0.25 }} />
+            <path d={completed ? 'M 114 95 Q 120 101 126 95' : 'M 115 96 Q 120 100 125 96'} fill="none" stroke="#781117" strokeWidth="1.5" strokeLinecap="round" />
+
+            {/* Dhan-Durba shower on completion */}
+            {completed && (
+              <g>
+                {[-16, -6, 6, 16].map((dx, idx) => (
+                  <motion.g
+                    key={dx}
+                    initial={{ y: -14, opacity: 0 }}
+                    animate={{ y: 12, opacity: [0, 1, 0] }}
+                    transition={{ duration: 1.1, delay: idx * 0.1 }}
+                  >
+                    <ellipse cx={120 + dx} cy={46 + (idx % 2) * 8} rx="2.4" ry="1.2" fill="#E6CA7E" stroke="#8F6D22" strokeWidth="0.4" />
+                    <path d={`M ${120 + dx + 3} ${44 + (idx % 2) * 6} L ${120 + dx + 6} ${39 + (idx % 2) * 6}`} stroke="#2D6A4F" strokeWidth="1" strokeLinecap="round" />
+                  </motion.g>
+                ))}
+              </g>
+            )}
+          </g>
+
+          {/* Welcoming Hands holding Kansa Boron Thali — sweeps in a smooth clockwise Aarti circle in front of Pratyush */}
           <motion.g
-            animate={{ rotate: circles * 360 }}
-            transition={{ duration: 1.05, ease: EASE }}
-            style={{ transformOrigin: '120px 88px' }}
+            key={circles}
+            initial={false}
+            animate={
+              sweeping
+                ? {
+                    x: [0, -28, -42, -20, 0],
+                    y: [0, -24, -6, 10, 0],
+                    scale: [1, 1.04, 1.06, 1.03, 1],
+                  }
+                : { x: 0, y: 0, scale: 1 }
+            }
+            transition={{ duration: 0.88, ease: 'easeInOut' }}
           >
-            <g transform="translate(178, 68)">
-              <motion.g
-                animate={{ rotate: -circles * 360 }}
-                transition={{ duration: 1.05, ease: EASE }}
-                style={{ transformOrigin: '0px 0px' }}
-              >
-                <ellipse cx="0" cy="4" rx="19" ry="11" fill="#E6CA7E" stroke="#8F6D22" strokeWidth="1.3" />
-                <path d="M -14 4 Q 0 12 14 4" fill="none" stroke="#8F6D22" strokeWidth="0.9" />
-                {/* Green Durba & Golden Dhan */}
-                <path d="M -9 2 L -13 -6 M -5 1 L -7 -7" stroke="#2D6A4F" strokeWidth="1.2" strokeLinecap="round" />
-                <ellipse cx="-2" cy="1" rx="2.2" ry="1.1" fill="#FAF7F2" stroke="#C59B38" strokeWidth="0.5" />
-                {/* Clay Pradip Flame */}
-                <path d="M 3 5 Q 7 10 11 5 Z" fill="#C85A32" />
-                <motion.path
-                  d="M 7 -5 Q 10 0 7 4 Q 4 0 7 -5 Z"
-                  fill="#FFE699"
-                  stroke="#E8B923"
-                  strokeWidth="0.4"
-                  animate={{ scaleY: [1, 1.22, 0.9, 1] }}
-                  transition={{ duration: 0.85, repeat: Infinity }}
-                  style={{ transformOrigin: '7px 4px' }}
-                />
-              </motion.g>
+            <g transform="translate(166, 98)">
+              {/* Welcoming forearm & Shankha-Pola bangles entering from right */}
+              <path d="M 24 8 L 54 16" stroke="#F4CEAE" strokeWidth="8.5" strokeLinecap="round" />
+              <path d="M 38 6 L 36 16" stroke="#FAF7F2" strokeWidth="2.2" strokeLinecap="round" />
+              <path d="M 42 7 L 40 17" stroke="#A61C24" strokeWidth="1.9" strokeLinecap="round" />
+              <circle cx="22" cy="7" r="4.5" fill="#F4CEAE" stroke="#C59B38" strokeWidth="0.8" />
+              <circle cx="21" cy="6" r="1.3" fill="#A61C24" opacity="0.82" />
+
+              {/* Ornate Brass / Kansa Boron Thali */}
+              <ellipse cx="0" cy="4" rx="28" ry="11" fill="#E6CA7E" stroke="#8F6D22" strokeWidth="1.4" />
+              <ellipse cx="0" cy="3" rx="23" ry="8" fill="#FBF6EE" fillOpacity="0.45" stroke="#B88A2E" strokeWidth="0.7" />
+
+              {/* Green Durba & Golden Dhan on Thali */}
+              <path d="M -14 2 L -19 -6 M -10 1 L -13 -8" stroke="#2D6A4F" strokeWidth="1.3" strokeLinecap="round" />
+              <ellipse cx="-8" cy="2" rx="2.3" ry="1.1" fill="#E6CA7E" stroke="#8F6D22" strokeWidth="0.5" />
+
+              {/* Sindoor / Chandan Katori (small bowl) */}
+              <ellipse cx="12" cy="3" rx="5" ry="2.6" fill="#C59B38" stroke="#8F6D22" strokeWidth="0.6" />
+              <ellipse cx="12" cy="2.3" rx="3.5" ry="1.6" fill="#A61C24" />
+
+              {/* Glowing Clay Pradip Lamp on Thali */}
+              <path d="M -3 3 Q 2 9 7 3 Z" fill="#C85A32" stroke="#781117" strokeWidth="0.6" />
+              <motion.path
+                d="M 2 -10 Q 6 -4 2 2 Q -2 -4 2 -10 Z"
+                fill="#FFE699"
+                stroke="#E8B923"
+                strokeWidth="0.5"
+                animate={{ scaleY: [1, 1.2, 0.92, 1], opacity: [0.9, 1, 0.85, 0.9] }}
+                transition={{ duration: 0.9, repeat: Infinity }}
+                style={{ transformOrigin: '2px 2px' }}
+              />
+              <circle cx="2" cy="-3" r="8" fill="#FFE699" opacity={sweeping ? 0.28 : 0.14} />
             </g>
           </motion.g>
         </svg>
@@ -145,12 +183,12 @@ function BoronStage() {
           Boron · বরণ · {circles} / 3 Blessings
         </p>
         <h4 className="mt-1 font-serif text-2xl font-semibold text-sindoor">
-          {completed ? 'Threshold Welcomed' : 'The Kulo & Pradip Welcome'}
+          {completed ? 'Threshold Welcomed' : 'The Boron Thali Welcome'}
         </h4>
         <p className="mt-1 font-serif text-base italic text-ink/80">
           {completed
-            ? 'Three clockwise circles of Kulo & Pradip complete — Tilak & Dhan-Durba seal the welcome!'
-            : 'Tap to circle the upright bamboo Kulo, paddy & clay Pradip three times around Pratyush.'}
+            ? 'Three circular Aarti sweeps with the Boron Thali complete — Tilak & Dhan-Durba seal the welcome!'
+            : 'Tap to welcome Pratyush at the threshold by circling the Boron Thali, Pradip & Dhan-Durba.'}
         </p>
 
         <motion.button
@@ -160,7 +198,7 @@ function BoronStage() {
           onClick={bless}
           className="mt-4 inline-flex min-h-[42px] items-center rounded-sm bg-sindoor px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-ivory transition-colors hover:bg-sindoor-deep"
         >
-          {completed ? 'Replay Boron' : `Circle Kulo (${circles + 1} / 3)`}
+          {completed ? 'Replay Boron' : `Welcome with Thali (${circles + 1} / 3)`}
         </motion.button>
       </div>
     </div>
@@ -741,7 +779,7 @@ const RITUAL_TABS = [
 ];
 
 export default function BiyeRitualsInteractive() {
-  const [tab, setTab] = useState('caricature');
+  const [tab, setTab] = useState('boron');
 
   return (
     <div className="mt-7 rounded-sm border border-kansa/35 bg-cream/45 p-4 sm:p-6">

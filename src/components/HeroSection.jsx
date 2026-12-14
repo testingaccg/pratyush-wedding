@@ -239,12 +239,21 @@ export default function HeroSection() {
           </>
           ) : null}
 
-          {/* Shankha Blessing Action with Concentric Acoustic Ripples */}
+          {/* Crisp Date & Venue Anchor + Shankha & RSVP Actions */}
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.68, ease: LUXURY_EASE }}
+            className="mt-5 font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-sindoor/90"
+          >
+            {WEDDING_DATA.couple.dateRange} · {WEDDING_DATA.events[0].venue}, {WEDDING_DATA.couple.city}
+          </motion.p>
+
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.75, ease: LUXURY_EASE }}
-            className="mt-7 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
+            className="mt-5 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
           >
             <div className="relative inline-flex items-center justify-center">
               {shankhaPulseKey > 0 && (
@@ -287,6 +296,14 @@ export default function HeroSection() {
                 <span>{shankhaActive ? 'Shankha · শঙ্খধ্বনি' : 'Shankha'}</span>
               </motion.button>
             </div>
+
+            <a
+              href="#rsvp"
+              onClick={() => soundEngine.playSoftTick()}
+              className="inline-flex min-h-[44px] items-center justify-center rounded-sm bg-sindoor px-5 py-3 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-ivory shadow-sm transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-sindoor-deep active:scale-[0.97]"
+            >
+              Confirm RSVP
+            </a>
           </motion.div>
         </motion.div>
 

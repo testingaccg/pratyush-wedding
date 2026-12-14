@@ -72,12 +72,124 @@ function WaxSeal({ mode }) {
   );
 }
 
+/** Mini Bride Shola Mukut + Sindoor icon */
+function MukutIcon({ active }) {
+  return (
+    <svg viewBox="0 0 28 24" className="h-5 w-6 shrink-0" aria-hidden="true">
+      <path
+        d="M4 18 L3 10 L8 13 L11 6 L14 10 L17 6 L20 13 L25 10 L24 18 Q14 21 4 18 Z"
+        fill={active ? '#FBF6EE' : 'rgba(251, 246, 238, 0.9)'}
+        stroke={active ? '#E4C77B' : '#B88A2E'}
+        strokeWidth="1.2"
+        strokeLinejoin="round"
+      />
+      <circle cx="14" cy="4" r="2" fill={active ? '#E4C77B' : '#8E141C'} />
+    </svg>
+  );
+}
+
+/** Mini Groom Conical Topor icon */
+function ToporIcon({ active }) {
+  return (
+    <svg viewBox="0 0 28 24" className="h-5 w-6 shrink-0" aria-hidden="true">
+      <path
+        d="M8 18 L14 3 L20 18 Z"
+        fill={active ? '#FBF6EE' : 'rgba(251, 246, 238, 0.9)'}
+        stroke={active ? '#E4C77B' : '#B88A2E'}
+        strokeWidth="1.2"
+        strokeLinejoin="round"
+      />
+      <ellipse
+        cx="14"
+        cy="18"
+        rx="8"
+        ry="2.3"
+        fill={active ? '#FBF6EE' : 'rgba(251, 246, 238, 0.9)'}
+        stroke={active ? '#E4C77B' : '#B88A2E'}
+        strokeWidth="1.1"
+      />
+      <circle cx="14" cy="3" r="1.8" fill={active ? '#E4C77B' : '#8E141C'} />
+    </svg>
+  );
+}
+
+/** Shared Team Bride / Team Groom selector pill pair */
+function SidePicker({ side, onChange, lang }) {
+  const options = [
+    {
+      id: 'bride',
+      label: lang === 'bn' ? 'কনে পক্ষ · সায়নী' : 'Team Bride',
+      sub: lang === 'bn' ? 'Team Bride' : `${WEDDING_DATA.couple.bride}’s side`,
+      Icon: MukutIcon,
+    },
+    {
+      id: 'groom',
+      label: lang === 'bn' ? 'বর পক্ষ · প্রত্যূষ' : 'Team Groom',
+      sub: lang === 'bn' ? 'Team Groom' : `${WEDDING_DATA.couple.groom}’s side`,
+      Icon: ToporIcon,
+    },
+  ];
+
+  return (
+    <div>
+      <span className="block font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-kansa-muted">
+        Which side are you celebrating with? (optional)
+      </span>
+      <div className="mt-2 grid grid-cols-2 gap-2.5">
+        {options.map(({ id, label, sub, Icon }) => {
+          const active = side === id;
+          return (
+            <motion.button
+              key={id}
+              type="button"
+              whileHover={{ y: -1 }}
+              whileTap={{ scale: 0.97 }}
+              aria-pressed={active}
+              onClick={() => {
+                soundEngine.playSoftTick();
+                onChange(active ? null : id);
+              }}
+              className={`flex min-h-[52px] items-center justify-center gap-2.5 rounded-sm border px-3 py-2 text-left transition-colors ${
+                active
+                  ? 'border-sindoor bg-sindoor text-ivory shadow-sm'
+                  : 'border-kansa/50 bg-cream/45 text-ink hover:border-sindoor/60 hover:bg-cream'
+              }`}
+            >
+              <Icon active={active} />
+              <span className="flex flex-col leading-tight">
+                <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.12em]">
+                  {label}
+                </span>
+                <span
+                  className={`mt-0.5 font-serif text-xs italic ${
+                    active ? 'text-kansa-light' : 'text-kansa-muted'
+                  }`}
+                >
+                  {sub}
+                </span>
+              </span>
+            </motion.button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export default function RsvpSection() {
   const { lang } = useLang();
   const [choice, setChoice] = useState(null); // null | 'yes' | 'no'
+  const [side, setSide] = useState(null); // null | 'bride' | 'groom'
   const [senderName, setSenderName] = useState(GUEST.name || '');
   const [guests, setGuests] = useState(1);
   const [note, setNote] = useState('');
+
+  const sideLabel =
+    side === 'bride'
+      ? `Team Bride (${WEDDING_DATA.couple.bride}’s side)`
+      : side === 'groom'
+        ? `Team Groom (${WEDDING_DATA.couple.groom}’s side)`
+        : '';
 
   const openWhatsApp = (text) => {
     const phone = (WEDDING_DATA?.couple?.whatsappNumber || '').replace(/[^\d]/g, '');
@@ -106,6 +218,9 @@ export default function RsvpSection() {
       '',
       `There will be ${count} of us from my family attending the wedding.`,
     ];
+    if (sideLabel) {
+      lines.push(`Side: ${sideLabel}`);
+    }
     if (note.trim()) {
       lines.push('', `Additional note: ${note.trim()}`);
     }
@@ -128,6 +243,9 @@ export default function RsvpSection() {
       '',
       "I wish you both a wonderful celebration. Hopefully, we'll catch up soon and I'll make it up to you!",
     ];
+    if (sideLabel) {
+      lines.push('', `Side: ${sideLabel}`);
+    }
     if (note.trim()) {
       lines.push('', `Blessings & note: ${note.trim()}`);
     }
@@ -234,6 +352,8 @@ export default function RsvpSection() {
               className="overflow-hidden text-left"
             >
               <div className="mx-auto mt-7 max-w-xl space-y-5 border-t border-kansa/25 pt-6">
+                <SidePicker side={side} onChange={setSide} lang={lang} />
+
                 {!GUEST.name && (
                   <div>
                     <label
@@ -342,6 +462,10 @@ export default function RsvpSection() {
                 </div>
 
                 <div className="pt-1 text-center">
+                  <p className="mb-3 font-serif text-sm italic text-kansa-muted">
+                    {guests} {guests === 1 ? 'Pritibhoj seat' : 'Pritibhoj seats'}
+                    {sideLabel ? ` · ${sideLabel}` : ''}
+                  </p>
                   <motion.button
                     type="submit"
                     whileHover={{ y: -2 }}
@@ -370,6 +494,8 @@ export default function RsvpSection() {
                 <p className="text-center font-serif text-base italic text-ink/80">
                   We&apos;ll truly miss having you there—feel free to add a short blessing before sending your reply.
                 </p>
+
+                <SidePicker side={side} onChange={setSide} lang={lang} />
 
                 {!GUEST.name && (
                   <div>

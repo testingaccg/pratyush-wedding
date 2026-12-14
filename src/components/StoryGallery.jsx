@@ -141,7 +141,7 @@ export default function StoryGallery() {
                           height="480"
                           loading="lazy"
                           alt={item.title}
-                          className="h-full w-full object-cover sepia-[0.14] contrast-[1.03] saturate-[0.94] brightness-[0.99] transition-all duration-700 group-hover:scale-105 group-hover:sepia-[0.04] group-hover:saturate-100"
+                          className="h-full w-full object-cover object-[center_25%] sepia-[0.14] contrast-[1.03] saturate-[0.94] brightness-[0.99] transition-all duration-700 group-hover:scale-105 group-hover:sepia-[0.04] group-hover:saturate-100"
                         />
                         <span
                           aria-hidden="true"

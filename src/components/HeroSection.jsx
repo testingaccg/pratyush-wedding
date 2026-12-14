@@ -272,14 +272,11 @@ export default function HeroSection() {
 
               <motion.button
                 type="button"
-                whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.94 }}
                 onClick={triggerShankha}
                 aria-label="Sound the auspicious Shankha conch shell"
-                className={`relative z-10 inline-flex min-h-[44px] items-center gap-2 rounded-sm border px-5 py-3 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-sindoor transition-colors ${
-                  shankhaActive
-                    ? 'border-sindoor/75 bg-kansa/20 shadow-sm'
-                    : 'border-kansa/75 bg-cream/90 hover:bg-kansa/20'
+                className={`btn-biye-secondary relative z-10 inline-flex min-h-[46px] items-center gap-2 px-5 py-3 font-sans text-xs font-semibold uppercase tracking-[0.16em] ${
+                  shankhaActive ? 'ring-1 ring-sindoor/40' : ''
                 }`}
               >
                 <motion.span
@@ -300,7 +297,7 @@ export default function HeroSection() {
             <a
               href="#rsvp"
               onClick={() => soundEngine.playSoftTick()}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-sm bg-sindoor px-5 py-3 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-ivory shadow-sm transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-sindoor-deep active:scale-[0.97]"
+              className="btn-biye-primary inline-flex min-h-[46px] items-center justify-center px-6 py-3 font-sans text-xs font-semibold uppercase tracking-[0.16em]"
             >
               Confirm RSVP
             </a>

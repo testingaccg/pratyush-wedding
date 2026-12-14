@@ -161,14 +161,14 @@ export default function CoupleQuiz() {
                     <a
                       href="#celebrations"
                       onClick={() => soundEngine.playSoftTick()}
-                      className="inline-flex min-h-[44px] items-center rounded-sm bg-sindoor px-6 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-ivory transition-colors hover:bg-sindoor-deep"
+                      className="btn-biye-primary inline-flex min-h-[46px] items-center px-6 py-2.5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em]"
                     >
                       View Ceremony
                     </a>
                     <button
                       type="button"
                       onClick={restart}
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-kansa bg-cream px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-sindoor transition-colors hover:bg-kansa/20"
+                      className="btn-biye-secondary inline-flex min-h-[46px] items-center gap-2 px-5 py-2.5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em]"
                     >
                       <RotateCcw aria-hidden="true" className="h-3.5 w-3.5" />
                       Play Again

@@ -101,13 +101,12 @@ export default function SacredThreadEvents() {
 
         <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
           <motion.button
-            whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.96 }}
             onClick={() => {
               soundEngine.playPradipLit();
               setShowPass(true);
             }}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-kansa bg-cream px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-sindoor transition-colors hover:bg-kansa/20"
+            className="btn-biye-secondary inline-flex min-h-[46px] items-center gap-2 px-5 py-2.5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em]"
           >
             <Ticket aria-hidden="true" className="h-4 w-4" />
             {lang === 'bn' ? (
@@ -162,7 +161,7 @@ export default function SacredThreadEvents() {
                 rel="noreferrer"
                 onClick={() => soundEngine.playSoftTick()}
                 aria-label={`Get directions to ${ev.venue}`}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-sm bg-sindoor px-4 font-sans text-[10.5px] font-semibold uppercase tracking-[0.14em] text-ivory transition-[transform,background-color] active:scale-[0.97] hover:-translate-y-0.5 hover:bg-sindoor-deep sm:px-5 sm:text-[11px] sm:tracking-[0.16em]"
+                className="btn-biye-primary inline-flex min-h-[46px] items-center gap-2 px-5 py-2.5 font-sans text-[10.5px] font-semibold uppercase tracking-[0.14em] sm:text-[11px] sm:tracking-[0.16em]"
               >
                 <MapPin aria-hidden="true" className="h-3.5 w-3.5 text-kansa-light" />
                 Get Directions
@@ -174,7 +173,7 @@ export default function SacredThreadEvents() {
                 rel="noreferrer"
                 onClick={() => soundEngine.playSoftTick()}
                 aria-label={`Add ${ev.title} to Google Calendar`}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-kansa bg-ivory px-4 font-sans text-[10.5px] font-semibold uppercase tracking-[0.14em] text-sindoor transition-[transform,background-color] active:scale-[0.97] hover:-translate-y-0.5 hover:bg-kansa/20 sm:px-5 sm:text-[11px] sm:tracking-[0.16em]"
+                className="btn-biye-secondary inline-flex min-h-[46px] items-center gap-2 px-5 py-2.5 font-sans text-[10.5px] font-semibold uppercase tracking-[0.14em] sm:text-[11px] sm:tracking-[0.16em]"
               >
                 <CalendarPlus aria-hidden="true" className="h-3.5 w-3.5" />
                 Add to Google Calendar

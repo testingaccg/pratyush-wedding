@@ -102,10 +102,9 @@ export default function StoryGallery() {
             </p>
           </div>
           <motion.button
-            whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
             onClick={() => openSlide(0)}
-            className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-sm bg-sindoor px-5 py-2.5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-ivory transition-colors hover:bg-sindoor-deep"
+            className="btn-biye-primary inline-flex min-h-[46px] shrink-0 items-center gap-2 px-5 py-2.5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em]"
           >
             <Images className="h-4 w-4 text-kansa-light" />
             Open Full Story Carousel
@@ -132,7 +131,7 @@ export default function StoryGallery() {
                   className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-kansa-light/25 to-transparent transition-transform duration-1000 group-hover:translate-x-full"
                 />
                 <div className="w-full shrink-0 border border-kansa/30 bg-cream/90 p-2">
-                  <div className="relative aspect-[4/3] w-full overflow-hidden border border-kansa/45 bg-indigoNight">
+                  <div className="relative h-[360px] w-full overflow-hidden border border-kansa/45 bg-indigoNight sm:h-[370px]">
                     {thumb ? (
                       <>
                         <img
@@ -141,7 +140,7 @@ export default function StoryGallery() {
                           height="480"
                           loading="lazy"
                           alt={item.title}
-                          className="h-full w-full object-cover object-[center_25%] sepia-[0.14] contrast-[1.03] saturate-[0.94] brightness-[0.99] transition-all duration-700 group-hover:scale-105 group-hover:sepia-[0.04] group-hover:saturate-100"
+                          className={`h-full w-full object-cover ${item.coverPosition || 'object-[center_25%]'} sepia-[0.14] contrast-[1.03] saturate-[0.94] brightness-[0.99] transition-all duration-700 group-hover:scale-105 group-hover:sepia-[0.04] group-hover:saturate-100`}
                         />
                         <span
                           aria-hidden="true"

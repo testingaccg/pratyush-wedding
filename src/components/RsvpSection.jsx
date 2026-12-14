@@ -149,10 +149,10 @@ function SidePicker({ side, onChange, lang }) {
                 soundEngine.playSoftTick();
                 onChange(active ? null : id);
               }}
-              className={`flex min-h-[52px] items-center justify-center gap-2.5 rounded-sm border px-3 py-2 text-left transition-colors ${
+              className={`flex min-h-[54px] items-center justify-center gap-2.5 px-3 py-2 text-left ${
                 active
-                  ? 'border-sindoor bg-sindoor text-ivory shadow-sm'
-                  : 'border-kansa/50 bg-cream/45 text-ink hover:border-sindoor/60 hover:bg-cream'
+                  ? 'btn-biye-primary'
+                  : 'btn-biye-secondary text-ink'
               }`}
             >
               <Icon active={active} />
@@ -309,30 +309,22 @@ export default function RsvpSection() {
         <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
           <motion.button
             type="button"
-            whileHover={{ y: -2 }}
             whileTap={{ scale: 0.97 }}
             onClick={handleSelectYes}
             aria-pressed={choice === 'yes'}
-            className={`inline-flex min-h-[46px] items-center justify-center gap-2 rounded-sm border px-6 py-3 font-sans text-xs font-semibold uppercase tracking-[0.14em] transition-colors ${
-              choice === 'yes'
-                ? 'border-sindoor bg-sindoor text-ivory shadow-sm'
-                : 'border-sindoor bg-sindoor/95 text-ivory hover:bg-sindoor-deep'
-            }`}
+            className="btn-biye-primary inline-flex min-h-[48px] items-center justify-center gap-2 px-6 py-3 font-sans text-xs font-semibold uppercase tracking-[0.14em]"
           >
-            {choice === 'yes' && <Check className="h-4 w-4" />}
+            {choice === 'yes' && <Check className="h-4 w-4 text-kansa-light" />}
             <span>Yes, I&apos;ll be there</span>
           </motion.button>
 
           <motion.button
             type="button"
-            whileHover={{ y: -2 }}
             whileTap={{ scale: 0.97 }}
             onClick={handleSelectNo}
             aria-pressed={choice === 'no'}
-            className={`inline-flex min-h-[46px] items-center justify-center gap-2 rounded-sm border px-6 py-3 font-sans text-xs font-semibold uppercase tracking-[0.14em] transition-colors ${
-              choice === 'no'
-                ? 'border-sindoor bg-cream text-sindoor shadow-sm'
-                : 'border-kansa/70 bg-cream/70 text-ink hover:bg-cream'
+            className={`btn-biye-secondary inline-flex min-h-[48px] items-center justify-center gap-2 px-6 py-3 font-sans text-xs font-semibold uppercase tracking-[0.14em] ${
+              choice === 'no' ? 'ring-1 ring-sindoor/40' : ''
             }`}
           >
             {choice === 'no' && <Check className="h-4 w-4 text-sindoor" />}
@@ -391,7 +383,7 @@ export default function RsvpSection() {
                           setGuests((g) => Math.max(1, g - 1));
                         }}
                         aria-label="Decrease guest count"
-                        className="flex h-11 w-11 items-center justify-center rounded-sm border border-kansa/55 bg-cream text-sindoor transition-colors hover:bg-kansa/15"
+                        className="btn-biye-secondary flex h-11 w-11 items-center justify-center"
                       >
                         <Minus className="h-4 w-4" />
                       </motion.button>
@@ -404,7 +396,7 @@ export default function RsvpSection() {
                         onChange={(e) =>
                           setGuests(Math.max(1, Math.min(25, parseInt(e.target.value, 10) || 1)))
                         }
-                        className="h-11 w-16 rounded-sm border border-kansa/55 bg-ivory text-center font-serif text-xl font-semibold text-sindoor"
+                        className="h-11 w-16 rounded-md border border-kansa/55 bg-ivory text-center font-serif text-xl font-semibold text-sindoor"
                       />
                       <motion.button
                         type="button"
@@ -414,7 +406,7 @@ export default function RsvpSection() {
                           setGuests((g) => Math.min(25, g + 1));
                         }}
                         aria-label="Increase guest count"
-                        className="flex h-11 w-11 items-center justify-center rounded-sm border border-kansa/55 bg-cream text-sindoor transition-colors hover:bg-kansa/15"
+                        className="btn-biye-secondary flex h-11 w-11 items-center justify-center"
                       >
                         <Plus className="h-4 w-4" />
                       </motion.button>
@@ -470,7 +462,7 @@ export default function RsvpSection() {
                     type="submit"
                     whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.97 }}
-                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-sm bg-sindoor px-7 py-3 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-ivory shadow-sm transition-colors hover:bg-sindoor-deep"
+                    className="btn-biye-primary inline-flex min-h-[48px] items-center justify-center gap-2 px-7 py-3 font-sans text-xs font-semibold uppercase tracking-[0.16em]"
                   >
                     <MessageCircle className="h-4 w-4" />
                     <span>Notify on WhatsApp</span>
@@ -538,7 +530,7 @@ export default function RsvpSection() {
                     type="submit"
                     whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.97 }}
-                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-sm border border-sindoor bg-sindoor px-7 py-3 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-ivory shadow-sm transition-colors hover:bg-sindoor-deep"
+                    className="btn-biye-primary inline-flex min-h-[48px] items-center justify-center gap-2 px-7 py-3 font-sans text-xs font-semibold uppercase tracking-[0.16em]"
                   >
                     <MessageCircle className="h-4 w-4" />
                     <span>Send Wishes on WhatsApp</span>

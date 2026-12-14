@@ -93,6 +93,7 @@ export const WEDDING_DATA = {
       subtitle: 'A quiet promise to remember forever',
       variant: 'starlit-terrace',
       image: null,
+      coverPosition: 'object-[center_72%] sm:object-[center_62%]',
       photos: ['./photos/proposal-1.jpg'],
     },
     {

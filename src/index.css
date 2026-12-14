@@ -133,3 +133,74 @@
 .shankha-ring {
   animation: shankha-ring-expand 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+
+/* Heirloom Biye Patro buttons: soft corners, zari hairline & silk depth */
+.btn-biye-primary {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid #6D0E14;
+  background: linear-gradient(180deg, #A81C24 0%, #8E141C 60%, #6D0E14 100%);
+  color: #FBF6EE;
+  box-shadow:
+    inset 0 0 0 1px rgba(228, 199, 123, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 6px 16px -6px rgba(94, 11, 16, 0.45);
+  transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 200ms ease, filter 200ms ease;
+}
+
+.btn-biye-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(228, 199, 123, 0.22) 50%, transparent 75%);
+  transform: translateX(-110%);
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .btn-biye-primary:hover {
+    transform: translateY(-1.5px);
+    box-shadow:
+      inset 0 0 0 1px rgba(228, 199, 123, 0.65),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      0 10px 22px -8px rgba(94, 11, 16, 0.55);
+  }
+
+  .btn-biye-primary:hover::after {
+    transform: translateX(110%);
+  }
+}
+
+.btn-biye-primary:active {
+  transform: scale(0.97);
+}
+
+.btn-biye-secondary {
+  position: relative;
+  border-radius: 6px;
+  border: 1px solid rgba(184, 138, 46, 0.72);
+  background: linear-gradient(180deg, #FBF6EE 0%, #F2E7D8 100%);
+  color: #8E141C;
+  box-shadow:
+    inset 0 0 0 2px #FBF6EE,
+    inset 0 0 0 3px rgba(184, 138, 46, 0.24),
+    0 4px 12px -6px rgba(38, 23, 24, 0.14);
+  transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1), border-color 200ms ease, box-shadow 200ms ease, background 200ms ease;
+}
+
+@media (hover: hover) {
+  .btn-biye-secondary:hover {
+    transform: translateY(-1.5px);
+    border-color: rgba(142, 20, 28, 0.58);
+    box-shadow:
+      inset 0 0 0 2px #FBF6EE,
+      inset 0 0 0 3px rgba(184, 138, 46, 0.45),
+      0 8px 18px -8px rgba(142, 20, 28, 0.18);
+  }
+}
+
+.btn-biye-secondary:active {
+  transform: scale(0.97);
+}

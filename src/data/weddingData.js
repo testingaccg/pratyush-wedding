@@ -84,7 +84,7 @@ export const WEDDING_DATA = {
       subtitle: 'Where college days in Pondicherry sparked a lifelong story',
       variant: 'lakeside-vows',
       image: null,
-      photos: [],
+      photos: ['./photos/pondicherry-1.jpg'],
     },
     {
       id: '02',
@@ -93,7 +93,7 @@ export const WEDDING_DATA = {
       subtitle: 'A quiet promise to remember forever',
       variant: 'starlit-terrace',
       image: null,
-      photos: [],
+      photos: ['./photos/proposal-1.jpg'],
     },
     {
       id: '03',
@@ -102,7 +102,7 @@ export const WEDDING_DATA = {
       subtitle: 'Moments before forever begins',
       variant: 'floral-kalash',
       image: null,
-      photos: [],
+      photos: ['./photos/prewedding-1.jpg'],
     },
   ],
   quiz: [
@@ -141,8 +141,9 @@ export const WEDDING_DATA = {
     },
     {
       label: 'Travel to Kolkata',
-      value: 'Air, Rail & Metro',
-      detail: 'Netaji Subhas Chandra Bose International Airport (CCU), Howrah / Sealdah stations & E.M. Bypass connect smoothly to Heera Garden.',
+      value: 'Air, Rail, Metro & Bus',
+      detail:
+        'Netaji Subhas Chandra Bose International Airport (CCU), Howrah, Kolkata and Sealdah railway stations offer convenient connectivity to Heera Garden. The nearest metro station is VIP Bazar (Orange Line), and the nearest bus stop is Tagore Park on E.M. Bypass, near Croma.',
     },
   ],
 };

@@ -28,11 +28,13 @@ export default function Navbar() {
           { label: 'অনুষ্ঠান', href: '#celebrations' },
           { label: 'গল্প', href: '#story' },
           { label: 'ভেন্যু', href: '#venue', icon: MapPin },
+          { label: 'উপস্থিতি', href: '#rsvp' },
         ]
       : [
           { label: 'Ceremony', href: '#celebrations' },
           { label: 'Story', href: '#story' },
           { label: 'Venue', href: '#venue', icon: MapPin },
+          { label: 'RSVP', href: '#rsvp' },
         ];
 
   return (

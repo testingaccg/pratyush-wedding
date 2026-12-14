@@ -192,10 +192,10 @@ class WeddingSoundEngine {
     lfo.stop(now + duration + 0.05);
   }
 
-  async startMusic() {
+  async startMusic({ allowSynthFallback = true } = {}) {
     this.desiredPlaying = true;
     this.sfxEnabled = true;
-    if (this.isPlaying && (this.usingMp3 || this.loopTimer)) return;
+    if (this.isPlaying && this.usingMp3) return;
     this.isPlaying = true;
 
     // 1. Play configured self-hosted wedding track (./wedding-song.m4a), falling back cleanly if blocked
@@ -206,19 +206,30 @@ class WeddingSoundEngine {
       if (!this.audioEl || this.audioEl.src !== trackUrl) {
         this.audioEl = new Audio(trackUrl);
         this.audioEl.loop = true;
+        this.audioEl.preload = 'auto';
+        this.audioEl.playsInline = true;
       }
       this.clearMusicFade();
       this.audioEl.volume = 0;
       await this.audioEl.play();
+      if (this.loopTimer) {
+        clearInterval(this.loopTimer);
+        this.loopTimer = null;
+      }
       this.usingMp3 = true;
       this.onPlaybackChange?.(true);
       this.fadeInMusic(1400);
       return;
-    } catch {
-      // Fallback cleanly to built-in bridal ballad if browser blocks or file not yet added
+    } catch (err) {
+      // If autoplay was blocked before any user gesture, wait for the gesture
+      // instead of locking into the WebAudio synth fallback on mobile.
+      if (!allowSynthFallback || err?.name === 'NotAllowedError') {
+        this.isPlaying = false;
+        return;
+      }
     }
 
-    if (!this.isPlaying) return;
+    if (!this.isPlaying || this.loopTimer) return;
     this.usingMp3 = false;
     this.ensureContext();
 

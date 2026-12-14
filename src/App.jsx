@@ -18,6 +18,7 @@ import { LangProvider } from './context/LangContext';
 const StoryGallery = lazy(() => import('./components/StoryGallery'));
 const CoupleQuiz = lazy(() => import('./components/CoupleQuiz'));
 const GuestConcierge = lazy(() => import('./components/GuestConcierge'));
+const RsvpSection = lazy(() => import('./components/RsvpSection'));
 const HostLinkMaker = lazy(() => import('./components/HostLinkMaker'));
 
 export default function App() {
@@ -33,7 +34,7 @@ export default function App() {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 
     soundEngine.onPlaybackChange = (playing) => setMusicPlaying(playing);
-    soundEngine.startMusic();
+    soundEngine.startMusic({ allowSynthFallback: false });
 
     // If the browser blocks unmuted autoplay on initial load, start on the very first gesture.
     const unlockOnGesture = () => {
@@ -90,6 +91,8 @@ export default function App() {
             <CoupleQuiz />
             <FiligreeDivider variant="kalash" />
             <GuestConcierge />
+            <FiligreeDivider variant="lotus" />
+            <RsvpSection />
             {IS_HOST && <HostLinkMaker />}
           </Suspense>
         </motion.main>

@@ -23,10 +23,10 @@ function EveningTimeline() {
             transition={{ duration: 0.55, delay: i * 0.09, ease: LUXURY_EASE }}
             className="relative flex flex-col"
           >
-            <div className="relative z-10 mx-auto flex h-11 w-11 items-center justify-center rounded-full border border-kansa bg-sindoor font-serif text-sm font-semibold text-ivory">
+            <div className="relative z-10 mx-auto flex h-11 w-11 items-center justify-center rounded-full border border-kansa-light/80 bg-sindoor font-serif text-sm font-semibold text-ivory shadow-[0_0_0_3px_#FBF6EE,0_0_0_4px_rgba(184,138,46,0.45)]">
               0{i + 1}
             </div>
-            <div className="mt-3 flex-1 rounded-sm border border-kansa/35 bg-ivory/85 p-4 text-center">
+            <div className="alpona-frame mt-3 flex-1 rounded-md bg-ivory/90 p-4 text-center transition-transform hover:-translate-y-0.5">
               <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-kansa-muted">
                 {step.time}
               </p>
@@ -73,8 +73,8 @@ export default function GuestConcierge() {
 
       <EveningTimeline />
 
-      <div className="mt-10 border-y border-kansa/40 bg-ivory/70 px-4 py-6 sm:mt-12 sm:px-10 sm:py-8">
-        <div className="grid gap-8 md:grid-cols-3">
+      <div className="rajbari-frame mt-10 rounded-md bg-ivory/90 px-4 py-6 sm:mt-12 sm:px-6 sm:py-8">
+        <div className="grid gap-8 md:grid-cols-3 md:gap-0 md:divide-x md:divide-kansa/25">
           {WEDDING_DATA.concierge.map((item, idx) => (
             <motion.div
               key={item.label}
@@ -82,7 +82,7 @@ export default function GuestConcierge() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.55, delay: idx * 0.07, ease: LUXURY_EASE }}
-              className="border-b border-kansa/20 pb-6 last:border-b-0 md:border-b-0 md:pb-0"
+              className="border-b border-kansa/20 pb-6 last:border-b-0 md:border-b-0 md:px-6 md:pb-0"
             >
               <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-kansa-muted">
                 0{idx + 1} · {item.label}

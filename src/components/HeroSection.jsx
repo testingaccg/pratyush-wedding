@@ -220,7 +220,7 @@ export default function HeroSection() {
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.5 + idx * 0.07, ease: LUXURY_EASE }}
-                className="alpona-frame overflow-hidden bg-ivory px-1.5 py-2 text-center transition-shadow hover:shadow-md sm:px-2 sm:py-2.5"
+                className="alpona-frame overflow-hidden rounded-md bg-ivory px-1.5 py-2 text-center transition-shadow hover:shadow-md sm:px-2 sm:py-2.5"
               >
                 <div className="relative h-8 overflow-hidden sm:h-9">
                   <AnimatePresence mode="popLayout" initial={false}>

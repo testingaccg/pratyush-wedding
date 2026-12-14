@@ -3,3 +3,10 @@ dist
 dist-ssr
 *.local
 .DS_Store
+.agents/*
+skills-lock.json
+wedding-video/
+wedding-video-route/
+wedding-video-vows/
+wedding-reel/
+*.mp4

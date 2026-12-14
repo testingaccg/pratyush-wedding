@@ -49,7 +49,10 @@ export default function CoupleQuiz() {
   };
 
   return (
-    <section id="quiz" className="scroll-mt-20 px-4 py-14 sm:py-20">
+    <section
+      id="quiz"
+      className="scroll-mt-20 border-y border-kansa/45 bg-gradient-to-b from-sindoor-deep via-sindoor to-sindoor-deep px-4 py-14 text-ivory sm:py-20"
+    >
       <div className="mx-auto max-w-2xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -58,19 +61,19 @@ export default function CoupleQuiz() {
           transition={{ duration: 0.7, ease: LUXURY_EASE }}
           className="text-center"
         >
-          <p className={lang === 'bn' ? 'font-bengali text-sm font-semibold text-sindoor' : 'font-sans text-[11px] font-semibold uppercase tracking-[0.28em] text-kansa-muted'}>
+          <p className={lang === 'bn' ? 'font-bengali text-sm font-semibold text-kansa-light' : 'font-sans text-[11px] font-semibold uppercase tracking-[0.28em] text-kansa-light'}>
             {lang === 'bn' ? 'একটি ছোট্ট খেলা' : 'A Little Game While You Wait'}
           </p>
-          <h2 className="mt-2 font-serif text-4xl font-semibold text-sindoor sm:text-5xl">
+          <h2 className="mt-2 font-serif text-4xl font-semibold text-ivory sm:text-5xl">
             {lang === 'bn' ? (
               <span lang="bn" className="font-bengali">সায়নী ও প্রত্যূষকে কতটা চেনেন?</span>
             ) : (
-              <>How Well Do You Know <span className="font-script font-normal">S &amp; P</span>?</>
+              <>How Well Do You Know <span className="font-script font-normal text-kansa-light">S &amp; P</span>?</>
             )}
           </h2>
         </motion.div>
 
-        <div className="rajbari-frame relative mt-8 overflow-hidden bg-ivory p-5 sm:p-9">
+        <div className="rajbari-frame relative mt-8 overflow-hidden rounded-md bg-ivory p-5 text-ink sm:p-9">
           {/* Progress pips */}
           <div className="flex items-center justify-center gap-2" aria-hidden="true">
             {QUIZ.map((_, i) => (

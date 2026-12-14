@@ -271,7 +271,7 @@ export default function RsvpSection() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 'some' }}
         transition={{ duration: 0.7, ease: LUXURY_EASE }}
-        className="rajbari-frame relative overflow-hidden bg-ivory px-5 py-8 text-center sm:px-12 sm:py-11"
+        className="rajbari-frame relative overflow-hidden rounded-md bg-ivory px-5 py-8 text-center sm:px-12 sm:py-11"
       >
         {/* Delicate corner alpona filigree inside the reply card */}
         <AlponaCorner className="pointer-events-none absolute left-1 top-1 h-9 w-9 opacity-35" />
@@ -360,7 +360,7 @@ export default function RsvpSection() {
                       value={senderName}
                       onChange={(e) => setSenderName(e.target.value)}
                       placeholder="So Sayanee & Pratyush know who is writing"
-                      className="mt-2 min-h-[44px] w-full rounded-sm border border-kansa/45 bg-cream/40 px-3 py-2 font-serif text-base text-ink placeholder:text-ink/40"
+                      className="mt-2 min-h-[44px] w-full rounded-md border border-kansa/45 bg-cream/40 px-3 py-2 font-serif text-base text-ink placeholder:text-ink/40"
                     />
                   </div>
                 )}
@@ -449,7 +449,7 @@ export default function RsvpSection() {
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
                     placeholder="Optional note or warm wishes for Sayanee & Pratyush..."
-                    className="mt-2 w-full rounded-sm border border-kansa/45 bg-cream/40 px-3 py-2 font-serif text-base text-ink placeholder:text-ink/40"
+                    className="mt-2 w-full rounded-md border border-kansa/45 bg-cream/40 px-3 py-2 font-serif text-base text-ink placeholder:text-ink/40"
                   />
                 </div>
 
@@ -503,7 +503,7 @@ export default function RsvpSection() {
                       value={senderName}
                       onChange={(e) => setSenderName(e.target.value)}
                       placeholder="So Sayanee & Pratyush know who is writing"
-                      className="mt-2 min-h-[44px] w-full rounded-sm border border-kansa/45 bg-cream/40 px-3 py-2 font-serif text-base text-ink placeholder:text-ink/40"
+                      className="mt-2 min-h-[44px] w-full rounded-md border border-kansa/45 bg-cream/40 px-3 py-2 font-serif text-base text-ink placeholder:text-ink/40"
                     />
                   </div>
                 )}
@@ -521,7 +521,7 @@ export default function RsvpSection() {
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
                     placeholder="Wishing Sayanee & Pratyush a lifetime of joy..."
-                    className="mt-2 w-full rounded-sm border border-kansa/45 bg-cream/40 px-3 py-2 font-serif text-base text-ink placeholder:text-ink/40"
+                    className="mt-2 w-full rounded-md border border-kansa/45 bg-cream/40 px-3 py-2 font-serif text-base text-ink placeholder:text-ink/40"
                   />
                 </div>
 

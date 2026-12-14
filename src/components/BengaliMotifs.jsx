@@ -5,17 +5,13 @@ import { motion } from 'framer-motion';
  * Gently rotates and pulses.
  */
 export function AlponaMandala({ className = 'h-64 w-64', opacity = 0.22, duration = 80 }) {
-  const reduced = false;
-
   return (
-    <motion.svg
+    <svg
       viewBox="0 0 240 240"
-      className={`pointer-events-none select-none ${className}`}
-      style={{ opacity, willChange: 'transform' }}
+      className={`alpona-spin pointer-events-none select-none ${className}`}
+      style={{ opacity, '--spin-dur': `${duration}s` }}
       fill="none"
       aria-hidden="true"
-      animate={reduced ? undefined : { rotate: 360 }}
-      transition={reduced ? undefined : { duration, repeat: Infinity, ease: 'linear' }}
     >
       {/* Outer scalloped rice-paste ring */}
       <circle cx="120" cy="120" r="112" stroke="#C59B38" strokeWidth="0.9" strokeDasharray="3 5" />
@@ -56,7 +52,7 @@ export function AlponaMandala({ className = 'h-64 w-64', opacity = 0.22, duratio
       <circle cx="120" cy="120" r="24" stroke="#A61C24" strokeWidth="1.1" fill="#FAF7F2" fillOpacity="0.4" />
       <circle cx="120" cy="120" r="16" stroke="#C59B38" strokeWidth="0.8" strokeDasharray="2 2" />
       <circle cx="120" cy="120" r="5" fill="#A61C24" />
-    </motion.svg>
+    </svg>
   );
 }
 

@@ -52,7 +52,7 @@ export default function Navbar() {
             aria-label="Sections"
             className="fixed left-0 right-0 top-[max(0.5rem,env(safe-area-inset-top))] z-30 mx-auto max-w-3xl px-2 sm:px-4"
           >
-            <div className="flex items-center justify-between rounded-full border border-kansa/45 bg-ivory/95 px-2.5 py-0.5 shadow-lg backdrop-blur-md sm:px-5">
+            <div className="flex items-center justify-between rounded-full border border-kansa/45 bg-ivory/[0.98] px-2.5 py-0.5 shadow-lg sm:px-5">
               <a
                 href="#"
                 onClick={() => soundEngine.playSoftTick()}

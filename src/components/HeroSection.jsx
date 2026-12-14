@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { MapPin } from 'lucide-react';
 import { WEDDING_DATA } from '../data/weddingData';
 import { AlponaMandala, AlponaCorner, ToporMukutEmblem, BengaliCoupleWatermark, ShankhaIcon } from './BengaliMotifs';
@@ -63,11 +63,6 @@ export default function HeroSection() {
   const countdown = useLiveCountdown();
   const { schedule } = countdown;
   const heroRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ['start start', 'end start'],
-  });
-  const archY = useTransform(scrollYProgress, [0, 1], [0, 42]);
   const [shankhaPulseKey, setShankhaPulseKey] = useState(0);
   const [shankhaActive, setShankhaActive] = useState(false);
   const shankhaTimerRef = useRef(null);
@@ -156,9 +151,9 @@ export default function HeroSection() {
           )}
 
           <motion.h1
-            initial={{ opacity: 0, y: 18, filter: 'blur(4px)' }}
-            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            transition={{ duration: 0.9, delay: 0.2, ease: LUXURY_EASE }}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.15, ease: LUXURY_EASE }}
             className="mt-2 pb-2 font-script text-[clamp(2.85rem,12vw,4.5rem)] leading-[1.14] text-sindoor sm:text-7xl xl:text-8xl"
           >
             <span className="foil-text inline-block px-2 py-1">
@@ -179,9 +174,9 @@ export default function HeroSection() {
           )}
 
           <motion.p
-            initial={{ opacity: 0, filter: 'blur(5px)' }}
-            animate={{ opacity: 1, filter: 'blur(0px)' }}
-            transition={{ duration: 1.0, delay: 0.48, ease: LUXURY_EASE }}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.35, ease: LUXURY_EASE }}
             className="mx-auto mt-5 max-w-xl font-serif text-lg italic leading-relaxed text-ink/85 sm:text-xl lg:mx-0"
           >
             {WEDDING_DATA.poem.quote}
@@ -295,12 +290,11 @@ export default function HeroSection() {
           </motion.div>
         </motion.div>
 
-        {/* Right Heritage Arch Showcase with Scroll Parallax */}
+        {/* Right Heritage Arch Showcase */}
         <motion.div
-          style={{ y: archY }}
-          initial={{ opacity: 0, scale: 0.94 }}
+          initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.95, delay: 0.2, ease: LUXURY_EASE }}
+          transition={{ duration: 0.8, delay: 0.15, ease: LUXURY_EASE }}
           className="relative mx-auto w-full max-w-[290px] sm:max-w-sm lg:col-span-5 lg:max-w-[375px]"
         >
           <div className="rajbari-frame overflow-hidden bg-cream/80 p-2.5 sm:p-3">

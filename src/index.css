@@ -204,3 +204,19 @@
 .btn-biye-secondary:active {
   transform: scale(0.97);
 }
+
+/* Private photo deterrent layer: disables iOS long-press save, drag, and selection */
+.protected-photo-wrap {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.protected-photo {
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  user-drag: none;
+}

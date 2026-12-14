@@ -58,6 +58,15 @@ function LiveBanner({ event }) {
 
 const LUXURY_EASE = [0.22, 1, 0.36, 1];
 
+function getTimeWhisper(schedule, days) {
+  if (schedule?.live) return 'Live right now at Heera Garden — join the celebration!';
+  if (days === 0) return 'Tonight at 5:30 PM — the courtyard doors open in Kolkata.';
+  if (days === 1) return 'Tomorrow evening — Shankha, Boron & Nolen Gur await.';
+  if (days <= 7) return 'This week at Heera Garden — counting down the final days.';
+  if (days <= 30) return 'One month to Shubho Biye — Kolkata winter is calling.';
+  return 'Winter in Kolkata awaits — save 16 February 2027.';
+}
+
 export default function HeroSection() {
   const { lang } = useLang();
   const countdown = useLiveCountdown();
@@ -235,6 +244,9 @@ export default function HeroSection() {
           </div>
           <p aria-hidden="true" className="mt-2.5 text-center font-sans text-[10px] font-semibold uppercase tracking-[0.22em] text-kansa-muted lg:text-left">
             {schedule.targetLabel}
+          </p>
+          <p className="mt-1 text-center font-serif text-sm italic text-ink/70 lg:text-left">
+            {getTimeWhisper(schedule, countdown.days)}
           </p>
           </>
           ) : null}

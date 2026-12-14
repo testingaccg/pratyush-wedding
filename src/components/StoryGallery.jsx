@@ -24,6 +24,8 @@ export default function StoryGallery() {
             variant: chapter.variant,
             alt: `${chapter.title} photo ${pIdx + 1}`,
             chapterIdx,
+            chapterTitle: chapter.title,
+            chapterSubtitle: chapter.subtitle,
           }))
         : [
             {
@@ -32,6 +34,8 @@ export default function StoryGallery() {
               variant: chapter.variant,
               alt: chapter.title,
               chapterIdx,
+              chapterTitle: chapter.title,
+              chapterSubtitle: chapter.subtitle,
             },
           ];
       out.push(...list);
@@ -139,24 +143,38 @@ export default function StoryGallery() {
                   className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-kansa-light/25 to-transparent transition-transform duration-1000 group-hover:translate-x-full"
                 />
                 <div className="w-full shrink-0 border border-kansa/30 bg-cream/90 p-2">
-                  <div className="relative h-[360px] w-full overflow-hidden border border-kansa/45 bg-indigoNight sm:h-[370px]">
+                  <div
+                    onContextMenu={(e) => e.preventDefault()}
+                    className="protected-photo-wrap relative h-[360px] w-full overflow-hidden border border-kansa/45 bg-indigoNight sm:h-[370px]"
+                  >
                     {thumb ? (
                       <>
-                        <img
+                        <motion.img
                           src={thumb}
                           width="640"
                           height="480"
                           loading="lazy"
                           decoding="async"
+                          draggable={false}
                           alt={item.title}
-                          className={`h-full w-full object-cover ${item.coverPosition || 'object-[center_25%]'} sepia-[0.14] contrast-[1.03] saturate-[0.94] brightness-[0.99] transition-all duration-700 group-hover:scale-105 group-hover:sepia-[0.04] group-hover:saturate-100`}
+                          initial={{ filter: 'sepia(0.28) saturate(0.86) contrast(1.03)' }}
+                          whileInView={{ filter: 'sepia(0) saturate(1.04) contrast(1.02)' }}
+                          viewport={{ once: true, amount: 0.45 }}
+                          transition={{ duration: 1.1, ease: LUXURY_EASE }}
+                          className={`protected-photo h-full w-full object-cover ${item.coverPosition || 'object-[center_25%]'} transition-transform duration-700 group-hover:scale-105`}
                         />
                         <span
                           aria-hidden="true"
                           className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#5E0B10]/10 via-transparent to-[#E4C77B]/12 mix-blend-multiply"
                         />
+                        {/* Transparent shield intercepts right-click / long-press off the img */}
+                        <span
+                          aria-hidden="true"
+                          onContextMenu={(e) => e.preventDefault()}
+                          className="absolute inset-0 z-[5] select-none"
+                        />
                         {photoCount > 1 && (
-                          <span className="pointer-events-none absolute bottom-2 right-2 rounded-full border border-kansa-light/60 bg-indigoNight/80 px-2.5 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-ivory backdrop-blur-sm">
+                          <span className="pointer-events-none absolute bottom-2 right-2 z-10 rounded-full border border-kansa-light/60 bg-indigoNight/80 px-2.5 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-ivory backdrop-blur-sm">
                             {photoCount} Photos
                           </span>
                         )}
@@ -244,7 +262,10 @@ export default function StoryGallery() {
                   <X className="h-4 w-4" />
                 </button>
 
-                <div className="relative aspect-[4/3] max-h-[68dvh] w-full overflow-hidden sm:aspect-[16/10]">
+                <div
+                  onContextMenu={(e) => e.preventDefault()}
+                  className="protected-photo-wrap relative aspect-[4/3] max-h-[68dvh] w-full overflow-hidden sm:aspect-[16/10]"
+                >
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={activeSlide.id}
@@ -260,13 +281,25 @@ export default function StoryGallery() {
                           alt={activeSlide.alt}
                           decoding="async"
                           fetchPriority="high"
-                          className="h-full w-full bg-indigoNight object-contain sepia-[0.06] contrast-[1.02]"
+                          draggable={false}
+                          className="protected-photo h-full w-full bg-indigoNight object-contain sepia-[0.06] contrast-[1.02]"
                         />
                       ) : (
                         <RoyalArtwork variant={activeSlide.variant} />
                       )}
                     </motion.div>
                   </AnimatePresence>
+
+                  {/* Transparent shield + faint corner watermark */}
+                  <div
+                    aria-hidden="true"
+                    onContextMenu={(e) => e.preventDefault()}
+                    className="absolute inset-0 z-[5] flex select-none items-end justify-end p-3"
+                  >
+                    <span className="font-serif text-[10px] tracking-[0.22em] text-ivory/20">
+                      {WEDDING_DATA.couple.monogram} · {WEDDING_DATA.couple.hashtag}
+                    </span>
+                  </div>
 
                   <button
                     type="button"
@@ -292,6 +325,15 @@ export default function StoryGallery() {
                 </div>
               </motion.div>
 
+              {activeSlide?.chapterSubtitle && (
+                <p
+                  onClick={(e) => e.stopPropagation()}
+                  className="mt-2.5 max-w-xl px-3 text-center font-serif text-sm italic text-kansa-light/90 sm:text-base"
+                >
+                  {activeSlide.chapterTitle} — {activeSlide.chapterSubtitle}
+                </p>
+              )}
+
               <div
                 ref={thumbStripRef}
                 onClick={(e) => e.stopPropagation()}
@@ -315,8 +357,9 @@ export default function StoryGallery() {
                         loading="lazy"
                         decoding="async"
                         fetchPriority="low"
+                        draggable={false}
                         alt=""
-                        className="h-full w-full object-cover"
+                        className="protected-photo h-full w-full object-cover"
                       />
                     ) : (
                       <RoyalArtwork variant={s.variant} />

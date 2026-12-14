@@ -1,6 +1,9 @@
 import { WEDDING_DATA } from '../data/weddingData';
 import { isWeddingDay } from './schedule';
 
+const BGM_VOLUME = 0.24;
+const BGM_DUCKED_VOLUME = 0.06;
+
 /**
  * Wedding Music & Tactile Ritual Sound Engine
  * - Plays WEDDING_DATA.couple.musicUrl (or `/music.mp3` if provided).
@@ -18,16 +21,19 @@ class WeddingSoundEngine {
     this.shankhaEl = null;
     this.shankhaFadeTimer = null;
     this.shankhaFadeInterval = null;
+    this.musicFadeInterval = null;
     this.usingMp3 = false;
     this.beatIndex = 0;
     this.pausedByVisibility = false;
+    this.desiredPlaying = true;
+    this.onPlaybackChange = null;
 
     if (typeof document !== 'undefined') {
       // Pause the soundtrack when the tab/app is backgrounded; resume on return.
       document.addEventListener('visibilitychange', () => {
         if (document.hidden && this.isPlaying) {
           this.pausedByVisibility = true;
-          this.stopMusic();
+          this.stopMusic(false);
         } else if (!document.hidden && this.pausedByVisibility) {
           this.pausedByVisibility = false;
           this.startMusic();
@@ -54,7 +60,7 @@ class WeddingSoundEngine {
     this.sfxEnabled = on;
     this.pausedByVisibility = false;
     if (on) this.startMusic();
-    else this.stopMusic();
+    else this.stopMusic(true);
   }
 
   ensureContext() {
@@ -187,25 +193,29 @@ class WeddingSoundEngine {
   }
 
   async startMusic() {
-    if (this.isPlaying) return;
-    this.isPlaying = true;
+    this.desiredPlaying = true;
     this.sfxEnabled = true;
+    if (this.isPlaying && (this.usingMp3 || this.loopTimer)) return;
+    this.isPlaying = true;
 
-    // 1. Play configured wedding track (e.g. Perfect MP3), falling back cleanly if blocked
+    // 1. Play configured self-hosted wedding track (./wedding-song.m4a), falling back cleanly if blocked
     // Resolve relative paths so the comparison with audio.src (always absolute)
     // holds — otherwise every unmute rebuilt the player and restarted the song.
-    const trackUrl = new URL(WEDDING_DATA?.couple?.musicUrl || './music.mp3', document.baseURI).href;
+    const trackUrl = new URL(WEDDING_DATA?.couple?.musicUrl || './wedding-song.m4a', document.baseURI).href;
     try {
       if (!this.audioEl || this.audioEl.src !== trackUrl) {
         this.audioEl = new Audio(trackUrl);
         this.audioEl.loop = true;
       }
-      this.audioEl.volume = 0.04;
+      this.clearMusicFade();
+      this.audioEl.volume = 0;
       await this.audioEl.play();
       this.usingMp3 = true;
+      this.onPlaybackChange?.(true);
+      this.fadeInMusic(1400);
       return;
     } catch {
-      // Fallback cleanly to built-in bridal ballad if browser blocks or offline
+      // Fallback cleanly to built-in bridal ballad if browser blocks or file not yet added
     }
 
     if (!this.isPlaying) return;
@@ -256,12 +266,40 @@ class WeddingSoundEngine {
     this.loopTimer = setInterval(tick, 540);
   }
 
-  stopMusic() {
+  clearMusicFade() {
+    if (this.musicFadeInterval) {
+      clearInterval(this.musicFadeInterval);
+      this.musicFadeInterval = null;
+    }
+  }
+
+  fadeInMusic(durationMs = 1400) {
+    this.clearMusicFade();
+    if (!this.audioEl || !this.isPlaying) return;
+    const startTime = Date.now();
+    this.musicFadeInterval = setInterval(() => {
+      if (!this.audioEl || !this.isPlaying || this.audioEl.paused) {
+        this.clearMusicFade();
+        return;
+      }
+      const t = Math.min(1, (Date.now() - startTime) / durationMs);
+      const eased = 1 - (1 - t) * (1 - t);
+      this.audioEl.volume = BGM_VOLUME * eased;
+      if (t >= 1) {
+        this.audioEl.volume = BGM_VOLUME;
+        this.clearMusicFade();
+      }
+    }, 35);
+  }
+
+  stopMusic(userInitiated = false) {
+    if (userInitiated) this.desiredPlaying = false;
     this.isPlaying = false;
+    this.clearMusicFade();
     this.clearShankhaTimers();
     if (this.audioEl) {
       this.audioEl.pause();
-      this.audioEl.volume = 0.04;
+      this.audioEl.volume = BGM_VOLUME;
     }
     if (this.shankhaEl) {
       this.shankhaEl.pause();
@@ -372,10 +410,11 @@ class WeddingSoundEngine {
     if (!this.sfxEnabled || typeof window === 'undefined') return;
 
     const restoreMusicVolume = () => {
-      if (this.audioEl) this.audioEl.volume = 0.04;
+      if (this.audioEl) this.audioEl.volume = BGM_VOLUME;
     };
 
     const onEndedOrStopped = () => {
+      this.clearMusicFade();
       this.clearShankhaTimers();
       restoreMusicVolume();
     };
@@ -386,6 +425,7 @@ class WeddingSoundEngine {
     ).href;
 
     try {
+      this.clearMusicFade();
       this.clearShankhaTimers();
       if (!this.shankhaEl || this.shankhaEl.src !== shankhaUrl) {
         this.shankhaEl = new Audio(shankhaUrl);
@@ -397,7 +437,7 @@ class WeddingSoundEngine {
       this.shankhaEl.currentTime = 0;
       this.shankhaEl.volume = 0.65;
       if (this.audioEl && this.isPlaying) {
-        this.audioEl.volume = 0.012;
+        this.audioEl.volume = BGM_DUCKED_VOLUME;
       }
       await this.shankhaEl.play();
 
@@ -415,10 +455,11 @@ class WeddingSoundEngine {
           const progress = Math.min(1, (Date.now() - startTime) / fadeMs);
           this.shankhaEl.volume = Math.max(0, 0.65 * (1 - progress));
           if (this.audioEl && this.isPlaying) {
-            this.audioEl.volume = 0.012 + (0.04 - 0.012) * progress;
+            this.audioEl.volume = BGM_DUCKED_VOLUME + (BGM_VOLUME - BGM_DUCKED_VOLUME) * progress;
           }
           if (progress >= 1) {
-            this.clearShankhaTimers();
+            this.clearMusicFade();
+      this.clearShankhaTimers();
             this.shankhaEl.pause();
             this.shankhaEl.currentTime = 0;
             restoreMusicVolume();

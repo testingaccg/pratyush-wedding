@@ -114,19 +114,22 @@ export function ToporMukutEmblem({ className = 'h-16 w-44' }) {
         <circle cx="22" cy="30" r="1.4" fill="#E6CA7E" />
       </motion.g>
 
-      {/* Right: Bride's Mukut */}
+      {/* Right: Bride's Mukut (tiered Bengali shola crown) */}
       <g transform="translate(138, 12)">
         <path
-          d="M12 46 C12 30, 18 18, 28 14 C38 18, 44 30, 44 46 Z"
+          d="M 10 46 L 8 34 L 16 38 L 20 22 L 24 30 L 28 12 L 32 30 L 36 22 L 40 38 L 48 34 L 46 46 Q 28 51 10 46 Z"
           fill="#FAF7F2"
           stroke="#C59B38"
           strokeWidth="1.3"
+          strokeLinejoin="round"
         />
         <path d="M10 46 Q28 52 46 46" stroke="#A61C24" strokeWidth="1.8" />
-        <path d="M16 36 Q28 24 40 36" stroke="#C59B38" strokeWidth="0.9" />
-        <circle cx="28" cy="11" r="2.6" fill="#A61C24" />
-        <circle cx="20" cy="22" r="1.4" fill="#C59B38" />
-        <circle cx="36" cy="22" r="1.4" fill="#C59B38" />
+        <path d="M14 42 Q21 33 28 40 Q35 33 42 42" stroke="#C59B38" strokeWidth="0.85" />
+        <circle cx="28" cy="10" r="2.4" fill="#A61C24" />
+        <circle cx="20" cy="20" r="1.4" fill="#C59B38" />
+        <circle cx="36" cy="20" r="1.4" fill="#C59B38" />
+        <circle cx="8" cy="33" r="1.2" fill="#A61C24" />
+        <circle cx="48" cy="33" r="1.2" fill="#A61C24" />
       </g>
 
       {/* Connecting golden filigree */}
@@ -205,11 +208,26 @@ export function BengaliCoupleWatermark({ className = 'h-full w-full' }) {
           <circle cx="108" cy="176" r="30" fill="#2A2320" fillOpacity="0.88" />
           <circle cx="108" cy="182" r="25" fill="#F6D8BE" stroke="#B88A2E" strokeWidth="1.2" />
 
-          {/* Traditional White Shola Mukut */}
-          <path d="M 82 162 C 84 140, 94 126, 108 122 C 122 126, 132 140, 134 162 Z" fill="#FBF6EE" stroke="#B88A2E" strokeWidth="1.4" />
-          <path d="M 80 162 Q 108 168 136 162" stroke="#8E141C" strokeWidth="1.8" />
-          <circle cx="108" cy="118" r="2.8" fill="#8E141C" />
-          <path d="M 90 152 Q 108 136 126 152" fill="none" stroke="#B88A2E" strokeWidth="0.9" />
+          {/* Traditional Bengali Shola Mukut (ornate tiered crown with central spire & side latkans) */}
+          <g>
+            <path d="M 80 162 L 77 174 M 136 162 L 139 174" stroke="#B88A2E" strokeWidth="1" />
+            <circle cx="77" cy="176" r="2.2" fill="#FBF6EE" stroke="#B88A2E" strokeWidth="0.9" />
+            <circle cx="139" cy="176" r="2.2" fill="#FBF6EE" stroke="#B88A2E" strokeWidth="0.9" />
+            <path
+              d="M 80 161 L 78 148 L 88 152 L 94 134 L 101 143 L 108 119 L 115 143 L 122 134 L 128 152 L 138 148 L 136 161 Q 108 166 80 161 Z"
+              fill="#FBF6EE"
+              stroke="#B88A2E"
+              strokeWidth="1.35"
+              strokeLinejoin="round"
+            />
+            <path d="M 86 157 Q 95 145 102 155 Q 108 140 114 155 Q 121 145 130 157" fill="none" stroke="#B88A2E" strokeWidth="0.85" />
+            <path d="M 80 161 Q 108 167 136 161" fill="none" stroke="#8E141C" strokeWidth="1.9" />
+            <circle cx="108" cy="117" r="2.6" fill="#8E141C" />
+            <circle cx="94" cy="132" r="1.7" fill="#E4C77B" stroke="#B88A2E" strokeWidth="0.7" />
+            <circle cx="122" cy="132" r="1.7" fill="#E4C77B" stroke="#B88A2E" strokeWidth="0.7" />
+            <circle cx="78" cy="146" r="1.4" fill="#8E141C" />
+            <circle cx="138" cy="146" r="1.4" fill="#8E141C" />
+          </g>
 
           {/* Chandan dots, Sindoor bindi, Eyes & Nath */}
           <circle cx="108" cy="170" r="3" fill="#8E141C" />

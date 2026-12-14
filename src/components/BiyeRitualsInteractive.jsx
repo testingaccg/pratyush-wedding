@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { soundEngine } from '../utils/soundEngine';
 import { toast } from '../utils/toast';
@@ -6,21 +6,25 @@ import { WEDDING_DATA } from '../data/weddingData';
 
 const EASE = [0.22, 1, 0.36, 1];
 
-/* 1. BORON · বরণ — Groom's Threshold Welcome with Kulo & Pradip */
+/* 1. BORON · বরণ — Groom's Threshold Welcome with Kulo, Pradip, Dhan-Durba & Tilak */
 function BoronStage() {
   const [circles, setCircles] = useState(0);
 
   const bless = () => {
-    const next = circles >= 3 ? 1 : circles + 1;
+    const next = circles >= 3 ? 0 : circles + 1;
     setCircles(next);
     if (next === 3) {
       soundEngine.playShankha();
       window.dispatchEvent(new CustomEvent('wedding-petal-burst'));
       toast('বরণ · Boron blessings complete');
-    } else {
+    } else if (next > 0) {
       soundEngine.playKansaThali();
+    } else {
+      soundEngine.playSoftTick();
     }
   };
+
+  const completed = circles === 3;
 
   return (
     <div className="flex flex-col items-center gap-5 py-2 sm:flex-row sm:justify-between">
@@ -34,43 +38,103 @@ function BoronStage() {
             bless();
           }
         }}
-        aria-label="Circle the Kulo for Boron blessing"
+        aria-label={completed ? 'Replay Boron blessing' : 'Circle the Kulo for Boron blessing'}
         className="relative flex h-44 w-full max-w-[256px] shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-sm border border-kansa/35 bg-gradient-to-b from-ivory to-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-kansa sm:w-64"
       >
+        <span className="pointer-events-none absolute left-2 top-2 z-10 rounded-sm border border-kansa/30 bg-ivory/85 px-2 py-0.5 font-sans text-[8.5px] font-semibold uppercase tracking-[0.16em] text-kansa-muted">
+          {circles === 0 ? 'Threshold · বরণ' : completed ? '3 / 3 · Welcomed' : `Circle ${circles} / 3`}
+        </span>
+
         <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden="true">
+          {/* Sacred Pirhi & Golden Orbit Halo */}
+          <ellipse cx="120" cy="153" rx="46" ry="5" fill="#C59B38" fillOpacity="0.22" stroke="#C59B38" strokeWidth="0.9" />
+          <motion.circle
+            cx="120"
+            cy="88"
+            r="56"
+            fill="none"
+            stroke="#E6CA7E"
+            strokeWidth="1.2"
+            strokeDasharray="4 4"
+            animate={{ opacity: circles > 0 ? 0.65 : 0.18, scale: completed ? 1.04 : 1 }}
+            transition={{ duration: 0.6, ease: EASE }}
+            style={{ transformOrigin: '120px 88px' }}
+          />
+
           {/* Pratyush Caricature Silhouette at Threshold */}
-          <path d="M 88 156 C 88 122, 102 113, 120 113 C 138 113, 152 122, 152 156 Z" fill="#FAF7F2" stroke="#C59B38" strokeWidth="1.5" />
+          <path d="M 88 154 C 88 122, 102 113, 120 113 C 138 113, 152 122, 152 154 Z" fill="#FAF7F2" stroke="#C59B38" strokeWidth="1.5" />
           <rect x="113" y="103" width="14" height="16" rx="5" fill="#F2C8A4" stroke="#2A2320" strokeWidth="1" />
-          <path d="M 103 118 L 136 155" stroke="#A61C24" strokeWidth="6.5" strokeLinecap="round" opacity="0.9" />
+          <path d="M 103 118 L 136 153" stroke="#A61C24" strokeWidth="6.5" strokeLinecap="round" opacity="0.9" />
           <circle cx="120" cy="88" r="20" fill="#F2C8A4" stroke="#2A2320" strokeWidth="1.2" />
           <path d="M 100 84 C 100 66, 140 66, 140 84 C 132 75, 108 75, 100 84 Z" fill="#2A2320" />
           <path d="M 102 70 L 120 30 L 138 70 Z" fill="#FFFFFF" stroke="#C59B38" strokeWidth="1.5" />
           <ellipse cx="120" cy="70" rx="20" ry="4" fill="#FAF7F2" stroke="#C59B38" strokeWidth="1.3" />
           <circle cx="120" cy="29" r="2.4" fill="#A61C24" />
+
+          {/* Tilak blooms on forehead on 3rd blessing */}
+          <motion.path
+            d="M 120 77 L 120 82"
+            stroke="#A61C24"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            initial={false}
+            animate={{ opacity: completed ? 1 : 0, scaleY: completed ? 1 : 0.2 }}
+            transition={{ duration: 0.45, ease: EASE }}
+            style={{ transformOrigin: '120px 82px' }}
+          />
+
           <circle cx="113" cy="88" r="2" fill="#2A2320" />
           <circle cx="127" cy="88" r="2" fill="#2A2320" />
-          <path d="M 115 96 Q 120 100 125 96" fill="none" stroke="#781117" strokeWidth="1.5" strokeLinecap="round" />
+          <motion.ellipse cx="108" cy="93" rx="3" ry="1.8" fill="#E88B8E" animate={{ opacity: completed ? 0.8 : 0.25 }} />
+          <motion.ellipse cx="132" cy="93" rx="3" ry="1.8" fill="#E88B8E" animate={{ opacity: completed ? 0.8 : 0.25 }} />
+          <path d={completed ? 'M 114 95 Q 120 101 126 95' : 'M 115 96 Q 120 100 125 96'} fill="none" stroke="#781117" strokeWidth="1.5" strokeLinecap="round" />
 
-          {/* Orbiting Woven Bamboo Kulo with Dhan-Durba & Pradip */}
+          {/* Dhan-Durba (golden paddy & grass) shower on completion */}
+          {completed && (
+            <g>
+              {[-18, -8, 6, 16].map((dx, idx) => (
+                <motion.g
+                  key={dx}
+                  initial={{ y: -14, opacity: 0 }}
+                  animate={{ y: 12, opacity: [0, 1, 0] }}
+                  transition={{ duration: 1.1, delay: idx * 0.1 }}
+                >
+                  <ellipse cx={120 + dx} cy={46 + (idx % 2) * 8} rx="2.4" ry="1.2" fill="#E6CA7E" stroke="#8F6D22" strokeWidth="0.4" />
+                  <path d={`M ${120 + dx + 3} ${44 + (idx % 2) * 6} L ${120 + dx + 6} ${39 + (idx % 2) * 6}`} stroke="#2D6A4F" strokeWidth="1" strokeLinecap="round" />
+                </motion.g>
+              ))}
+            </g>
+          )}
+
+          {/* Orbiting Woven Bamboo Kulo — counter-rotated so Kulo & Pradip flame always stay upright! */}
           <motion.g
             animate={{ rotate: circles * 360 }}
-            transition={{ duration: 1.0, ease: EASE }}
+            transition={{ duration: 1.05, ease: EASE }}
             style={{ transformOrigin: '120px 88px' }}
           >
-            <g transform="translate(164, 54)">
-              <ellipse cx="18" cy="14" rx="18" ry="11" fill="#E6CA7E" stroke="#8F6D22" strokeWidth="1.3" />
-              <path d="M 4 14 Q 18 22 32 14" fill="none" stroke="#8F6D22" strokeWidth="0.9" />
-              {/* Green Durba & Golden Dhan */}
-              <path d="M 10 12 L 6 5 M 14 11 L 12 4" stroke="#2D6A4F" strokeWidth="1.2" strokeLinecap="round" />
-              {/* Clay Pradip Flame */}
-              <path d="M 21 15 Q 25 20 29 15 Z" fill="#C85A32" />
-              <motion.path
-                d="M 25 5 Q 28 10 25 14 Q 22 10 25 5 Z"
-                fill="#FFE699"
-                animate={{ scaleY: [1, 1.2, 0.9, 1] }}
-                transition={{ duration: 0.9, repeat: Infinity }}
-                style={{ transformOrigin: '25px 14px' }}
-              />
+            <g transform="translate(178, 68)">
+              <motion.g
+                animate={{ rotate: -circles * 360 }}
+                transition={{ duration: 1.05, ease: EASE }}
+                style={{ transformOrigin: '0px 0px' }}
+              >
+                <ellipse cx="0" cy="4" rx="19" ry="11" fill="#E6CA7E" stroke="#8F6D22" strokeWidth="1.3" />
+                <path d="M -14 4 Q 0 12 14 4" fill="none" stroke="#8F6D22" strokeWidth="0.9" />
+                {/* Green Durba & Golden Dhan */}
+                <path d="M -9 2 L -13 -6 M -5 1 L -7 -7" stroke="#2D6A4F" strokeWidth="1.2" strokeLinecap="round" />
+                <ellipse cx="-2" cy="1" rx="2.2" ry="1.1" fill="#FAF7F2" stroke="#C59B38" strokeWidth="0.5" />
+                {/* Clay Pradip Flame */}
+                <path d="M 3 5 Q 7 10 11 5 Z" fill="#C85A32" />
+                <motion.path
+                  d="M 7 -5 Q 10 0 7 4 Q 4 0 7 -5 Z"
+                  fill="#FFE699"
+                  stroke="#E8B923"
+                  strokeWidth="0.4"
+                  animate={{ scaleY: [1, 1.22, 0.9, 1] }}
+                  transition={{ duration: 0.85, repeat: Infinity }}
+                  style={{ transformOrigin: '7px 4px' }}
+                />
+              </motion.g>
             </g>
           </motion.g>
         </svg>
@@ -81,12 +145,12 @@ function BoronStage() {
           Boron · বরণ · {circles} / 3 Blessings
         </p>
         <h4 className="mt-1 font-serif text-2xl font-semibold text-sindoor">
-          {circles === 3 ? 'Threshold Welcomed' : 'The Kulo & Pradip Welcome'}
+          {completed ? 'Threshold Welcomed' : 'The Kulo & Pradip Welcome'}
         </h4>
         <p className="mt-1 font-serif text-base italic text-ink/80">
-          {circles === 3
-            ? 'Three auspicious circles of Dhan-Durba & Pradip complete — welcome, Pratyush!'
-            : 'Tap to circle the bamboo Kulo, paddy & clay Pradip three times around the groom.'}
+          {completed
+            ? 'Three clockwise circles of Kulo & Pradip complete — Tilak & Dhan-Durba seal the welcome!'
+            : 'Tap to circle the upright bamboo Kulo, paddy & clay Pradip three times around Pratyush.'}
         </p>
 
         <motion.button
@@ -96,25 +160,66 @@ function BoronStage() {
           onClick={bless}
           className="mt-4 inline-flex min-h-[42px] items-center rounded-sm bg-sindoor px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-ivory transition-colors hover:bg-sindoor-deep"
         >
-          {circles >= 3 ? 'Replay Boron' : `Circle Kulo (${circles + 1} / 3)`}
+          {completed ? 'Replay Boron' : `Circle Kulo (${circles + 1} / 3)`}
         </motion.button>
       </div>
     </div>
   );
 }
 
-/* 2. BOR & KONE · শুভদৃষ্টি — Bengali Couple Caricature */
+/* 2. BOR & KONE · শুভদৃষ্টি — Bengali Couple Caricature & Ritual Process */
+function PaanPataLeaf({ fill = '#1E5631', stemSide = 'left' }) {
+  return (
+    <g>
+      {/* Petiole stem held by the bride's hand */}
+      <path d="M 0 11 L 0 26" stroke="#1E5631" strokeWidth="1.9" strokeLinecap="round" />
+      <path d="M 0 11 L 0 26" stroke="#E6CA7E" strokeWidth="0.7" strokeLinecap="round" opacity="0.65" />
+      {/* Authentic heart-shaped Bengali Paan Pata tapering cleanly to an upturned apex */}
+      <path
+        d="M 0 -23 C 8 -14, 16 -4, 14 7 C 13 15, 5 17, 0 11 C -5 17, -13 15, -14 7 C -16 -4, -8 -14, 0 -23 Z"
+        fill={fill}
+        stroke="#E6CA7E"
+        strokeWidth="1.15"
+        strokeLinejoin="round"
+      />
+      {/* Midrib & delicate lateral golden veins */}
+      <path d="M 0 -20 L 0 11" stroke="#E6CA7E" strokeWidth="0.9" strokeLinecap="round" opacity="0.88" />
+      <path
+        d="M 0 8 C 6 5, 8 -5, 1 -14 M 0 8 C -6 5, -8 -5, -1 -14 M 0 9 C 11 9, 12 -1, 4 -10 M 0 9 C -11 9, -12 -1, -4 -10"
+        fill="none"
+        stroke="#E6CA7E"
+        strokeWidth="0.6"
+        opacity="0.78"
+        strokeLinecap="round"
+      />
+      {/* Tiny auspicious chandan/sindoor dot on the leaf */}
+      <circle cx={stemSide === 'left' ? -3.5 : 3.5} cy="-5" r="1.4" fill="#A61C24" stroke="#FBF6EE" strokeWidth="0.45" />
+    </g>
+  );
+}
+
 function CoupleCaricatureStage() {
-  const [revealed, setRevealed] = useState(false);
+  // 'veiled' -> 'parting' (shy parting & lowering) -> 'revealed' (first auspicious eye contact)
+  const [phase, setPhase] = useState('veiled');
+  const timerRef = useRef(null);
+
+  useEffect(() => () => clearTimeout(timerRef.current), []);
+
+  const isOpen = phase === 'parting' || phase === 'revealed';
+  const revealed = phase === 'revealed';
 
   const toggle = () => {
-    const next = !revealed;
-    setRevealed(next);
-    if (next) {
+    clearTimeout(timerRef.current);
+    if (phase === 'veiled') {
+      setPhase('parting');
       soundEngine.playShubhoDrishti();
-      window.dispatchEvent(new CustomEvent('wedding-petal-burst'));
-      toast('শুভদৃষ্টি · Sayanee & Pratyush');
+      timerRef.current = setTimeout(() => {
+        setPhase('revealed');
+        window.dispatchEvent(new CustomEvent('wedding-petal-burst'));
+        toast('শুভদৃষ্টি · Sayanee & Pratyush');
+      }, 650);
     } else {
+      setPhase('veiled');
       soundEngine.playSoftTick();
     }
   };
@@ -131,22 +236,39 @@ function CoupleCaricatureStage() {
             toggle();
           }
         }}
-        aria-label={revealed ? 'Hide bride betel leaves' : 'Reveal Shubho Drishti couple caricature'}
+        aria-label={isOpen ? 'Veil bride behind betel leaves' : 'Begin Shubho Drishti ritual'}
         className="relative flex h-44 w-full max-w-[256px] shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-sm border border-kansa/35 bg-gradient-to-b from-ivory to-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-kansa sm:w-64"
       >
         {revealed && (
           <motion.span
-            initial={{ scale: 0.4, opacity: 0.9 }}
-            animate={{ scale: 2.2, opacity: 0 }}
-            transition={{ duration: 0.9, ease: EASE }}
+            initial={{ scale: 0.35, opacity: 0.9 }}
+            animate={{ scale: 2.3, opacity: 0 }}
+            transition={{ duration: 0.95, ease: EASE }}
             className="pointer-events-none absolute h-20 w-20 rounded-full border-2 border-kansa bg-kansa/15"
           />
         )}
 
+        {/* Ritual step indicator inside frame */}
+        <span className="pointer-events-none absolute left-2 top-2 z-10 rounded-sm border border-kansa/30 bg-ivory/85 px-2 py-0.5 font-sans text-[8.5px] font-semibold uppercase tracking-[0.16em] text-kansa-muted">
+          {phase === 'veiled' ? '1 · Veiled' : phase === 'parting' ? '2 · Parting Leaves' : '3 · শুভদৃষ্টি'}
+        </span>
+
         <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden="true">
+          {/* Warm halo when their eyes meet */}
+          <motion.circle
+            cx="120"
+            cy="88"
+            r="34"
+            fill="#E6CA7E"
+            initial={false}
+            animate={{ opacity: revealed ? 0.16 : 0, scale: revealed ? 1.1 : 0.7 }}
+            transition={{ duration: 0.7, ease: EASE }}
+          />
+
+          {/* Left: Bor (Groom — leans gently forward once leaves begin to part) */}
           <motion.g
-            animate={{ x: revealed ? 7 : 0, rotate: revealed ? 2 : 0 }}
-            transition={{ type: 'spring', stiffness: 160, damping: 16 }}
+            animate={{ x: revealed ? 7 : isOpen ? 3 : 0, rotate: revealed ? 2.5 : isOpen ? 1 : 0 }}
+            transition={{ type: 'spring', stiffness: 130, damping: 16 }}
             style={{ transformOrigin: '78px 140px' }}
           >
             <path d="M 48 156 C 48 122, 60 113, 78 113 C 96 113, 108 122, 108 156 Z" fill="#FAF7F2" stroke="#C59B38" strokeWidth="1.5" />
@@ -164,9 +286,10 @@ function CoupleCaricatureStage() {
             <path d={revealed ? 'M 71 95 Q 78 102 85 95' : 'M 73 96 Q 78 99 83 96'} fill="none" stroke="#781117" strokeWidth="1.6" strokeLinecap="round" />
           </motion.g>
 
+          {/* Right: Kone (Bride — shy veiled downcast eyes, then turns & opens into joyful gaze) */}
           <motion.g
-            animate={{ x: revealed ? -7 : 0, rotate: revealed ? -2 : 0 }}
-            transition={{ type: 'spring', stiffness: 160, damping: 16 }}
+            animate={{ x: revealed ? -7 : isOpen ? -3 : 0, rotate: revealed ? -2.5 : isOpen ? -1 : 0 }}
+            transition={{ type: 'spring', stiffness: 130, damping: 16 }}
             style={{ transformOrigin: '162px 140px' }}
           >
             <path d="M 132 156 C 132 122, 144 113, 162 113 C 180 113, 192 122, 192 156 Z" fill="#A61C24" stroke="#E6CA7E" strokeWidth="1.5" />
@@ -174,40 +297,112 @@ function CoupleCaricatureStage() {
             <path d="M 142 120 Q 162 138 182 120" fill="none" stroke="#E6CA7E" strokeWidth="2.2" />
             <circle cx="162" cy="84" r="25" fill="#2A2320" />
             <circle cx="162" cy="88" r="21" fill="#F4CEAE" stroke="#2A2320" strokeWidth="1.2" />
-            <path d="M 142 68 Q 162 42 182 68 Z" fill="#FFFFFF" stroke="#C59B38" strokeWidth="1.6" />
-            <circle cx="162" cy="54" r="2.6" fill="#A61C24" />
+            <path
+              d="M 140 68 L 138 58 L 146 61 L 151 48 L 156 55 L 162 38 L 168 55 L 173 48 L 178 61 L 186 58 L 184 68 Q 162 72 140 68 Z"
+              fill="#FFFFFF"
+              stroke="#C59B38"
+              strokeWidth="1.4"
+              strokeLinejoin="round"
+            />
+            <path d="M 140 68 Q 162 73 184 68" fill="none" stroke="#A61C24" strokeWidth="1.6" />
+            <circle cx="162" cy="36" r="2.4" fill="#A61C24" />
+            <circle cx="151" cy="46" r="1.4" fill="#C59B38" />
+            <circle cx="173" cy="46" r="1.4" fill="#C59B38" />
             <circle cx="162" cy="76" r="2.2" fill="#A61C24" />
             {[-8, -4, 4, 8].map((dx) => (
               <circle key={dx} cx={162 + dx} cy={74 + Math.abs(dx) * 0.25} r="1" fill="#FAF7F2" />
             ))}
-            <circle cx="154" cy="88" r="2.2" fill="#2A2320" />
-            <circle cx="170" cy="88" r="2.2" fill="#2A2320" />
+
+            {/* Bride's eyes: downcast lashes behind leaves -> bright warm gaze on Shubho Drishti */}
+            {revealed ? (
+              <g>
+                <circle cx="154" cy="88" r="2.2" fill="#2A2320" />
+                <circle cx="170" cy="88" r="2.2" fill="#2A2320" />
+              </g>
+            ) : (
+              <g fill="none" stroke="#2A2320" strokeWidth="1.35" strokeLinecap="round">
+                <path d="M 151 88 Q 154 91 157 88" />
+                <path d="M 167 88 Q 170 91 173 88" />
+              </g>
+            )}
+
             <motion.ellipse cx="149" cy="94" rx="3.5" ry="2" fill="#E88B8E" animate={{ opacity: revealed ? 0.9 : 0.35 }} />
             <motion.ellipse cx="175" cy="94" rx="3.5" ry="2" fill="#E88B8E" animate={{ opacity: revealed ? 0.9 : 0.35 }} />
             <circle cx="168" cy="95" r="3" fill="none" stroke="#E6CA7E" strokeWidth="1.1" />
             <path d={revealed ? 'M 155 97 Q 162 103 169 97' : 'M 157 98 Q 162 101 167 98'} fill="none" stroke="#781117" strokeWidth="1.6" strokeLinecap="round" />
 
+            {/* Left hand & Paan Pata — held up by the stem over center-left of her face, then sweeps left & down to her side */}
             <motion.g
-              animate={{
-                y: revealed ? 30 : 0,
-                opacity: revealed ? 0.72 : 1,
-                scale: revealed ? 0.88 : 1,
-              }}
-              transition={{ duration: 0.75, ease: EASE }}
-              style={{ transformOrigin: '162px 104px' }}
+              initial={false}
+              animate={
+                phase === 'veiled'
+                  ? { x: 0, y: 0, rotate: 9, scale: 1 }
+                  : phase === 'parting'
+                    ? { x: -11, y: 9, rotate: -22, scale: 0.96 }
+                    : { x: -17, y: 27, rotate: -38, scale: 0.85 }
+              }
+              transition={{ duration: phase === 'parting' ? 0.65 : 0.7, ease: EASE }}
+              style={{ transformOrigin: '155px 115px' }}
             >
-              <g transform="translate(149, 89) rotate(-10)">
-                <path d="M 0 -19 C 7 -11, 14 -3, 13 6 C 12 13, 5 14, 0 9 C -5 14, -12 13, -13 6 C -14 -3, -7 -11, 0 -19 Z" fill="#1E5631" stroke="#E6CA7E" strokeWidth="1.2" strokeLinejoin="round" />
-                <path d="M 0 -16 L 0 19" stroke="#E6CA7E" strokeWidth="0.95" strokeLinecap="round" />
-                <path d="M 0 8 C 6 5, 7 -4, 1 -13 M 0 8 C -6 5, -7 -4, -1 -13 M 0 8 C 10 9, 11 0, 4 -9 M 0 8 C -10 9, -11 0, -4 -9" fill="none" stroke="#E6CA7E" strokeWidth="0.65" opacity="0.82" strokeLinecap="round" />
+              <g transform="translate(157, 89)">
+                <PaanPataLeaf fill="#1E5631" stemSide="left" />
+                {/* Stylized bride's left hand with Shankha-Pola bangles & Alta fingertips holding stem */}
+                <circle cx="-1" cy="24" r="5" fill="#F4CEAE" stroke="#C59B38" strokeWidth="0.8" />
+                <circle cx="1.2" cy="22.8" r="1.4" fill="#A61C24" opacity="0.82" />
+                <path d="M -4.5 28.5 H 2.5" stroke="#FAF7F2" strokeWidth="1.8" strokeLinecap="round" />
+                <path d="M -4.5 30.6 H 2.5" stroke="#A61C24" strokeWidth="1.5" strokeLinecap="round" />
               </g>
-              <g transform="translate(175, 89) rotate(10)">
-                <path d="M 0 -19 C 7 -11, 14 -3, 13 6 C 12 13, 5 14, 0 9 C -5 14, -12 13, -13 6 C -14 -3, -7 -11, 0 -19 Z" fill="#246A3B" stroke="#E6CA7E" strokeWidth="1.2" strokeLinejoin="round" />
-                <path d="M 0 -16 L 0 19" stroke="#E6CA7E" strokeWidth="0.95" strokeLinecap="round" />
-                <path d="M 0 8 C 6 5, 7 -4, 1 -13 M 0 8 C -6 5, -7 -4, -1 -13 M 0 8 C 10 9, 11 0, 4 -9 M 0 8 C -10 9, -11 0, -4 -9" fill="none" stroke="#E6CA7E" strokeWidth="0.65" opacity="0.82" strokeLinecap="round" />
+            </motion.g>
+
+            {/* Right hand & Paan Pata — overlaps gracefully across center-right, then sweeps right & down */}
+            <motion.g
+              initial={false}
+              animate={
+                phase === 'veiled'
+                  ? { x: 0, y: 0, rotate: -9, scale: 1 }
+                  : phase === 'parting'
+                    ? { x: 11, y: 9, rotate: 22, scale: 0.96 }
+                    : { x: 17, y: 27, rotate: 38, scale: 0.85 }
+              }
+              transition={{ duration: phase === 'parting' ? 0.65 : 0.7, ease: EASE }}
+              style={{ transformOrigin: '169px 115px' }}
+            >
+              <g transform="translate(167, 89)">
+                <PaanPataLeaf fill="#246A3B" stemSide="right" />
+                {/* Stylized bride's right hand with Shankha-Pola bangles & Alta fingertips holding stem */}
+                <circle cx="1" cy="24" r="5" fill="#F4CEAE" stroke="#C59B38" strokeWidth="0.8" />
+                <circle cx="-1.2" cy="22.8" r="1.4" fill="#A61C24" opacity="0.82" />
+                <path d="M -2.5 28.5 H 4.5" stroke="#FAF7F2" strokeWidth="1.8" strokeLinecap="round" />
+                <path d="M -2.5 30.6 H 4.5" stroke="#A61C24" strokeWidth="1.5" strokeLinecap="round" />
               </g>
             </motion.g>
           </motion.g>
+
+          {/* Subtle golden eye-contact thread & star glints once Shubho Drishti completes */}
+          {revealed && (
+            <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6 }}>
+              <motion.path
+                d="M 94 86 Q 118 81 142 88"
+                fill="none"
+                stroke="#C59B38"
+                strokeWidth="1.15"
+                strokeDasharray="2.5 3"
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 0.85 }}
+                transition={{ duration: 0.75, ease: EASE }}
+              />
+              <motion.path
+                d="M 118 75 L 119.5 79 L 123.5 80.5 L 119.5 82 L 118 86 L 116.5 82 L 112.5 80.5 L 116.5 79 Z"
+                fill="#E6CA7E"
+                stroke="#A61C24"
+                strokeWidth="0.5"
+                initial={{ scale: 0, opacity: 0 }}
+                animate={{ scale: [0, 1.25, 1], opacity: [0, 1, 0.9] }}
+                transition={{ duration: 0.7, delay: 0.2 }}
+                style={{ transformOrigin: '118px 80.5px' }}
+              />
+            </motion.g>
+          )}
         </svg>
       </div>
 
@@ -219,9 +414,12 @@ function CoupleCaricatureStage() {
           {revealed ? `${WEDDING_DATA.couple.bride} & ${WEDDING_DATA.couple.groom}` : 'Shubho Drishti Moment'}
         </h4>
         <p className="mt-1 font-serif text-base italic text-ink/80">
-          {revealed
-            ? 'The betel leaves lower, eyes meet, and both families burst into Uludhwani.'
-            : 'Tap to lower the Paan Pata leaves for Sayanee & Pratyush’s Shubho Drishti.'}
+          {phase === 'veiled' &&
+            'Sayanee shields her shy gaze behind twin Paan Pata leaves held in her alta-painted hands.'}
+          {phase === 'parting' &&
+            'Slowly parting the betel leaves outward as the Sankha resonates and hearts race…'}
+          {phase === 'revealed' &&
+            'The Paan Pata part and lower — their eyes meet for the very first time amid Uludhwani.'}
         </p>
 
         <motion.button
@@ -231,30 +429,42 @@ function CoupleCaricatureStage() {
           onClick={toggle}
           className="mt-4 inline-flex min-h-[42px] items-center rounded-sm bg-sindoor px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-ivory transition-colors hover:bg-sindoor-deep"
         >
-          {revealed ? 'Reset Betel Leaves' : 'Reveal Shubho Drishti'}
+          {isOpen ? 'Reset Betel Leaves' : 'Reveal Shubho Drishti'}
         </motion.button>
       </div>
     </div>
   );
 }
 
-/* 3. KHOI DAAN · খই দান — Puffed-Rice Offerings Into the Sacred Agni */
+/* 3. KHOI DAAN · খই দান — Brother pours Khoi, Groom supports Bride's hands into Sacred Agni */
 function KhoiDaanStage() {
   const [offerings, setOfferings] = useState(0);
+  const [pouring, setPouring] = useState(false);
+  const timerRef = useRef(null);
+
+  useEffect(() => () => clearTimeout(timerRef.current), []);
 
   const tossKhoi = () => {
-    setOfferings((c) => c + 1);
+    if (pouring) return;
+    const next = offerings >= 3 ? 1 : offerings + 1;
+    setPouring(true);
+    setOfferings(next);
     soundEngine.playHoludSplash();
-    if ((offerings + 1) % 3 === 0) {
-      toast('খই দান · Offerings accepted by the sacred fire');
+    if (next === 3) {
+      setTimeout(() => soundEngine.playPradipLit(), 350);
+      window.dispatchEvent(new CustomEvent('wedding-petal-burst'));
+      toast('খই দান · Three sacred Ahutis offered to Agni');
     }
+    timerRef.current = setTimeout(() => setPouring(false), 950);
   };
 
   const grains = Array.from({ length: 14 }, (_, i) => ({
     id: i,
-    x: 68 + ((i * 19) % 104) - 52,
-    delay: (i % 5) * 0.06,
+    x: ((i * 17) % 44) - 22,
+    delay: (i % 5) * 0.055,
   }));
+
+  const complete = offerings === 3;
 
   return (
     <div className="flex flex-col items-center gap-5 py-2 sm:flex-row sm:justify-between">
@@ -271,10 +481,35 @@ function KhoiDaanStage() {
         aria-label="Offer Khoi into the sacred fire"
         className="relative flex h-44 w-full max-w-[256px] shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-sm border border-kansa/35 bg-gradient-to-b from-ivory to-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-kansa sm:w-64"
       >
+        <span className="pointer-events-none absolute left-2 top-2 z-10 rounded-sm border border-kansa/30 bg-ivory/85 px-2 py-0.5 font-sans text-[8.5px] font-semibold uppercase tracking-[0.16em] text-kansa-muted">
+          {offerings === 0 ? '3 Sacred Ahutis' : complete ? '3 / 3 · অগ্নিসাক্ষী' : `Ahuti ${offerings} / 3`}
+        </span>
+
         <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden="true">
-          {/* Cupped Hands at Top */}
-          <path d="M 88 26 Q 120 42 152 26" fill="#F2C8A4" stroke="#8F6D22" strokeWidth="1.2" />
-          <path d="M 96 28 Q 120 35 144 28" fill="#FAF7F2" stroke="#E6CA7E" strokeWidth="1" />
+          {/* Brother's brass Kulo tilting in from upper left to pour Khoi */}
+          <motion.g
+            animate={{ rotate: pouring ? 18 : 0, x: pouring ? 6 : 0 }}
+            transition={{ duration: 0.45, ease: EASE }}
+            style={{ transformOrigin: '60px 24px' }}
+          >
+            <ellipse cx="64" cy="24" rx="20" ry="7" fill="#E6CA7E" stroke="#8F6D22" strokeWidth="1.2" />
+            <ellipse cx="66" cy="23" rx="13" ry="3.5" fill="#FAF7F2" />
+          </motion.g>
+
+          {/* Groom's supporting hands cradling Bride's alta-painted palms + Shankha-Pola */}
+          <motion.g
+            animate={{ y: pouring ? 7 : 0, rotate: pouring ? 6 : 0 }}
+            transition={{ duration: 0.5, ease: EASE }}
+            style={{ transformOrigin: '120px 38px' }}
+          >
+            {/* Groom's outer supporting hands */}
+            <path d="M 80 34 Q 120 52 160 34" fill="none" stroke="#E8B892" strokeWidth="6" strokeLinecap="round" />
+            {/* Bride's inner cupped palms with Shankha-Pola & Khoi mound */}
+            <path d="M 88 30 Q 120 45 152 30" fill="#F4CEAE" stroke="#8F6D22" strokeWidth="1.1" />
+            <path d="M 96 31 Q 120 38 144 31" fill="#FAF7F2" stroke="#E6CA7E" strokeWidth="1" />
+            <path d="M 84 31 L 88 26 M 156 31 L 152 26" stroke="#A61C24" strokeWidth="2.2" strokeLinecap="round" />
+            <path d="M 81 33 L 85 28 M 159 33 L 155 28" stroke="#FAF7F2" strokeWidth="2" strokeLinecap="round" />
+          </motion.g>
 
           {/* Falling Golden Khoi Grains on Tap */}
           {offerings > 0 && (
@@ -282,15 +517,15 @@ function KhoiDaanStage() {
               {grains.map((gr) => (
                 <motion.ellipse
                   key={gr.id}
-                  cx={120 + gr.x * 0.35}
-                  cy={34}
-                  rx="3.2"
-                  ry="2.2"
+                  cx={120 + gr.x * 0.45}
+                  cy={40}
+                  rx="3"
+                  ry="2"
                   fill={gr.id % 2 === 0 ? '#FAF7F2' : '#FFE699'}
                   stroke="#C59B38"
                   strokeWidth="0.5"
-                  initial={{ y: 0, opacity: 1, scale: 0.9 }}
-                  animate={{ y: 74, x: gr.x * 0.15, opacity: 0, scale: 0.6 }}
+                  initial={{ y: 0, opacity: 1, scale: 0.95 }}
+                  animate={{ y: 74, x: gr.x * 0.2, opacity: 0, scale: 0.55 }}
                   transition={{ duration: 0.85, delay: gr.delay, ease: 'easeIn' }}
                 />
               ))}
@@ -298,31 +533,33 @@ function KhoiDaanStage() {
           )}
 
           {/* Sacred Homa Kund & Brightening Flames */}
-          <ellipse cx="120" cy="134" rx="34" ry="8" fill="#C85A32" opacity="0.85" />
-          <rect x="96" y="126" width="48" height="9" rx="3" fill="#781117" />
+          <ellipse cx="120" cy="136" rx="36" ry="8" fill="#C85A32" opacity="0.88" />
+          <rect x="94" y="127" width="52" height="9" rx="3" fill="#781117" />
           <motion.path
-            d="M 120 72 C 138 96, 140 120, 120 128 C 100 120, 102 96, 120 72 Z"
+            d="M 120 70 C 139 96, 141 121, 120 129 C 99 121, 101 96, 120 70 Z"
             fill="#E8B923"
             animate={{
-              scaleY: offerings > 0 ? [1, 1.24, 1.04] : [1, 1.08, 0.95, 1],
+              scaleY: pouring ? [1, 1.32, 1.08] : [1, 1.08, 0.96, 1],
             }}
-            transition={{ duration: 0.8, repeat: offerings > 0 ? 0 : Infinity }}
-            style={{ transformOrigin: '120px 127px' }}
+            transition={{ duration: pouring ? 0.6 : 0.85, repeat: pouring ? 0 : Infinity }}
+            style={{ transformOrigin: '120px 128px' }}
           />
-          <path d="M 120 86 C 130 102, 131 119, 120 126 C 109 119, 110 102, 120 86 Z" fill="#A61C24" />
-          <circle cx="120" cy="116" r="5" fill="#FFF3C9" opacity="0.9" />
+          <path d="M 120 86 C 130 102, 131 120, 120 127 C 109 120, 110 102, 120 86 Z" fill="#A61C24" />
+          <circle cx="120" cy="117" r="5" fill="#FFF3C9" opacity="0.92" />
         </svg>
       </div>
 
       <div className="flex-1 text-center sm:text-left">
         <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.22em] text-kansa-muted">
-          Khoi Daan · খই দান {offerings > 0 ? `· ${offerings} Offered` : ''}
+          Khoi Daan · খই দান · {offerings} / 3 Ahutis
         </p>
         <h4 className="mt-1 font-serif text-2xl font-semibold text-sindoor">
-          Offerings to the Sacred Fire
+          {complete ? 'Witnessed by Sacred Agni' : 'Offerings to the Sacred Fire'}
         </h4>
         <p className="mt-1 font-serif text-base italic text-ink/80">
-          Tap to shower golden puffed rice (Khoi) into the Homa Agni for warmth &amp; prosperity.
+          {complete
+            ? 'All three Khoi offerings accepted by Homa Agni — sealing abundance & lifelong warmth.'
+            : 'Tap as Sayanee’s brother pours Khoi and Pratyush guides her hands to offer it into Agni.'}
         </p>
 
         <motion.button
@@ -332,25 +569,34 @@ function KhoiDaanStage() {
           onClick={tossKhoi}
           className="mt-4 inline-flex min-h-[42px] items-center rounded-sm bg-sindoor px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-ivory transition-colors hover:bg-sindoor-deep"
         >
-          Offer Khoi to Agni
+          {complete ? 'Replay Khoi Daan' : `Offer Khoi (${offerings + 1} / 3)`}
         </motion.button>
       </div>
     </div>
   );
 }
 
-/* 4. SINDOOR DAAN · সিঁদুরদান — Sacred Vermilion Blessing */
+/* 4. SINDOOR DAAN · সিঁদুরদান — Groom's hand lifts vermilion from Sindoor Kouto beneath Lajja Bastra */
 function SindoorDaanStage() {
-  const [applied, setApplied] = useState(false);
+  const [phase, setPhase] = useState('ready'); // 'ready' -> 'applying' -> 'applied'
+  const timerRef = useRef(null);
+
+  useEffect(() => () => clearTimeout(timerRef.current), []);
+
+  const applied = phase === 'applied';
 
   const applySindoor = () => {
-    const next = !applied;
-    setApplied(next);
-    if (next) {
+    clearTimeout(timerRef.current);
+    if (phase === 'ready') {
+      setPhase('applying');
       soundEngine.playPradipLit();
-      window.dispatchEvent(new CustomEvent('wedding-petal-burst'));
-      toast('সিঁদুরদান · Blessed in eternal vermilion');
+      timerRef.current = setTimeout(() => {
+        setPhase('applied');
+        window.dispatchEvent(new CustomEvent('wedding-petal-burst'));
+        toast('সিঁদুরদান · Blessed in eternal vermilion');
+      }, 650);
     } else {
+      setPhase('ready');
       soundEngine.playSoftTick();
     }
   };
@@ -367,7 +613,7 @@ function SindoorDaanStage() {
             applySindoor();
           }
         }}
-        aria-label={applied ? 'Reset Sindoor Daan' : 'Apply Sindoor blessing'}
+        aria-label={phase !== 'ready' ? 'Reset Sindoor Daan' : 'Apply Sindoor blessing'}
         className="relative flex h-44 w-full max-w-[256px] shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-sm border border-kansa/35 bg-gradient-to-b from-ivory to-cream focus:outline-none focus-visible:ring-2 focus-visible:ring-kansa sm:w-64"
       >
         {applied && (
@@ -379,57 +625,81 @@ function SindoorDaanStage() {
           />
         )}
 
-        <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden="true">
-          {/* Lajja Bastra Crimson Bridal Veil Drape */}
-          <path d="M 62 158 C 62 72, 92 26, 120 24 C 148 26, 178 72, 178 158 Z" fill="#A61C24" opacity="0.92" />
-          <path d="M 66 156 C 68 80, 96 34, 120 32 C 144 34, 172 80, 174 156" fill="none" stroke="#E6CA7E" strokeWidth="2.5" />
+        <span className="pointer-events-none absolute left-2 top-2 z-10 rounded-sm border border-kansa/30 bg-ivory/85 px-2 py-0.5 font-sans text-[8.5px] font-semibold uppercase tracking-[0.16em] text-kansa-muted">
+          {phase === 'ready' ? '1 · Lajja Bastra' : phase === 'applying' ? '2 · Applying Sindoor' : '3 · সিঁদুরদান'}
+        </span>
 
-          {/* Sayanee's Hairline & Forehead */}
-          <circle cx="120" cy="88" r="28" fill="#2A2320" />
-          <circle cx="120" cy="96" r="24" fill="#F4CEAE" />
+        <svg viewBox="0 0 240 160" className="h-full w-full" aria-hidden="true">
+          {/* Lajja Bastra Crimson Bridal Veil Canopy */}
+          <path d="M 56 158 C 58 68, 90 22, 120 20 C 150 22, 182 68, 184 158 Z" fill="#A61C24" opacity="0.92" />
+          <path d="M 62 156 C 65 76, 94 30, 120 28 C 146 30, 175 76, 178 156" fill="none" stroke="#E6CA7E" strokeWidth="2.4" />
+
+          {/* Sayanee's Hairline, Tiered Mukut Rim & Forehead */}
+          <circle cx="120" cy="90" r="27" fill="#2A2320" />
+          <circle cx="120" cy="98" r="23" fill="#F4CEAE" />
           {/* Hair parting (Maang) */}
-          <line x1="120" y1="62" x2="120" y2="82" stroke="#F4CEAE" strokeWidth="3.5" strokeLinecap="round" />
+          <line x1="120" y1="64" x2="120" y2="83" stroke="#F4CEAE" strokeWidth="3.5" strokeLinecap="round" />
 
           {/* Animated Vermilion Sindoor Stroke */}
           <motion.line
             x1="120"
-            y1="82"
+            y1="83"
             x2="120"
-            y2="62"
+            y2="64"
             stroke="#C92A2A"
-            strokeWidth="4.2"
+            strokeWidth="4.4"
             strokeLinecap="round"
             initial={false}
-            animate={{ pathLength: applied ? 1 : 0, opacity: applied ? 1 : 0 }}
-            transition={{ duration: 0.8, ease: EASE }}
+            animate={{ pathLength: applied ? 1 : phase === 'applying' ? 0.35 : 0, opacity: phase === 'ready' ? 0 : 1 }}
+            transition={{ duration: 0.65, ease: EASE }}
           />
           {applied && (
             <motion.circle
               cx="120"
-              cy="72"
+              cy="73"
               r="14"
               fill="#A61C24"
-              initial={{ opacity: 0.4, scale: 0.5 }}
-              animate={{ opacity: 0, scale: 1.8 }}
+              initial={{ opacity: 0.45, scale: 0.5 }}
+              animate={{ opacity: 0, scale: 1.85 }}
               transition={{ duration: 1.1 }}
             />
           )}
 
-          {/* Chandan Dots & Bindi */}
-          <circle cx="120" cy="86" r="2.6" fill="#A61C24" />
+          {/* Chandan Dots, Bindi, Blush & Serene Smile */}
+          <circle cx="120" cy="87" r="2.6" fill="#A61C24" />
           {[-9, -4.5, 4.5, 9].map((dx) => (
-            <circle key={dx} cx={120 + dx} cy={83 + Math.abs(dx) * 0.2} r="1.1" fill="#FAF7F2" />
+            <circle key={dx} cx={120 + dx} cy={84 + Math.abs(dx) * 0.2} r="1.1" fill="#FAF7F2" />
           ))}
-          {/* Closed serene eyes */}
-          <path d="M 106 96 Q 111 99 116 96 M 124 96 Q 129 99 134 96" fill="none" stroke="#2A2320" strokeWidth="1.5" strokeLinecap="round" />
-          <path d="M 114 108 Q 120 113 126 108" fill="none" stroke="#781117" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M 106 97 Q 111 100 116 97 M 124 97 Q 129 100 134 97" fill="none" stroke="#2A2320" strokeWidth="1.5" strokeLinecap="round" />
+          <motion.ellipse cx="103" cy="103" rx="3.4" ry="1.8" fill="#E88B8E" animate={{ opacity: applied ? 0.85 : 0.25 }} />
+          <motion.ellipse cx="137" cy="103" rx="3.4" ry="1.8" fill="#E88B8E" animate={{ opacity: applied ? 0.85 : 0.25 }} />
+          <path d={applied ? 'M 113 108 Q 120 114 127 108' : 'M 114 109 Q 120 113 126 109'} fill="none" stroke="#781117" strokeWidth="1.5" strokeLinecap="round" />
 
-          {/* Golden Sindoor Kouto (Box) on the side */}
+          {/* Golden Sindoor Kouto (Box) on the right */}
           <g transform="translate(174, 114)">
             <ellipse cx="14" cy="18" rx="14" ry="5" fill="#C59B38" stroke="#8F6D22" strokeWidth="1" />
             <ellipse cx="14" cy="14" rx="12" ry="4" fill="#A61C24" />
             <path d="M 6 10 Q 14 2 22 10 Z" fill="#E6CA7E" stroke="#8F6D22" strokeWidth="1" />
           </g>
+
+          {/* Pratyush's hand holding golden ring dipped in vermilion, lifting from Kouto to Maang */}
+          <motion.g
+            initial={false}
+            animate={
+              phase === 'ready'
+                ? { x: 186, y: 120, rotate: 12, opacity: 0.9 }
+                : phase === 'applying'
+                  ? { x: 128, y: 66, rotate: -18, opacity: 1 }
+                  : { x: 160, y: 102, rotate: 6, opacity: 0 }
+            }
+            transition={{ duration: 0.6, ease: EASE }}
+          >
+            {/* Hand & sleeve edge */}
+            <path d="M 4 4 L 24 14" stroke="#F2C8A4" strokeWidth="6" strokeLinecap="round" />
+            {/* Gold ring / vermilion tip */}
+            <circle cx="2" cy="3" r="3.4" fill="none" stroke="#E6CA7E" strokeWidth="1.4" />
+            <circle cx="0" cy="2" r="2.2" fill="#C92A2A" />
+          </motion.g>
         </svg>
       </div>
 
@@ -441,9 +711,12 @@ function SindoorDaanStage() {
           {applied ? 'Forever Sealed in Sindoor' : 'Sacred Vermilion Blessing'}
         </h4>
         <p className="mt-1 font-serif text-base italic text-ink/80">
-          {applied
-            ? 'Beneath the crimson Lajja Bastra veil, Pratyush adorns Sayanee with auspicious sindoor.'
-            : 'Tap to gently apply the sacred sindoor stroke beneath the bridal veil.'}
+          {phase === 'ready' &&
+            'Beneath the crimson Lajja Bastra canopy, tap to lift vermilion from the golden Sindoor Kouto.'}
+          {phase === 'applying' &&
+            'With a gold ring dipped in sindoor, Pratyush gently adorns Sayanee’s Maang…'}
+          {phase === 'applied' &&
+            'The sacred vermilion stroke is sealed beneath the Lajja Bastra — blessed forever.'}
         </p>
 
         <motion.button
@@ -453,7 +726,7 @@ function SindoorDaanStage() {
           onClick={applySindoor}
           className="mt-4 inline-flex min-h-[42px] items-center rounded-sm bg-sindoor px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-ivory transition-colors hover:bg-sindoor-deep"
         >
-          {applied ? 'Replay Sindoor Daan' : 'Apply Sindoor'}
+          {phase !== 'ready' ? 'Replay Sindoor Daan' : 'Apply Sindoor'}
         </motion.button>
       </div>
     </div>

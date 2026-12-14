@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, MotionConfig } from 'framer-motion';
 import AmbientCanvas from './components/AmbientCanvas';
 import ShubhoDrishtiIntro from './components/ShubhoDrishtiIntro';
@@ -26,6 +26,26 @@ export default function App() {
   // music inside the user gesture via soundEngine.beginCelebration().
   const [musicPlaying, setMusicPlaying] = useState(null);
   const [tattwaKey, setTattwaKey] = useState(0);
+
+  useEffect(() => {
+    soundEngine.onPlaybackChange = (playing) => setMusicPlaying(playing);
+    soundEngine.startMusic();
+
+    // If the browser blocks unmuted autoplay on initial load, start on the very first gesture.
+    const unlockOnGesture = () => {
+      if (soundEngine.desiredPlaying && !soundEngine.usingMp3) {
+        soundEngine.startMusic();
+      }
+    };
+    window.addEventListener('pointerdown', unlockOnGesture, { once: true, passive: true });
+    window.addEventListener('keydown', unlockOnGesture, { once: true, passive: true });
+
+    return () => {
+      soundEngine.onPlaybackChange = null;
+      window.removeEventListener('pointerdown', unlockOnGesture);
+      window.removeEventListener('keydown', unlockOnGesture);
+    };
+  }, []);
 
   const handleEnter = () => {
     setEntered(true);
@@ -96,8 +116,8 @@ export default function App() {
               {/* Bride Ilish (Sayanee) wearing Shola Mukut & Sindoor Bindi */}
               <svg viewBox="0 0 220 130" className="h-auto w-28 drop-shadow-md">
                 <g transform="translate(132, 10) rotate(8)">
-                  <path d="M 8 34 C 10 18, 16 8, 24 6 C 32 8, 38 18, 40 34 Z" fill="#FBF6EE" stroke="#E4C77B" strokeWidth="1.5" />
-                  <circle cx="24" cy="4" r="2.6" fill="#8E141C" />
+                  <path d="M 8 34 L 6 22 L 13 26 L 17 13 L 21 20 L 24 6 L 27 20 L 31 13 L 35 26 L 42 22 L 40 34 Q 24 38 8 34 Z" fill="#FBF6EE" stroke="#E4C77B" strokeWidth="1.4" strokeLinejoin="round" />
+                  <circle cx="24" cy="4" r="2.5" fill="#8E141C" />
                 </g>
                 <path d="M 48 76 C 78 40, 148 38, 192 74 C 148 110, 78 108, 48 76 Z" fill="#FBF6EE" stroke="#E4C77B" strokeWidth="2.2" />
                 <path d="M 48 76 L 16 54 Q 28 76 16 98 Z" fill="#E4C77B" stroke="#FBF6EE" strokeWidth="1.6" />

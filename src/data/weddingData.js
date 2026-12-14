@@ -16,9 +16,9 @@ export const WEDDING_DATA = {
     city: 'Kolkata',
     ceremonyISO: '2027-02-16T17:30:00+05:30',
     whatsappNumber: '919876543210',
-    // Self-hosted in /public — relative so it works under the GitHub Pages sub-path.
-    musicUrl: './kudmayi.mp3',
-    musicLabel: 'Kudmayi',
+    // Self-hosted in /public — faststart AAC (.m4a) for instant streaming & small size.
+    musicUrl: './wedding-song.m4a',
+    musicLabel: 'Wedding Song',
     shankhaUrl: './shankha.mp3',
   },
   poem: {

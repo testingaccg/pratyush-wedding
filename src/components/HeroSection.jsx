@@ -4,6 +4,7 @@ import { MapPin } from 'lucide-react';
 import { WEDDING_DATA } from '../data/weddingData';
 import { AlponaMandala, AlponaCorner, ToporMukutEmblem, BengaliCoupleWatermark, ShankhaIcon } from './BengaliMotifs';
 import { soundEngine } from '../utils/soundEngine';
+import { toast } from '../utils/toast';
 import { GUEST } from '../utils/guest';
 import { getSchedule, now } from '../utils/schedule';
 import { useLang } from '../context/LangContext';
@@ -67,6 +68,27 @@ export default function HeroSection() {
     offset: ['start start', 'end start'],
   });
   const archY = useTransform(scrollYProgress, [0, 1], [0, 42]);
+  const [shankhaPulseKey, setShankhaPulseKey] = useState(0);
+  const [shankhaActive, setShankhaActive] = useState(false);
+  const shankhaTimerRef = useRef(null);
+
+  useEffect(() => () => clearTimeout(shankhaTimerRef.current), []);
+
+  const triggerShankha = (e) => {
+    soundEngine.playShankha();
+    setShankhaPulseKey((k) => k + 1);
+    setShankhaActive(true);
+    clearTimeout(shankhaTimerRef.current);
+    shankhaTimerRef.current = setTimeout(() => setShankhaActive(false), 5500);
+    toast('শঙ্খধ্বনি ও উলুধ্বনি · Auspicious Shankha sounded');
+
+    const r = e.currentTarget.getBoundingClientRect();
+    window.dispatchEvent(
+      new CustomEvent('wedding-petal-burst', {
+        detail: { x: r.left + r.width / 2, y: r.top + r.height / 2 },
+      })
+    );
+  };
 
   return (
     <header ref={heroRef} className="relative overflow-hidden bg-gradient-to-b from-cream/35 via-ivory to-ivory">
@@ -222,32 +244,54 @@ export default function HeroSection() {
           </>
           ) : null}
 
-          {/* Shankha Blessing Action */}
+          {/* Shankha Blessing Action with Concentric Acoustic Ripples */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.75, ease: LUXURY_EASE }}
             className="mt-7 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
           >
-            <motion.button
-              type="button"
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.94 }}
-              onClick={(e) => {
-                soundEngine.playShankha();
-                const r = e.currentTarget.getBoundingClientRect();
-                window.dispatchEvent(
-                  new CustomEvent('wedding-petal-burst', {
-                    detail: { x: r.left + r.width / 2, y: r.top + r.height / 2 },
-                  })
-                );
-              }}
-              aria-label="Sound the auspicious Shankha conch shell"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-kansa/75 bg-cream/90 px-5 py-3 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-sindoor transition-colors hover:bg-kansa/20"
-            >
-              <ShankhaIcon className="h-4 w-4 text-sindoor" />
-              <span>Shankha</span>
-            </motion.button>
+            <div className="relative inline-flex items-center justify-center">
+              {shankhaPulseKey > 0 && (
+                <div key={shankhaPulseKey} aria-hidden="true" className="pointer-events-none absolute inset-0">
+                  {[0, 420, 840].map((delayMs, idx) => (
+                    <span
+                      key={delayMs}
+                      style={{ animationDelay: `${delayMs}ms` }}
+                      className={`shankha-ring absolute inset-0 rounded-sm border ${
+                        idx === 1 ? 'border-sindoor/55' : 'border-kansa/75'
+                      }`}
+                    />
+                  ))}
+                </div>
+              )}
+
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.94 }}
+                onClick={triggerShankha}
+                aria-label="Sound the auspicious Shankha conch shell"
+                className={`relative z-10 inline-flex min-h-[44px] items-center gap-2 rounded-sm border px-5 py-3 font-sans text-xs font-semibold uppercase tracking-[0.16em] text-sindoor transition-colors ${
+                  shankhaActive
+                    ? 'border-sindoor/75 bg-kansa/20 shadow-sm'
+                    : 'border-kansa/75 bg-cream/90 hover:bg-kansa/20'
+                }`}
+              >
+                <motion.span
+                  animate={
+                    shankhaActive
+                      ? { rotate: [0, -10, 8, -5, 0], scale: [1, 1.14, 1.05, 1] }
+                      : undefined
+                  }
+                  transition={{ duration: 0.9, repeat: shankhaActive ? 4 : 0, ease: 'easeInOut' }}
+                  className="inline-flex"
+                >
+                  <ShankhaIcon className="h-4 w-4 text-sindoor" />
+                </motion.span>
+                <span>{shankhaActive ? 'Shankha · শঙ্খধ্বনি' : 'Shankha'}</span>
+              </motion.button>
+            </div>
           </motion.div>
         </motion.div>
 

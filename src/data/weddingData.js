@@ -15,7 +15,7 @@ export const WEDDING_DATA = {
     weddingDateLabel: '16 February 2027',
     city: 'Kolkata',
     ceremonyISO: '2027-02-16T17:30:00+05:30',
-    whatsappNumber: '919876543210',
+    whatsappNumber: '917598933718',
     // Self-hosted in /public — faststart AAC (.m4a) for instant streaming & small size.
     musicUrl: './wedding-song.m4a',
     musicLabel: 'Wedding Song',

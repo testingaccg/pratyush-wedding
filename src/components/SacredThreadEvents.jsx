@@ -176,7 +176,7 @@ export default function SacredThreadEvents() {
                 className="btn-biye-secondary inline-flex min-h-[46px] items-center gap-2 px-5 py-2.5 font-sans text-[10.5px] font-semibold uppercase tracking-[0.14em] sm:text-[11px] sm:tracking-[0.16em]"
               >
                 <CalendarPlus aria-hidden="true" className="h-3.5 w-3.5" />
-                Add to Google Calendar
+                Save the Date
               </a>
             </div>
           </div>

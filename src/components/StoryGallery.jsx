@@ -122,7 +122,7 @@ export default function StoryGallery() {
 
   return (
     <section id="story" className="scroll-mt-20 bg-cream/65 py-14 sm:py-24">
-      <div className="mx-auto max-w-5xl px-4">
+      <div className="mx-auto max-w-[1320px] px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

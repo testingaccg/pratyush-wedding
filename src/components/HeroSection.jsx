@@ -163,9 +163,9 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.15, ease: LUXURY_EASE }}
-            className="mt-2 pb-2 font-script text-[clamp(2.85rem,12vw,4.5rem)] leading-[1.14] text-sindoor sm:text-7xl xl:text-8xl"
+            className="mt-0 pb-1 font-script text-[clamp(2.85rem,12vw,4.5rem)] leading-[1.22] text-sindoor sm:text-7xl xl:text-8xl"
           >
-            <span className="foil-text inline-block px-2 py-1">
+            <span className="foil-text inline-block px-3 pt-4 pb-3">
               {WEDDING_DATA.couple.bride} &amp; {WEDDING_DATA.couple.groom}
             </span>
           </motion.h1>

@@ -205,6 +205,21 @@
   transform: scale(0.97);
 }
 
+/* Private photo protection: disable iOS long-press menu, selection, and drag */
+.protected-media,
+.protected-shield {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+}
+
+@media print {
+  .protected-media {
+    visibility: hidden !important;
+  }
+}
+
 /* Private photo deterrent layer: disables iOS long-press save, drag, and selection */
 .protected-photo-wrap {
   -webkit-user-select: none;

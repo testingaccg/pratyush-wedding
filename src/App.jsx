@@ -45,10 +45,30 @@ export default function App() {
     window.addEventListener('pointerdown', unlockOnGesture, { once: true, passive: true });
     window.addEventListener('keydown', unlockOnGesture, { once: true, passive: true });
 
+    // Deter casual image dragging, Ctrl/Cmd+S, View Source, and DevTools shortcuts
+    const blockDrag = (e) => {
+      if (e.target?.tagName === 'IMG') e.preventDefault();
+    };
+    const blockSaveAndInspect = (e) => {
+      const key = e.key?.toLowerCase();
+      const mod = e.ctrlKey || e.metaKey;
+      if (
+        e.key === 'F12' ||
+        (mod && (key === 's' || key === 'u')) ||
+        (mod && e.shiftKey && (key === 'i' || key === 'j' || key === 'c'))
+      ) {
+        e.preventDefault();
+      }
+    };
+    window.addEventListener('dragstart', blockDrag);
+    window.addEventListener('keydown', blockSaveAndInspect);
+
     return () => {
       soundEngine.onPlaybackChange = null;
       window.removeEventListener('pointerdown', unlockOnGesture);
       window.removeEventListener('keydown', unlockOnGesture);
+      window.removeEventListener('dragstart', blockDrag);
+      window.removeEventListener('keydown', blockSaveAndInspect);
     };
   }, []);
 

@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight, Images } from 'lucide-react';
 import { WEDDING_DATA } from '../data/weddingData';
 import RoyalArtwork from './RoyalArtwork';
+import ProtectedPhoto from './ProtectedPhoto';
 import { soundEngine } from '../utils/soundEngine';
 import { useModal } from '../utils/useModal';
 import { useLang } from '../context/LangContext';
@@ -87,6 +88,31 @@ export default function StoryGallery() {
 
   const activeSlide = activeIdx !== null ? slides[activeIdx] : null;
   const thumbStripRef = useRef(null);
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== 'undefined' && window.innerWidth < 640
+  );
+
+  useEffect(() => {
+    const onResize = () => setIsMobile(window.innerWidth < 640);
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      const key = e.key?.toLowerCase();
+      const mod = e.ctrlKey || e.metaKey;
+      if (
+        (mod && (key === 's' || key === 'u')) ||
+        (mod && e.shiftKey && (key === 'i' || key === 'j' || key === 'c')) ||
+        e.key === 'F12'
+      ) {
+        e.preventDefault();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   useEffect(() => {
     if (activeIdx === null) return;
@@ -149,20 +175,20 @@ export default function StoryGallery() {
                   >
                     {thumb ? (
                       <>
-                        <motion.img
-                          src={thumb}
-                          width="640"
-                          height="480"
-                          loading="lazy"
-                          decoding="async"
-                          draggable={false}
-                          alt={item.title}
+                        <motion.div
                           initial={{ filter: 'sepia(0.28) saturate(0.86) contrast(1.03)' }}
                           whileInView={{ filter: 'sepia(0) saturate(1.04) contrast(1.02)' }}
                           viewport={{ once: true, amount: 0.45 }}
                           transition={{ duration: 1.1, ease: LUXURY_EASE }}
-                          className={`protected-photo h-full w-full object-cover ${item.coverPosition || 'object-[center_25%]'} transition-transform duration-700 group-hover:scale-105`}
-                        />
+                          className="h-full w-full transition-transform duration-700 group-hover:scale-105"
+                        >
+                          <ProtectedPhoto
+                            src={thumb}
+                            alt={item.title}
+                            fit="cover"
+                            focusY={item.id === '02' ? (isMobile ? 0.72 : 0.62) : 0.25}
+                          />
+                        </motion.div>
                         <span
                           aria-hidden="true"
                           className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#5E0B10]/10 via-transparent to-[#E4C77B]/12 mix-blend-multiply"
@@ -276,13 +302,11 @@ export default function StoryGallery() {
                       className="h-full w-full"
                     >
                       {activeSlide.src ? (
-                        <img
+                        <ProtectedPhoto
                           src={activeSlide.src}
                           alt={activeSlide.alt}
-                          decoding="async"
-                          fetchPriority="high"
-                          draggable={false}
-                          className="protected-photo h-full w-full bg-indigoNight object-contain sepia-[0.06] contrast-[1.02]"
+                          fit="contain"
+                          className="bg-indigoNight sepia-[0.06] contrast-[1.02]"
                         />
                       ) : (
                         <RoyalArtwork variant={activeSlide.variant} />
@@ -352,15 +376,7 @@ export default function StoryGallery() {
                     }`}
                   >
                     {s.src ? (
-                      <img
-                        src={s.src}
-                        loading="lazy"
-                        decoding="async"
-                        fetchPriority="low"
-                        draggable={false}
-                        alt=""
-                        className="protected-photo h-full w-full object-cover"
-                      />
+                      <ProtectedPhoto src={s.src} alt="" fit="cover" watermark={false} />
                     ) : (
                       <RoyalArtwork variant={s.variant} />
                     )}

@@ -84,7 +84,7 @@ export const WEDDING_DATA = {
       subtitle: 'Where college days in Pondicherry sparked a lifelong story',
       variant: 'lakeside-vows',
       image: null,
-      photos: Array.from({ length: 7 }, (_, i) => `./photos/pondicherry-${i + 1}.jpg`),
+      photos: Array.from({ length: 6 }, (_, i) => `./photos/pondicherry-${i + 1}.jpg`),
     },
     {
       id: '02',
@@ -94,7 +94,7 @@ export const WEDDING_DATA = {
       variant: 'starlit-terrace',
       image: null,
       coverPosition: 'object-[center_72%] sm:object-[center_62%]',
-      photos: Array.from({ length: 12 }, (_, i) => `./photos/proposal-${i + 1}.jpg`),
+      photos: Array.from({ length: 11 }, (_, i) => `./photos/proposal-${i + 1}.jpg`),
     },
     {
       id: '03',
@@ -103,7 +103,7 @@ export const WEDDING_DATA = {
       subtitle: 'Moments before forever begins',
       variant: 'floral-kalash',
       image: null,
-      photos: Array.from({ length: 7 }, (_, i) => `./photos/prewedding-${i + 1}.jpg`),
+      photos: Array.from({ length: 6 }, (_, i) => `./photos/prewedding-${i + 1}.jpg`),
     },
   ],
   quiz: [

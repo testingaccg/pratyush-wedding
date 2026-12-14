@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight, Images } from 'lucide-react';
 import { WEDDING_DATA } from '../data/weddingData';
@@ -82,6 +82,13 @@ export default function StoryGallery() {
   };
 
   const activeSlide = activeIdx !== null ? slides[activeIdx] : null;
+  const thumbStripRef = useRef(null);
+
+  useEffect(() => {
+    if (activeIdx === null) return;
+    const activeThumb = thumbStripRef.current?.children?.[activeIdx];
+    activeThumb?.scrollIntoView?.({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+  }, [activeIdx]);
 
   return (
     <section id="story" className="scroll-mt-20 bg-cream/65 py-14 sm:py-24">
@@ -114,6 +121,7 @@ export default function StoryGallery() {
         <div className="mt-10 grid gap-5 sm:mt-12 sm:grid-cols-3 sm:gap-6">
           {WEDDING_DATA.gallery.map((item, idx) => {
             const thumb = item.photos?.[0] || item.image;
+            const photoCount = Array.isArray(item.photos) ? item.photos.length : 0;
             return (
               <motion.button
                 key={item.id}
@@ -139,6 +147,7 @@ export default function StoryGallery() {
                           width="640"
                           height="480"
                           loading="lazy"
+                          decoding="async"
                           alt={item.title}
                           className={`h-full w-full object-cover ${item.coverPosition || 'object-[center_25%]'} sepia-[0.14] contrast-[1.03] saturate-[0.94] brightness-[0.99] transition-all duration-700 group-hover:scale-105 group-hover:sepia-[0.04] group-hover:saturate-100`}
                         />
@@ -146,6 +155,11 @@ export default function StoryGallery() {
                           aria-hidden="true"
                           className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#5E0B10]/10 via-transparent to-[#E4C77B]/12 mix-blend-multiply"
                         />
+                        {photoCount > 1 && (
+                          <span className="pointer-events-none absolute bottom-2 right-2 rounded-full border border-kansa-light/60 bg-indigoNight/80 px-2.5 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-ivory backdrop-blur-sm">
+                            {photoCount} Photos
+                          </span>
+                        )}
                       </>
                     ) : (
                       <RoyalArtwork
@@ -190,6 +204,29 @@ export default function StoryGallery() {
               onTouchEnd={onTouchEnd}
               className="flex w-full max-w-3xl flex-col items-center focus:outline-none"
             >
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="mb-3 flex max-w-full flex-wrap items-center justify-center gap-1.5"
+              >
+                {WEDDING_DATA.gallery.map((chapter, cIdx) => {
+                  const isCurrent = activeSlide?.chapterIdx === cIdx;
+                  return (
+                    <button
+                      key={chapter.id}
+                      type="button"
+                      onClick={() => openChapter(cIdx)}
+                      className={`min-h-[34px] rounded-full border px-3 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors ${
+                        isCurrent
+                          ? 'border-kansa-light bg-sindoor text-ivory shadow-sm'
+                          : 'border-ivory/25 bg-indigoNight/75 text-ivory/80 hover:border-kansa-light/60 hover:text-ivory'
+                      }`}
+                    >
+                      {chapter.location || chapter.title}
+                    </button>
+                  );
+                })}
+              </div>
+
               <motion.div
                 initial={{ scale: 0.94, opacity: 0, y: 12 }}
                 animate={{ scale: 1, opacity: 1, y: 0 }}
@@ -221,6 +258,8 @@ export default function StoryGallery() {
                         <img
                           src={activeSlide.src}
                           alt={activeSlide.alt}
+                          decoding="async"
+                          fetchPriority="high"
                           className="h-full w-full bg-indigoNight object-contain sepia-[0.06] contrast-[1.02]"
                         />
                       ) : (
@@ -254,8 +293,9 @@ export default function StoryGallery() {
               </motion.div>
 
               <div
+                ref={thumbStripRef}
                 onClick={(e) => e.stopPropagation()}
-                className="mt-4 flex max-w-3xl items-center gap-2.5 overflow-x-auto px-2 py-1"
+                className="mt-4 flex w-full max-w-3xl items-center gap-2.5 overflow-x-auto px-2 py-1"
               >
                 {slides.map((s, i) => (
                   <button
@@ -270,7 +310,14 @@ export default function StoryGallery() {
                     }`}
                   >
                     {s.src ? (
-                      <img src={s.src} alt="" className="h-full w-full object-cover" />
+                      <img
+                        src={s.src}
+                        loading="lazy"
+                        decoding="async"
+                        fetchPriority="low"
+                        alt=""
+                        className="h-full w-full object-cover"
+                      />
                     ) : (
                       <RoyalArtwork variant={s.variant} />
                     )}

@@ -124,7 +124,7 @@ function SidePicker({ side, onChange, lang }) {
     },
     {
       id: 'groom',
-      label: lang === 'bn' ? 'বর পক্ষ · প্রত্যূষ' : 'Team Groom',
+      label: lang === 'bn' ? 'বর পক্ষ · প্রত্যুষ' : 'Team Groom',
       sub: lang === 'bn' ? 'Team Groom' : `${WEDDING_DATA.couple.groom}’s side`,
       Icon: ToporIcon,
     },

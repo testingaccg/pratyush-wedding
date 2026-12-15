@@ -279,7 +279,7 @@ export function BengaliCoupleWatermark({ className = 'h-full w-full' }) {
           letterSpacing="1.2"
           opacity="0.9"
         >
-          শুভদৃষ্টি · সায়নী ও প্রত্যূষ
+          শুভদৃষ্টি · সায়নী ও প্রত্যুষ
         </text>
       </svg>
     </div>

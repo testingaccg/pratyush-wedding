@@ -3,6 +3,7 @@ dist
 dist-ssr
 *.local
 .DS_Store
+.netlify
 .agents/*
 skills-lock.json
 wedding-video/

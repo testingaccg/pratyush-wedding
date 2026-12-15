@@ -4,7 +4,7 @@ export const WEDDING_DATA = {
     groom: 'Pratyush',
     monogram: 'S · P',
     // ✏️ Please confirm the Bengali spellings with the families.
-    bengaliNames: 'সায়নী ও প্রত্যূষ',
+    bengaliNames: 'সায়নী ও প্রত্যুষ',
     omMantraBn: 'ওঁ প্রজাপতয়ে নমঃ',
     omMantraEn: 'Om Prajapataye Namah',
     hashtag: '#SayaneeWedsPratyush',
@@ -36,7 +36,7 @@ export const WEDDING_DATA = {
       eyebrow: 'শুভদৃষ্টি ও মালাবদল · The Sacred Vows',
       title: 'Shubho Biye',
       date: 'Tuesday, 16 February 2027',
-      time: '5:30 PM onwards',
+      time: '7:00 PM onwards',
       muhurat: 'Shubh Muhurat: 5:30 PM onwards',
       venue: 'Heera Garden',
       address: '827, Tagore Park, E.M. Bypass, Kolkata – 700039',

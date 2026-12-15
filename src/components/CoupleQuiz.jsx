@@ -66,7 +66,7 @@ export default function CoupleQuiz() {
           </p>
           <h2 className="mt-2 font-serif text-4xl font-semibold text-ivory sm:text-5xl">
             {lang === 'bn' ? (
-              <span lang="bn" className="font-bengali">সায়নী ও প্রত্যূষকে কতটা চেনেন?</span>
+              <span lang="bn" className="font-bengali">সায়নী ও প্রত্যুষকে কতটা চেনেন?</span>
             ) : (
               <>How Well Do You Know <span className="font-script font-normal text-kansa-light">S &amp; P</span>?</>
             )}

@@ -376,7 +376,7 @@ export default function ShubhoDrishtiIntro({ onEnter }) {
               className="absolute inset-0 flex flex-col items-center justify-end overflow-hidden"
             >
               <img
-                src="./couple-namaskar.png"
+                src="./couple-namaskar.webp"
                 width="256"
                 height="256"
                 fetchPriority="high"

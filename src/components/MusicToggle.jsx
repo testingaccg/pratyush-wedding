@@ -38,7 +38,9 @@ export default function MusicToggle({ isPlaying, onToggle }) {
               ))}
             </span>
             <Music className="h-3.5 w-3.5 text-kansa-light" />
-            <span>{WEDDING_DATA.couple.musicLabel || 'Wedding Song'}</span>
+            {WEDDING_DATA.couple.musicLabel && (
+              <span>{WEDDING_DATA.couple.musicLabel}</span>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

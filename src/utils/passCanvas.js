@@ -229,7 +229,7 @@ export async function renderPassBlob({ name = 'Our Honoured Guest' } = {}) {
   const [_, qrImg, coupleImg] = await Promise.all([
     ensureFonts(),
     loadSvgImage(ev.qrUrl),
-    loadSvgImage('./couple-namaskar.png'),
+    loadSvgImage('./couple-namaskar.webp'),
   ]);
   const canvas = document.createElement('canvas');
   canvas.width = W;

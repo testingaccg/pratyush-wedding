@@ -272,7 +272,7 @@ export default function SacredThreadEvents() {
               <div className="relative z-10 -mt-5 flex flex-col items-center">
                 <div className="h-16 w-16 overflow-hidden rounded-full border-2 border-kansa-light/85 bg-ivory ring-1 ring-kansa-light/35 ring-offset-2 ring-offset-[#6D0E14]">
                   <img
-                    src="./couple-namaskar.png"
+                    src="./couple-namaskar.webp"
                     width="64"
                     height="64"
                     alt={`${WEDDING_DATA.couple.bride} & ${WEDDING_DATA.couple.groom}`}
